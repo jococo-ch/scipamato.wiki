@@ -1,3 +1,3 @@
 Welcome to the sipamato wiki!
 
-test
+Searching for papers is described in [[Searches]]
