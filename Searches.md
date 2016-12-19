@@ -42,9 +42,16 @@ Depending on the field type you're applying a search term to, you can choose amo
 Boolean fields can have three states in the search condition: set (active), unset (inactive) and neutral (neither set nor unset).
 
 * Set: papers with the first author overriden
+
+  [[pics/boolean_searchterm_set.png|alt=boolean options: set]]
+
 * Unset: papers with the first author *not* overridden only
+
+  [[pics/boolean_searchterm_unset.png|alt=boolean options: unset]]
+
 * Neutral: the field will not be filtered at all, i.e. papers will be found regardless of whether the first author has been overridden or not
 
+  [[pics/boolean_searchterm_neutral.png|alt=boolean options: neutral]]
 
 ### Integer fields (fields `id`and `publicationYear`) - with examples illustrating the usage for publicationYear:
 
