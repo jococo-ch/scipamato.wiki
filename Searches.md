@@ -9,6 +9,8 @@ A *search order* allows you to define a more complex search definition. You can 
 
 The *search order* is made up of one or more *search conditions*. Every search condition consists of one or more *search terms*.
 
+[[pics/search_order.png|alt=The Search Order]]
+
 You can save a search order and reload it at any later time. You can also delete saved search orders, which will remove them from the database permanently.
 
 If a paper is to be included in the search results, it must match at least one of the search conditions. In order to match the search condition, it must match *all* search terms of the search condition. In other words, all search terms are applied with a logical *AND* while the different search conditions are applied with a logical *OR*. An example further down illustrates this in a more practical context.
