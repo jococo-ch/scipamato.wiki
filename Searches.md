@@ -1,0 +1,96 @@
+# Searches
+
+# The Search Order
+
+A *search order* allows you to define a more complex search definition. You can review the retrieved results, optionally exclude some of the results and store the entire search definition for later usage. It has a few basic properties:
+
+* an optional name, allowing you to label the search result.
+* the global flag. Any search with the global flag will be visible to other users as well. A search lacking the global flag is visible to you only.
+
+The *search order* is made up of one or more *search conditions*. Every search condition consists of one or more *search terms*.
+
+You can save a search order and reload it at any later time. You can also delete saved search orders, which will remove them from the database permanently.
+
+If a paper is to be included in the search results, it must match at least one of the search conditions. In order to match the search condition, it must match *all* search terms of the search condition. In other words, all search terms are applied with a logical *AND* while the different search conditions are applied with a logical *OR*. An example further down illustrates this in a more practical context.
+
+## Add a new search order
+
+1. In order to create a new search order, click the button `New Search`.
+
+   The list of saved search orders represents the new search order with a double dash `--`, followed by the id in parentheses (e.g. `-- (8)`. It will update this representation as soon as you add some search condition or once you optionally add a name for the search order.
+
+2. Click the button `New Search Condition`. 
+
+  SiPaMaTo opens an empty page, very similar to the paper entry page. If you enter a text into one of the paper fields, the text will later be used for filtering/searching amongst all papers available in SiPaMaTo. E.g. if you enter `turner` into the authors field, you declare that you want to restrict the search results to papers that have an author called 'turner'.
+
+3. Clicking the `Search` button will confirm your search condition and bring you back to the search order page. It will automatically execute the search order and present a list with the papers matching the search criteria (in this case papers with at least one author called 'turner').
+
+  You have now successfully created a search order with one search condition. The search condition consists of one `search term` responsible to filter the papers for author fields containing the string 'turner'.
+
+  In step 2, you could also add additional *search terms* to the search condition. E.g. if you want limit the search to papers with author 'turner' but only if the publication year is 2014 or later. You would add `>=2014` to the field publication year. In this case, your search condition contained two search terms (`author contains 'turner' and publicationYear >= 2014`).
+
+4. Optionally you can excluded certain papers from the list of search results - depite the fact that your search conditions/search terms do match the criteria. Exclude any of the papers by clicking the delete icon on the particular row in the search result table.
+
+
+## Options how to specify the different search terms within one search condition
+
+Depending on the field type you're applying a search term to, you can choose amongst different search options.
+
+### Boolean fields (`first author overridden` field only)
+
+Boolean fields can have three states in the search condition: set (active), unset (inactive) and neutral (neither set nor unset).
+
+* Set: papers with the first author overriden
+* Unset: papers with the first author *not* overridden only
+* Neutral: the field will not be filtered at all, i.e. papers will be found regardless of whether the first author has been overridden or not
+
+
+### Integer fields (fields `id`and `publicationYear`) - with examples illustrating the usage for publicationYear:
+
+* Exact match: `2016` or `=2016` - only papers that were published in 2016 are selected.
+* Open range into the future: `>2015` or `>=2016` - papers that were published in 2016 or later 
+* Open range into the past: `<2015` or `<=2014` - papers that were published in 2014 or before
+* Closed range: `2014-2016` - papers that were published in 2014, 2015 or 2016
+
+### String fields (all other fields)
+
+Please note upfront:
+
+* All searches are case insensitive. This means you fill find 'Turner' if you search for `turner` or even `tUrNeR`.
+* You can invert a search by prepending a minus/dash in front of the search term. This will result in a *NOT* condition, see explanations below.
+
+The different search modes are illustrated with a search in the field `author`.
+
+* Contains: `turner` (or also any of `"turner"`, `=turner` or `="turner"`) will return any paper where the author field contains the string 'turner', regardless of where in the field the string appears. It would find e.g.
+  * Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA 3rd, Krewski D, Beckermann BS, Samet, JM.
+  * Cohen A, Turner MC.
+  * Footurnerbar M.
+* Does not contain: `-turner` (`-"turner"`) will exclude any paper that contains turner
+* Starting with some string: `tuner*` (or `"turner*"`). The field has to start with the string 'turner' and may continue with anything (or nothing) beyond it.
+  * matches 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA 3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
+  * does not match 'Cohen A, Turner MC.'
+  * does not match 'Turn'
+* Not starting with some string: `-turner*` (or `-"turner*"`) - cannot start with 'turner'
+* Ending with some string: `*turner` (or `"*turner"`): The field has to end with the specified string 'turner' and can (but must not) have something before.
+  * matches 'Turner' or 'Cohen, Turner'
+  * does not match 'Cohen A, Turner MC.'
+  * does not match 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA 3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
+* Not ending with some string: `-*turner` (or `-"*turner"`) - cannot end with 'turner'
+* Has content: `>""` - the field cannot be empty, i.e. must have some content.
+* Is empty: `=""` field has not content (TODO not implemented yet)
+* Regex: `s/regex/` - returns papers matching the regex. Very powerful way of specifing complex search conditions. TODO To be explained in more detail.
+* Negative regex: `-s/regex/` - excludes papers matching the regex. TODO explain later
+
+If you combine several search terms in the *same field* (without quotes), the search term is split into separate tokens, all of which have to match simultanously.
+
+E.g. if you add the search term `turner -cohen` to the author fields, you would get all papers written by Turner *without* Cohen. You could also have written `-cohen turner` instead - the order of the individual parts does not matter.
+
+## Adding multiple search conditions
+
+Multiple search conditions are combined into an OR condition. As an example:
+
+* Search order Example with
+  * search condition 1: publicationYear: `2014`
+  * search condition 2: goals: `Landnutzungsmodell -CAC`
+
+The search will return any paper that was published in 2014 and in addition any paper with the term 'landnutzungsmodell' in the goals field, but only if the term 'CAC' is not present in the same field - regardless of the publication year.
