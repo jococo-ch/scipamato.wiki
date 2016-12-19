@@ -31,6 +31,7 @@ If a paper is to be included in the search results, it must match at least one o
 
 4. Optionally you can excluded certain papers from the list of search results - depite the fact that your search conditions/search terms do match the criteria. Exclude any of the papers by clicking the delete icon on the particular row in the search result table.
 
+  [[pics/excluding_search_results.png|alt=Excluding papers]]
 
 ## Options how to specify the different search terms within one search condition
 
