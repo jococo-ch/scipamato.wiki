@@ -95,6 +95,14 @@ If you combine several search terms in the *same field* (without quotes), the se
 
 E.g. if you add the search term `turner -cohen` to the author fields, you would get all papers written by Turner *without* Cohen. You could also have written `-cohen turner` instead - the order of the individual parts does not matter.
 
+#### Special Case created / last modified
+
+The two fields indicate who initially created the paper and who did the last change. The screen displaying a paper lists both the username and also the time-stamp in each field:
+
+[[pics/created_lastmod.png|alt=Created/Last Modified fields]]
+
+However, if you perform a text search on any of those two fields, sipamato will only search the user name - not the timestamp.
+
 ## Adding multiple search conditions
 
 Multiple search conditions are combined into an OR condition. As an example:
