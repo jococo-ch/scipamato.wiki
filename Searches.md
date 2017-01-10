@@ -112,3 +112,30 @@ Multiple search conditions are combined into an OR condition. As an example:
   * search condition 2: goals: `Landnutzungsmodell -CAC`
 
 The search will return any paper that was published in 2014 and in addition any paper with the term 'landnutzungsmodell' in the goals field, but only if the term 'CAC' is not present in the same field - regardless of the publication year.
+
+## A practical example
+
+Assume you want to find all studies that contain either 
+
+* the word 'brain' in the methods field *AND* (simultanesouly) the word 'significant' in the result field
+* *OR* the word 'cancer' in the result field
+
+In order to build this search order, you will need to Search Conditions (one for 'brain' and 'significant' in the respective fields) and one for the 'cancer' condition.
+
+1. Hit the button 'New Search', optionally enter a name and hit save
+2. Hit the button 'Add search condition' to build up the first search condition. A new  page opens that let's you place your search terms.
+ [[pics/example_01_add_sc.png]]
+3. Add 'brain' into the methods field
+ [[pics/example_02_sc1a_brain.png]]
+4. Add 'significant' into the result field
+ [[pics/example_03_sc1b_sign.png]]
+5. Hit the button 'Search' which will close the page and refer back to the search page. A new search condition has been added, abbreviated with the string 'brain AND significant'.
+ [[pics/example_03_sc1_saved.png]]
+6. Hit the button 'Add search condition' once more to build up the second search condition. A new page opens once more for your search terms.
+7. Add 'cancer' into the result field
+8. Hit the button 'Search' which will close the apge and refer back to the search page. The second condition has been added, abbreviated with the string 'cancer'.
+ [[pics/example_04_sc2_saved.png]]
+
+You will see the respective results, matching either 'cancer' in the results field or both 'brain' in the methods field and 'significant' in the results field.
+
+Please notice that the name of the search order indicates the combination of all search conditions, including the keywords *AND* (combining search terms within one search condition) and *OR* (joining two or more search conditions).
