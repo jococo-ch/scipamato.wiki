@@ -128,7 +128,7 @@ In order to build this search order, you will need to Search Conditions (one for
 3. Add 'brain' into the methods field
  [[pics/example_02_sc1a_brain.png]]
 4. Add 'significant' into the result field
- [[pics/example_03_sc1b_sign.png]]
+ [[pics/example_02_sc1b_sign.png]]
 5. Hit the button 'Search' which will close the page and refer back to the search page. A new search condition has been added, abbreviated with the string 'brain AND significant'.
  [[pics/example_03_sc1_saved.png]]
 6. Hit the button 'Add search condition' once more to build up the second search condition. A new page opens once more for your search terms.
