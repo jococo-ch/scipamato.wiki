@@ -31,7 +31,7 @@ If a paper is to be included in the search results, it must match at least one o
 
   In step 2, you could also add additional *search terms* to the search condition. E.g. if you want limit the search to papers with author 'turner' but only if the publication year is 2014 or later. You would add `>=2014` to the field publication year. In this case, your search condition contained two search terms (`author contains 'turner' and publicationYear >= 2014`).
 
-4. Optionally you can excluded certain papers from the list of search results - depite the fact that your search conditions/search terms do match the criteria. Exclude any of the papers by clicking the delete icon on the particular row in the search result table.
+4. Optionally you can exclude certain papers from the list of search results - depite the fact that your search conditions/search terms do match the criteria. Exclude any of the papers by clicking the delete icon on the particular row in the search result table.
 
   [[pics/excluding_search_results.png|alt=Excluding papers]]
 
