@@ -89,7 +89,7 @@ The different search modes are illustrated with a search in the field `author`.
   * does not match 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA 3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
 * Not ending with some string: `-*turner` (or `-"*turner"`) - cannot end with 'turner'
 * Has content: `>""` - the field cannot be empty, i.e. must have some content.
-* Is empty: `=""` field has no content (null or empty) (aka. "has no")
+* Is empty: `=""` - field has no content (null or empty) (aka. "has no")
 * Regex: `s/regex/` - returns papers matching the regex. Very powerful way of specifing complex search conditions. TODO To be explained in more detail.
 * Negative regex: `-s/regex/` - excludes papers matching the regex. TODO explain later
 
