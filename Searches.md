@@ -61,6 +61,8 @@ Boolean fields can have three states in the search condition: set (active), unse
 * Open range into the future: `>2015` or `>=2016` - papers that were published in 2016 or later 
 * Open range into the past: `<2015` or `<=2014` - papers that were published in 2014 or before
 * Closed range: `2014-2016` - papers that were published in 2014, 2015 or 2016
+* Has content: `>""` - the field cannot be empty, i.e. must have some content.
+* Is empty: `=""` - field has no content (null or empty) (aka. "has no")
 
 ### String fields (all other fields)
 
