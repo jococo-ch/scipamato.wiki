@@ -105,6 +105,15 @@ The two fields indicate who initially created the paper and who did the last cha
 
 However, if you perform a text search on any of those two fields, sipamato will only search the user name - not the timestamp.
 
+### Searching for Codes
+
+You can select one or more of the codes per code class. Simply click the entry with your mouse once to select it or again to deselect it.
+
+Instead of using the mouse, you can also press `space` to open the dropdown list, navigate to the entry to select/deselect (sing your arrow keys) and hit enter to select/deselect. Alternatively you can also restrict the list of entries by typing part of the name/codes and then hit enter to select/deselect.
+
+[[pics/search_codes.png]]
+
+
 ## Adding multiple search conditions
 
 Multiple search conditions are combined into an OR condition. As an example:
