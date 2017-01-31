@@ -64,6 +64,7 @@ Any search term entered into the `Search all other fields` filter field will be 
 * Results
 * Exposure (Range)
 * Effect Estimate/Results
+* Measured Outcome
 * Comment
 * Internal
 * Original Abstract
