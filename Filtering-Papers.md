@@ -70,3 +70,13 @@ Any search term entered into the `Search all other fields` filter field will be 
 * Original Abstract
 
 Note: ID and PMID is currently not searched from this page.
+
+
+## Sorting the results
+
+Note that the sort indicator is in the *right* of the column title. This can be a little confusing if the column is very wide.
+
+[[pics/sort_indicator.png|alt=The sort indicator in the result list]]
+
+The third sort indicator in the screen shot above belongs to *Year* while the sort indicator for Title is on the very far right.
+
