@@ -36,7 +36,7 @@ The fields searched are the following:
  * Authors
  * First Author
 
-[[pics/papfer_list_filter_authors.png|alt=Fileds search with authors search]]
+[[pics/paper_list_filter_authors.png|alt=Fileds search with authors search]]
 
 ### Publication Year
 
