@@ -64,6 +64,38 @@ Boolean fields can have three states in the search condition: set (active), unse
 * Has content: `>""` - the field cannot be empty, i.e. must have some content.
 * Is empty: `=""` - field has no content (null or empty) (aka. "has no")
 
+### Audit fields (fields `Created` and `Last Modified`)
+
+The two fields indicate who initially created the paper and who did the last change. The screen displaying a paper both lists the username and also the time-stamp in each field:
+
+[[pics/created_lastmod.png|alt=Created/Last Modified fields]]
+
+For either field, you can search *who* was responsible for the action (i.e. who created the paper entry or who modified it last) or *when* that happened.
+
+* To filter papers by *whom* did it, simply enter part or the full user name into the search field.
+* To filter papers by the timestamp of a creation or modification, you can use the syntax as indicated below.
+
+The screen shot illustrates a search by creator and also a search by modification time:
+
+[[pics/created_lastmod_search_1.png|alt=Search by creator and by modification time stamp]]
+
+_Note:_ The date has to be entered as follows:
+
+* *Date only*: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be quoted or not. It will be applied to the search as if you wrote `"2017-02-01 00:00:00"`
+* *Date and time:* `"yyyy-MM-dd hh:mm:ss"`, e.g. `"2017-02-01 13:45:02"`. Quotes are compulsory if you add the time.
+
+In order to filter by date according to your intent, you can use:
+
+* *EXACT match:* With *equals*: `="2017-02-01"`, without equals: `2017-02-01` or with time `"2017-02-01 10:53:00"`
+* *GREATER THAN match:* `>"2017-02-01 10:53:00"` or `>2017-02-01` (equivalent to `>"2017-02-01 00:00:00"`)
+* *GREATER THAN OR EQUAL match:* `>="2017-02-01 10:00:52"` or `>=2017-02-01` (equivalent to `>="2017-02-01 00:00:00"`)
+* *LESS THAN OR EQUAL match:* `<="2017-02-01 10:00:52"` or `<=2017-02-01` (equivalent to `<="2017-02-01 00:00:00"`)
+* *LESS THAN match:* `<"2017-02-01 10:00:52"` or `<2017-02-01` (equivalent to `<"2017-02-01 00:00:00"`)
+
+You can also combine the search by the user and the time, e.g.
+
+[[pics/created_lastmod_search_2.png|alt=Combining searching by creator and created timestamp]]
+
 ### String fields (all other fields)
 
 Please note upfront:
@@ -96,14 +128,6 @@ The different search modes are illustrated with a search in the field `author`.
 If you combine several search terms in the *same field* (without quotes), the search term is split into separate tokens, all of which have to match simultanously.
 
 E.g. if you add the search term `turner -cohen` to the author fields, you would get all papers written by Turner *without* Cohen. You could also have written `-cohen turner` instead - the order of the individual parts does not matter.
-
-#### Special Case created / last modified
-
-The two fields indicate who initially created the paper and who did the last change. The screen displaying a paper lists both the username and also the time-stamp in each field:
-
-[[pics/created_lastmod.png|alt=Created/Last Modified fields]]
-
-However, if you perform a text search on any of those two fields, sipamato will only search the user name - not the timestamp.
 
 ### Searching for Codes
 
