@@ -81,15 +81,15 @@ The screen shot illustrates a search by creator and also a search by modificatio
 
 _Note:_ The date has to be entered as follows:
 
-* *Date only*: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be quoted or not. It will be applied to the search as if you wrote `"2017-02-01 00:00:00"`
+* *Date only*: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be quoted or not. Depending on the serach operation, it will be complemented with the time "00:00:00" or "23:59:59". See details below.
 * *Date and time:* `"yyyy-MM-dd hh:mm:ss"`, e.g. `"2017-02-01 13:45:02"`. Quotes are compulsory if you add the time.
 
 In order to filter by date according to your intent, you can use:
 
-* *EXACT match:* With *equals*: `="2017-02-01"`, without equals: `2017-02-01` or with time `"2017-02-01 10:53:00"`
-* *GREATER THAN match:* `>"2017-02-01 10:53:00"` or `>2017-02-01` (equivalent to `>"2017-02-01 00:00:00"`)
+* *EXACT match:* With *equals*: `="2017-02-01"`, without equals: `2017-02-01` or with time `"2017-02-01 10:53:00"`. Date only is complemented with "00:00::00".
+* *GREATER THAN match:* `>"2017-02-01 10:53:00"` or `>2017-02-01` (equivalent to `>"2017-02-01 23:59:59"`)
 * *GREATER THAN OR EQUAL match:* `>="2017-02-01 10:00:52"` or `>=2017-02-01` (equivalent to `>="2017-02-01 00:00:00"`)
-* *LESS THAN OR EQUAL match:* `<="2017-02-01 10:00:52"` or `<=2017-02-01` (equivalent to `<="2017-02-01 00:00:00"`)
+* *LESS THAN OR EQUAL match:* `<="2017-02-01 10:00:52"` or `<=2017-02-01` (equivalent to `<="2017-02-01 23:59:59"`)
 * *LESS THAN match:* `<"2017-02-01 10:00:52"` or `<2017-02-01` (equivalent to `<"2017-02-01 00:00:00"`)
 
 You can also combine the search by the user and the time, e.g.
