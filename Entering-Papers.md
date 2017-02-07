@@ -1,6 +1,6 @@
-h1. Entering a New Paper
+# Entering a New Paper
 
-h2. Overview
+## Overview
 
 # Select menu `Paper`
 # Click the button `New Paper`. The Paper Entry Page opens.
@@ -9,4 +9,4 @@ h2. Overview
 
 The paper is saved and updated automatically. Optionally you can click the button `Save` to save your changes.
 
-h2. Details
+## Details
