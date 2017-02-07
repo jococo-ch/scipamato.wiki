@@ -67,3 +67,33 @@ We'll have to extend it if we run into problems with it.
 
 For further reference about DOI, see https://www.doi.org/
 
+
+## Deriving the First Author from Authors
+
+SiPaMaTo tries to pick the first author from the authors field dynamically and place it into the First Author field (only the name, ignoring the initial).
+
+If you choose to override this behavior manually, you can check the `Override` checkbox. It let's you manually enter any text into the First Author field.
+
+This can be useful if the parsing logic built into SiPaMaTo to extract the first author is not suitable.
+
+[[pics/entering_papers_04_first_author.png|Manually overriding the first author]]
+
+
+## Codes
+
+On the third tab of the paper entry page, there are eight code categories providing different classes of codes. You can select one or more code within each code class.
+
+You can either use the mouse to select/unselect options (simply click to select, click again to unselect) or use your keyboard. The most important keys:
+
+* `Tab`/`Shift+Tab` to move from one field to the next
+* `Enter` to open the select box
+* `Cursor up/down` to move between the options within the list
+* `Enter` to select an option or unselect it
+
+The select boxes have an auto-complete functionality: Once a select box has the focus, you can simply start typing to reduce the options that are shown. You can type part of the name of an option, including the code itself.
+
+## Main Exposure Agent
+
+SiPaMaTo automatically populates the code of the first chosen option of CodeClass 1 into the field Main Exposure Agent. If you want to change the latter, you have to clear the codes from code class 1 and restart again until the Main Exposure Agent matches your intent.
+
+[[pics/entering_papers_05_main_code_cc1.png|Main Code of CodeClass 1]]
