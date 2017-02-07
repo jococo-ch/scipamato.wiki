@@ -7,6 +7,8 @@ A *search order* allows you to define a more complex search definition. You can 
 * an optional name, allowing you to label the search result.
 * the global flag. Any search with the global flag will be visible to other users as well. A search lacking the global flag is visible to you only.
 
+**Note:** You can view global searches of other users. You can even modify them, but they are not persisted into the database and therefore not permanent.
+
 The *search order* is made up of one or more *search conditions*. Every search condition consists of one or more *search terms*.
 
 [[pics/search_order.png|alt=The Search Order]]
