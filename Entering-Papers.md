@@ -61,7 +61,7 @@ https://www.crossref.org/blog/dois-and-matching-regular-expressions/
 * It continues with 4 to 9 digits
 * It further continues with at least one character out of `-._;()/:`, capital letters or digits
 
-[[pics/entering_papers_03b_doi.png|Example for the DOI field]]
+
 
 We'll have to extend it if we run into problems with it.
 
