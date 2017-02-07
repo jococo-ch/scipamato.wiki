@@ -13,7 +13,7 @@ The *search order* is made up of one or more *search conditions*. Every search c
 
 [[pics/search_order.png|alt=The Search Order]]
 
-You can save a search order and reload it at any later time. You can also delete saved search orders, which will remove them from the database permanently.
+The search order is savved automatically - first when you create a new search order with the `New Search Order` button, later when you change individual parts. You can reload it at any later time. You can also delete saved search orders, which will remove them from the database permanently.
 
 If a paper is to be included in the search results, it must match at least one of the search conditions. In order to match the search condition, it must match *all* search terms of the search condition. In other words, all search terms are applied with a logical *AND* while the different search conditions are applied with a logical *OR*. An example further down illustrates this in a more practical context.
 
@@ -159,7 +159,7 @@ Assume you want to find all studies that contain either
 
 In order to build this search order, you will need to Search Conditions (one for 'brain' and 'significant' in the respective fields) and one for the 'cancer' condition.
 
-1. Hit the button 'New Search', optionally enter a name and hit save
+1. Hit the button 'New Search', optionally enter a name and or the global flag.
 2. Hit the button 'Add search condition' to build up the first search condition. A new  page opens that let's you place your search terms.
  [[pics/example_01_add_sc.png]]
 3. Add 'brain' into the methods field
