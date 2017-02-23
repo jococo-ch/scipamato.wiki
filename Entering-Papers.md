@@ -102,27 +102,27 @@ SiPaMaTo automatically populates the code of the first chosen option of CodeClas
 
 ## Introduction
 
-You can export PubMed content as XML file. Sipamato is able to process the XML and create SiPaMaTo papers from the exported content.
+Instead of manually creating papers, you can also import PubMed articles into SiPaMaTo. You can export PubMed content as XML file. Sipamato is able to process the XML and create SiPaMaTo papers from the exported content.
 
 The SiPaMaTo paper fields that can be populated from the PubMed XML are:
 
-* pmId;
-* authors;
-* firstAuthor;
-* publicationYear;
-* location;
-* title;
-* doi;
-* originalAbstract;
+* PM ID
+* authors
+* first author
+* publication year
+* location
+* title
+* doi
+* original bstract
 
 **Note:** The imported paper is not yet consistent. There are some fields that should be present which cannot be populated from the PubMed export (`Goals`). The next time you open the paper, you should explicitly save the paper to have SiPaMaTo validate your paper and highlight mandatory fields that have not yet been provided.
 
 ## The Procedure
 
-Instead of manually creating papers, you have the option of importing PubMed articles. In order to import one or more articles into SiPaMaTo, you need to perform the following steps:
+In order to import one or more articles into SiPaMaTo, you need to perform the following steps:
 
 * Export from PubMed
-  * Use your browser to access [PubMed]: https://www.ncbi.nlm.nih.gov/pubmed
+  * Use your browser to access [PubMed](https://www.ncbi.nlm.nih.gov/pubmed)
   * Use the PubMed search capabilities to find the list of articles (or the article) you want to export
   * Export the article(s) to file using file format `XML`
     [[pics/pubmed_export.png|Exporting paper(s) as XML from PubMed]]
@@ -138,14 +138,12 @@ Instead of manually creating papers, you have the option of importing PubMed art
 
 SiPaMato now tries to parse the XML and extract the articles contained within. For each article, SiPaMaTo checks if there is already an article with the given PMID.
 
-If the article exists within SiPaMaTo, it will not import the PubMedArticle and informs you about it.
+* If the article exists within SiPaMaTo, it does not import the PubMedArticle and informs you about it.
+ [[pics/pubmed_import_exists.png|Import unsuccessful due to paper already existing]]
 
-[[pics/pubmed_import_exists.png|Import unsuccessful due to paper already existing]]
-
-If the article is new, SiPaMaTo saves the article with the information extracted from the XML
-
-[[pics/pubmed_import_imported.png|Successful import into SiPaMaTo]]
+* If the article is new, SiPaMaTo saves the article with the information extracted from the XML and also lets you know about it.
+ [[pics/pubmed_import_imported.png|Successful import into SiPaMaTo]]
 
 If your XML contains more than one PubMed article, SiPaMaTo informs you about the import status of every single article.
 
-[[pics/[[pics/pubmed_import_multiple.png|Importing multiple papers via XML import from PubMed]]
+[[pics/pubmed_import_multiple.png|Importing multiple papers via XML import from PubMed]]
