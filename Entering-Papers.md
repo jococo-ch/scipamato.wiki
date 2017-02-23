@@ -98,6 +98,43 @@ SiPaMaTo automatically populates the code of the first chosen option of CodeClas
 
 [[pics/entering_papers_05_main_code_cc1.png|Main Code of CodeClass 1]]
 
+## Comparing the paper with the related PubMed article
+
+If the paper has a `PMID` you have the option of dynamically retrieving the PubMed version of the paper and
+
+1. compare the related fields and highlight discrepancies and/or
+2. fill in PubMed content into fields that are missing in SiPaMaTo.
+
+Fields that can be filled from PubMed are:
+
+* authors
+* first author
+* publication year
+* location
+* title
+* doi
+* original abstract
+
+All of those fields except the last one (original abstract) are compared.
+
+In order to trigger the comparison/data fill,
+
+* open the paper in question
+* click the button `PubMed`.
+ [[pics/entering_papers_pubmed_synch.png|PMID based comparison with the PubMed article]]
+
+SiPaMaTo will use the PMID, retrieve the content via a PubMed API, walk through the fields and compare them. It will fill in any of the missing fields.
+
+SiPaMaTo will provide feedback after having processed the PubMed data. If
+* all fields were already supplied and match the fields from PubMed, SiPaMaTo simply confirms that all fields match.
+ [[pics/entering_papers_pubmed_synch_allequal.png|All compared fields match]]
+* one or some fields are populated but differ from the content coming from PubMed, SiPaMaTo let's you know the PubMed content:
+ [[pics/entering_papers_pubmed_synch_issues.png|Two compared fields differ]]
+* one or some fields have been missing in SiPaMato, besides filling the content, SiPaMaTo highlights the filled in values:
+ [[pics/entering_papers_pubmed_synch_modified.png|Missing SiPaMaTo paper fields were updated]]
+
+**Note:** You will need to click the button `Save` (or modify any field after the comoparison, which will auto save) in order to actually keep the changed values.
+
 # Importing Papers from PubMed
 
 ## Introduction
@@ -113,7 +150,7 @@ The SiPaMaTo paper fields that can be populated from the PubMed XML are:
 * location
 * title
 * doi
-* original bstract
+* original abstract
 
 **Note:** The imported paper is not yet consistent. There are some fields that should be present which cannot be populated from the PubMed export (`Goals`). The next time you open the paper, you should explicitly save the paper to have SiPaMaTo validate your paper and highlight mandatory fields that have not yet been provided.
 
