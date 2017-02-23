@@ -120,6 +120,7 @@ All of those fields except the last one (original abstract) are compared.
 In order to trigger the comparison/data fill,
 
 * open the paper in question
+* verify the `PMID` is present
 * click the button `PubMed`.
  [[pics/entering_papers_pubmed_synch.png|PMID based comparison with the PubMed article]]
 
@@ -130,10 +131,10 @@ SiPaMaTo will provide feedback after having processed the PubMed data. If
  [[pics/entering_papers_pubmed_synch_allequal.png|All compared fields match]]
 * one or some fields are populated but differ from the content coming from PubMed, SiPaMaTo let's you know the PubMed content:
  [[pics/entering_papers_pubmed_synch_issues.png|Two compared fields differ]]
-* one or some fields have been missing in SiPaMato, besides filling the content, SiPaMaTo highlights the filled in values:
+* one or some fields have been missing in SiPaMaTo, besides filling the content, SiPaMaTo highlights the filled in values:
  [[pics/entering_papers_pubmed_synch_modified.png|Missing SiPaMaTo paper fields were updated]]
 
-**Note:** You will need to click the button `Save` (or modify any field after the comoparison, which will auto save) in order to actually keep the changed values.
+**Note:** You will need to click the button `Save` (or modify any field after the comparison, which will auto save) in order to actually keep the changed values.
 
 # Importing Papers from PubMed
 
@@ -165,7 +166,7 @@ In order to import one or more articles into SiPaMaTo, you need to perform the f
     [[pics/pubmed_export.png|Exporting paper(s) as XML from PubMed]]
   * Open the exported file and copy the entire content into your clipboard
     [[pics/pubmed_export_xml.png|Extract from exported XML file]]
-* Import the articles into SiPaMato
+* Import the articles into SiPaMaTo
   * Access the PaperList page
   * Click the button`PubMed XML`
     [[pics/pubmed_import_trigger.png|Request XML import]]
@@ -173,7 +174,7 @@ In order to import one or more articles into SiPaMaTo, you need to perform the f
     [[pics/pubmed_import_paste.png|Paste XML content into popup]]
   * Click the button `Process`
 
-SiPaMato now tries to parse the XML and extract the articles contained within. For each article, SiPaMaTo checks if there is already an article with the given PMID.
+SiPaMaTo now tries to parse the XML and extract the articles contained within. For each article, SiPaMaTo checks if there is already an article with the given PMID.
 
 * If the article exists within SiPaMaTo, it does not import the PubMedArticle and informs you about it.
  [[pics/pubmed_import_exists.png|Import unsuccessful due to paper already existing]]
