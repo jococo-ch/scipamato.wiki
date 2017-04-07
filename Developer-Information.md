@@ -123,4 +123,4 @@ A third job runs the static code analysis for Sonar:
 | Goals and Options | clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Psonar-coverage -Dspring.profiles.active=postgres sonar:sonar |
 
 
-[[pics/entering_papers_01_new.png|alt=Initiating a new Paper]]
+[[pics/sonar.png|alt=Sonar Dashboard]]
