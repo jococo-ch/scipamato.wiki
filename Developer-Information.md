@@ -73,6 +73,7 @@ I use STS (with the Spring Boot Dashboard). Configured with the following parame
 
 You might want to add profile `development` as well.
 
+[[pics/sts.png|alt=STS spring boot configuration]]
 
 ## Running all tests
 
