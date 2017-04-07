@@ -122,5 +122,6 @@ A third job runs the static code analysis for Sonar:
 | POM | implementation/sipamato/pom.xml |
 | Goals and Options | clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Psonar-coverage -Dspring.profiles.active=postgres sonar:sonar |
 
+[[pics/ci.png|alt=Jenkins Jobs]]
 
 [[pics/sonar.png|alt=Sonar Dashboard]]
