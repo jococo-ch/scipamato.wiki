@@ -75,7 +75,11 @@ You might want to add profile `development` as well.
 
 [[pics/sts.png|alt=STS spring boot configuration]]
 
-## Running all tests
+## Running tests
+
+### Running tests via maven
+
+The project is configured to always run the Flyway migrations and the jOOQ model generation. Therefore the database profile is always required.
 
 The surefire plugin is configured to run the normal tests, but not page/panel tests or integration tests without explicitly activating those tests via profiles. Assuming to run the project with H2 in the following examples:
 
@@ -91,6 +95,33 @@ Run all tests (including wicket page/panel tests and integrationTests):
 
 `mvn clean install -PallTests -Dspring.profiles.active=h2`
 
+### Running tests in eclipse
+
+Tests not involving the persistence layer (unit tests, wicket tests) are spring profile independent.
+
+On the other hand, most integration tests attempt to access the persistence layer. When the project was compiled, the jOOQ code generation maven plugin was running against either a H2 database or a PostgreSQL database. The integration test needs the connection settings matching that database.
+
+Unless you provide all those properties in an application.properties file outside of the jar, the application will need to source either `application-h2.properties` or `application-postgres.properties` to find the appropriate conenection properites. Any integration test deriving from `ch.difty.sipamato.persistance.jooq.JooqBaseIntegrationTest` will therefor fail in the IDE until you uncomment the relevant line with the `@ActiveProfile` annotation containing the database you built the project against. So make it either:
+
+`
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = SipamatoApplication.class)
+@ActiveProfiles({ "DB_JOOQ", "test", "postgres" })
+public abstract class JooqBaseIntegrationTest {
+}
+`
+
+or 
+
+`
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = SipamatoApplication.class)
+@ActiveProfiles({ "DB_JOOQ", "test", "h2" })
+public abstract class JooqBaseIntegrationTest {
+}
+`
+
+But do not commit this class with the activated profile, for then maven might fail integration tests, as it might not be able to apply the profile on the command line.
 
 # Continuous integration
 
