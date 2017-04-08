@@ -103,23 +103,23 @@ On the other hand, most integration tests attempt to access the persistence laye
 
 Unless you provide all those properties in an application.properties file outside of the jar, the application will need to source either `application-h2.properties` or `application-postgres.properties` to find the appropriate conenection properites. Any integration test deriving from `ch.difty.sipamato.persistance.jooq.JooqBaseIntegrationTest` will therefor fail in the IDE until you uncomment the relevant line with the `@ActiveProfile` annotation containing the database you built the project against. So make it either:
 
-`
+```java
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = SipamatoApplication.class)
 @ActiveProfiles({ "DB_JOOQ", "test", "postgres" })
 public abstract class JooqBaseIntegrationTest {
 }
-`
+```
 
 or 
 
-`
+```java
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = SipamatoApplication.class)
 @ActiveProfiles({ "DB_JOOQ", "test", "h2" })
 public abstract class JooqBaseIntegrationTest {
 }
-`
+```
 
 But do not commit this class with the activated profile, for then maven might fail integration tests, as it might not be able to apply the profile on the command line.
 
