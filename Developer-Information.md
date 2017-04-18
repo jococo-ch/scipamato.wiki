@@ -49,7 +49,9 @@ This starts the application with the spring profile `h2` (datasource etc.)
     * `CREATE USER sipamadmin WITH CREATEROLE PASSWORD 'sipamadmin';`
     * `GRANT ALL PRIVILEGES ON DATABASE sipamato to sipamadmin WITH GRANT OPTION;`
     
-  If you use a different username or password (and you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in `application-postgres.properties` file. You could e.g. create your own `application.properties` in the same directory as the jar.
+  If you use a different username or password (and maybe you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in `application-postgres.properties` file. You could e.g. create your own `application.properties` in the same directory as the jar.
+
+ The Flyway scripts will create the operational user `sipamato` with a default password. Of course you can change that afterwards too and provide the changed password in your local `application.properties`
     
 ### Building the jar
 
