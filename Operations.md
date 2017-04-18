@@ -20,9 +20,9 @@ spring.boot.admin.password=${sba_password}
 where `${sba_url}`, `${sba_user}`, and `${sba_password}` need to be replaced with the real values used in your environment.
 
 
-## Primar for using spring boot admin with actuator security in place
+## Primer for config with actuator security in place
 
-It is adviced to enable actuator security. However, this requires that SiPaMaTo is accessible through https instead of http, so spring boot admin can securely access the end-points through https.
+It is advised to enable actuator security. However, this requires that SiPaMaTo is accessible through `https` instead of `http`, so spring boot admin can securely access the end-points through https.
 
 I have tried this setup with a self signed certificate but did not quite manage to get it running. I suspect it's because of the certificate, but did not follow up yet. Configuration so far:
 
