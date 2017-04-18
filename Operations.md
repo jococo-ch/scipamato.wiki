@@ -1,6 +1,4 @@
-# Operation
-
-## Monitoring
+# Monitoring
 
 The spring boot project offers out of the box a number of [features](https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready) for operative purposes, it e.g. exports valuable information through it's [actuator endpoints](https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready-endpoints).
 
@@ -8,7 +6,7 @@ A simple dashboard providing good insight is [spring boot admin](https://github.
 
 You need to provide the respective configuration parameters to SiPaMaTo (through start parameters, environment variables or a local `application.properties` - see [Externalized Configuration](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html))
 
-### Simple Configuration
+## Simple Configuration
 
 ```
 management.security.enabled=false
@@ -22,7 +20,7 @@ spring.boot.admin.password=${sba_password}
 where `${sba_url}`, `${sba_user}`, and `${sba_password}` need to be replaced with the real values used in your environment.
 
 
-### Primar for using spring boot admin with actuator security in place
+## Primar for using spring boot admin with actuator security in place
 
 It is adviced to enable actuator security. However, this requires that SiPaMaTo is accessible through https instead of http, so spring boot admin can securely access the end-points through https.
 
