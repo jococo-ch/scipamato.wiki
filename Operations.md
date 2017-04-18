@@ -37,3 +37,9 @@ spring.boot.admin.client.metadata.user.password=${pw_for_sba}
 ```
 
 In addition to the placeholders already described in the previous section, you need to specify `${username_for_sba}` and `${pw_for_sba}`, credentials that are part of the admin role that may access the actuator end points. Those will be passed on to spring batch admin. The latter will use those credentials to retrieve the relevant information from SiPaMaTo.
+
+Resources for enabling https:
+
+* https://drissamri.be/blog/java/enable-https-in-spring-boot/
+* http://nemerosa.ghost.io/2015/07/06/enabling-ssl-with-spring-boot/
+* http://nemerosa.ghost.io/2015/07/25/enabling-ssl-with-spring-boot-going-real/
