@@ -164,7 +164,7 @@ In order to import one or more articles into SiPaMaTo, you need to perform the f
   * Use the PubMed search capabilities to find the list of articles (or the article) you want to export
   * Export the article(s) to file using file format `XML`
     [[pics/pubmed_export.png|Exporting paper(s) as XML from PubMed]]
-  * Open the exported file and copy the entire content into your clipboard
+  * Open the exported file and copy the entire XML content into your clipboard (see note on the bottom of the page if you get errors).
     [[pics/pubmed_export_xml.png|Extract from exported XML file]]
 * Import the articles into SiPaMaTo
   * Access the PaperList page
@@ -185,3 +185,16 @@ SiPaMaTo now tries to parse the XML and extract the articles contained within. F
 If your XML contains more than one PubMed article, SiPaMaTo informs you about the import status of every single article.
 
 [[pics/pubmed_import_multiple.png|Importing multiple papers via XML import from PubMed]]
+
+**One note about copying the XML file from PubMed:** If your browser opens the XML file within a browser window, it might state a message on top about missing style information. This message is not part of the XML document itself and must not be copied and later pasted into the SiPaMaTo popup, as the additional text results in an invalid XML and therefore an import error. Only copy from 
+
+```
+<?xml version="1.0"?>
+```
+all the way down to 
+
+```
+</PubmedArticleSet>
+```
+
+The recommended way to open the XML file is in a decent editor (e.g. NotePad++ on Windows).
