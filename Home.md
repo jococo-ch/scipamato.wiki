@@ -9,3 +9,7 @@ Searching for papers is described in [[Searches]]
 ---
 
 More information for developers: [[Developer-Information]]
+
+---
+
+More information for Operations: [[Operations]]
