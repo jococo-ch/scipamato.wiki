@@ -129,6 +129,8 @@ But do not commit this class with the activated profile, for then maven might fa
 
 # Continuous integration
 
+[[pics/ci.png|alt=Jenkins Jobs]]
+
 I have two jobs running all test, one for each supported database:
 
 ## Normal CI Jobs
@@ -157,7 +159,5 @@ A third job runs the static code analysis for Sonar:
 | Project URL | https://github.com/ursjoss/sipamato/ |
 | POM | implementation/sipamato/pom.xml |
 | Goals and Options | clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Psonar-coverage -Dspring.profiles.active=postgres sonar:sonar |
-
-[[pics/ci.png|alt=Jenkins Jobs]]
 
 [[pics/sonar.png|alt=Sonar Dashboard]]
