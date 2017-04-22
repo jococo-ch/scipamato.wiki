@@ -82,6 +82,8 @@ Access the application through the web browser, e.g. on `http://localhost:8080/`
 * confifguration management (e.g. ansible)
 * ...
 
+For more generic information on how to run a spring-boot application, refer to [Spring Boot Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html).
+
 # Monitoring
 
 The spring boot project offers out of the box a number of [features](https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready) for operative purposes, it e.g. exports valuable information through it's [actuator endpoints](https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready-endpoints).
