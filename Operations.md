@@ -28,7 +28,8 @@ Note: The Flyway migration will create the operational user 'sipamato' during it
 ## Initialize the application
 
 * Create a target directory for the application (e.g. `/opt/sipamato`)
-* Copy the sipamato.jar file into the target directory
+* Copy the sipamato.jar file into the target directory and make it executable, e.g. on linux:
+  ``` chmod u+x sipamato.jar```
 * Provide the following file `application.properties` in the target directory (change the server port according your requirements):
   ```
   server.port=8080
@@ -51,7 +52,7 @@ Note: The Flyway migration will create the operational user 'sipamato' during it
 * run the application in order to kick off the DB Flyway migration:
 
   ```
-  java -jar sipamato.jar
+  ./sipamato.jar
   ```
   
 ## Amend credentials and configuration
