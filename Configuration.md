@@ -65,3 +65,9 @@ server.port=8080
 logging.file=log/sipamato.log
 logging.level.root=INFO
 ```
+
+#
+# Database Technology
+#
+###########################
+spring.profiles.active=postgres
