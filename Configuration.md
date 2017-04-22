@@ -1,3 +1,5 @@
+# Configuration
+
 You can provide a configuration file ```application.properties``` and put it in the same directory where your ```sipamato.jar``` resides.
 
 The properties are of the following form:
@@ -9,25 +11,25 @@ specific.property.name=value
 Any line starting with the hash (```#```) is considered a comment. You can find a full sample ```application.properties``` at the end of the page.
 
 
-h2. Application specific settings
+## Application specific settings
 
 * ```sipamato.brand```: The brand name of the application. (default: SiPaMaTo)
 * ```sipamato.localization.default```: The default localization for the user interface (default: ```de```, currently also supported ```en```)
 * ```wicket.external.agilcoders.bootstrap.theme```: The look and feel of the application. SiPaMaTo can use the themes provided by [Bootswatch](http://bootswatch.com/), the default theme is ```cerulean```. Other options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
 
-h2. Web Server Settings
+## Web Server Settings
 
 * ```server.port```: defines the port the application server listens on (default: 8080)
 
-h2. Logging
+## Logging
 
 * ```logging.file```: location of your log file (default: log/sipamato.log)
 * ```loggin.level.root```: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 * ```loggin.level.ch.difty```: log level for specific package (here e.g. ch.difty.*)
 
 
-h2. Example application properties
+## Example application properties
 
 The following example provides the default values. There's no need to use this specific version. But you can use it as a template to change specific values to configure your preferred choices.
 
