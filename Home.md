@@ -11,6 +11,7 @@ Searching for papers is described in [[Searches]]
 ---
 
 Configuring SiPaMaTo:  [[Configuration]]
+
 ---
 
 More information for developers: [[Developer-Information]]
