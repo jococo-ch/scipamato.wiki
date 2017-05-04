@@ -37,6 +37,14 @@ If a paper is to be included in the search results, it must match at least one o
 
   [[pics/excluding_search_results.png|alt=Excluding papers]]
 
+If you want to see the papers you have excluded from a search - or want to re-include one or more, you can check the checkbox `Show exclusions`
+
+  [[pics/excluding_search_results_showing_exclusions.png|alt=Change to showing exclusions]]
+
+The view will switch to showing the exclusion and allow you to re-include them with the same icon.
+
+  [[pics/excluding_search_results_showing_exclusions2.png|alt=Show exclusions]]
+
 ## Options how to specify the different search terms within one search condition
 
 Depending on the field type you're applying a search term to, you can choose amongst different search options.
