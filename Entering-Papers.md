@@ -43,6 +43,29 @@ In new papers SiPaMaTo fills the remaining required fields with dummy 'n.a.' val
 
 Make sure you replace those dummy values with the real data.
 
+## Entering the paper
+
+The easiest way to start entering the real values is by importing from PubMed. All you need to do is supplying the `PMID` and hitting the button `PubMed`.
+
+[[pics/entering_paper_pmid_pubmed_sync_01.png|Supply PMID]]
+
+SiPaMaTo will access PubMed and retrieve the fields available and relevant to SiPaMaTo.
+
+[[pics/entering_paper_pmid_pubmed_sync_02.png|Synchronized from PubMed]]
+
+The fields that can be extracted from PubMed are:
+
+* Authors
+* FirstAuthor
+* Title
+* Location
+* Publication Year
+* Original Abstract
+
+Please note: The field `Goals` remains the only required field with the 'n.a.' dummy value. Please make sure to enter the relevant content manually.
+
+Then continue to enter fields relevant to that paper. SiPaMaTo will save the paper after each change.
+
 ## Validated Fields
 
 Next to the required fields, there are some additional validations, that try to guarantee meeting some minimum requirements about valid papers. The following fields are validated:
