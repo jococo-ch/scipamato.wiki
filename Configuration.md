@@ -15,6 +15,7 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 
 * ```sipamato.brand```: The brand name of the application. (default: SiPaMaTo)
 * ```sipamato.localization.default```: The default localization for the user interface (default: ```de```, currently also supported ```en```)
+* ```sipamato.paper.number.minimum-to-be-recycled```: The lowest number SiPaMaTo will consider for new papers (in case of gaps). I.e. any number below the defined value would not be recycled in case of gaps.
 * ```wicket.external.agilcoders.bootstrap.theme```: The look and feel of the application. SiPaMaTo can use the themes provided by [Bootswatch](http://bootswatch.com/), the default theme is ```cerulean```. Other options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
 
