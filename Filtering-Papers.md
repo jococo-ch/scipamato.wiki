@@ -15,6 +15,16 @@ If you enter search strings into more than one filter field, a paper has to matc
 
 The strings entered into the filter fields All filters are case insensitive.
 
+### Number Search
+
+The field searchd is the following:
+
+ * Number (No.)
+
+[[pics/paper_list_filter_number.png|alt=Field searched with number search]]
+
+Note: You can only enter a single number, no wildcards, no ranges etc.
+
 ### Method Search
 
 The fields searched are the following:
