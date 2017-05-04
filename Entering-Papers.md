@@ -64,6 +64,8 @@ The fields that can be extracted from PubMed are:
 
 Please note: The field `Goals` remains the only required field with the 'n.a.' dummy value. Please make sure to enter the relevant content manually.
 
+Important: If one of the fields synchronized from PubMed already contains a value which is different from it's 'n.a.' value, SiPaMaTo will not modify the value. It will only compare it against the respective PubMed value and report any differences.
+
 Then continue to enter fields relevant to that paper. SiPaMaTo will save the paper after each change.
 
 ## Validated Fields
