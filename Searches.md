@@ -65,7 +65,7 @@ Boolean fields can have three states in the search condition: set (active), unse
 
   [[pics/boolean_searchterm_neutral.png|alt=boolean options: neutral]]
 
-### Integer fields (fields `id`and `publicationYear`) - with examples illustrating the usage for publicationYear:
+### Integer fields (fields `number`, `id`and `publicationYear`) - with examples illustrating the usage for publicationYear:
 
 * Exact match: `2016` or `=2016` - only papers that were published in 2016 are selected.
 * Open range into the future: `>2015` or `>=2016` - papers that were published in 2016 or later 
