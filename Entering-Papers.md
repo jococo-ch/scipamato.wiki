@@ -70,6 +70,10 @@ Then continue to enter fields relevant to that paper. SiPaMaTo will save the pap
 
 Next to the required fields, there are some additional validations, that try to guarantee meeting some minimum requirements about valid papers. The following fields are validated:
 
+### Number
+
+The number must be a postive number which has not yet been assigned to another paper. SiPaMaTo will supply a free number, but you're free to change it - as long as it meets the validation criteria.
+
 ### Authors
 
 The authors field matches the authors from PubMed.
