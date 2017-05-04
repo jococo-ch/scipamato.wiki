@@ -49,24 +49,35 @@ The easiest way to start entering the real values is by importing from PubMed. A
 
 [[pics/entering_paper_pmid_pubmed_sync_01.png|Supply PMID]]
 
-SiPaMaTo will access PubMed and retrieve the fields available and relevant to SiPaMaTo.
+SiPaMaTo will access PubMed through it's API, access the article with the specified PMID and walk through all fields. If the field in SiPaMaTo is empty or contains it's 'n.a.' value, SiPaMaTo fills the Pubmed value into the respective SiPaMaTo field.
 
 [[pics/entering_paper_pmid_pubmed_sync_02.png|Synchronized from PubMed]]
 
 The fields that can be extracted from PubMed are:
 
-* Authors
-* FirstAuthor
-* Title
-* Location
-* Publication Year
-* Original Abstract
+* authors
+* first author
+* title
+* location
+* publication year
+* original abstract
 
-Please note: The field `Goals` remains the only required field with the 'n.a.' dummy value. Please make sure to enter the relevant content manually.
+Please note the following:
 
-Important: If one of the fields synchronized from PubMed already contains a value which is different from it's 'n.a.' value, SiPaMaTo will not modify the value. It will only compare it against the respective PubMed value and report any differences.
+* You still need to hit `save` to persist the imported values from PubMed
+* The field `Goals` remains the only required field with the 'n.a.' dummy value. Please make sure to enter the relevant content manually.
+
+If one of the fields synchronized from PubMed already contains a value which is different from it's 'n.a.' value, SiPaMaTo will not modify the value. It will only compare it against the respective PubMed value and report any differences (except for the field `original abstract`, which may have subtle differences that are difficult to control).
 
 Then continue to enter fields relevant to that paper. SiPaMaTo will save the paper after each change.
+
+Let's illustrate the comparison of already entered papers with the current PubMed:
+
+SiPaMaTo will provide feedback after having processed the PubMed data. If
+* all fields were already supplied and match the fields from PubMed, SiPaMaTo simply confirms that all fields match.
+ [[pics/entering_papers_pubmed_synch_allequal.png|All compared fields match]]
+* one or some fields are populated but differ from the content coming from PubMed, SiPaMaTo let's you know the PubMed content:
+ [[pics/entering_papers_pubmed_synch_issues.png|Two compared fields differ]]
 
 ## Validated Fields
 
@@ -139,43 +150,6 @@ SiPaMaTo automatically populates the code of the first chosen option of CodeClas
 
 [[pics/entering_papers_05_main_code_cc1.png|Main Code of CodeClass 1]]
 
-## Comparing the paper with the related PubMed article
-
-If the paper has a `PMID` you have the option of dynamically retrieving the PubMed version of the paper and
-
-1. compare the related fields and highlight discrepancies and/or
-2. fill in PubMed content into fields that are missing in SiPaMaTo.
-
-Fields that can be filled from PubMed are:
-
-* authors
-* first author
-* publication year
-* location
-* title
-* doi
-* original abstract
-
-All of those fields except the last one (original abstract) are compared.
-
-In order to trigger the comparison/data fill,
-
-* open the paper in question
-* verify the `PMID` is present
-* click the button `PubMed`.
- [[pics/entering_papers_pubmed_synch.png|PMID based comparison with the PubMed article]]
-
-SiPaMaTo will use the PMID, retrieve the content via a PubMed API, walk through the fields and compare them. It will fill in any of the missing fields.
-
-SiPaMaTo will provide feedback after having processed the PubMed data. If
-* all fields were already supplied and match the fields from PubMed, SiPaMaTo simply confirms that all fields match.
- [[pics/entering_papers_pubmed_synch_allequal.png|All compared fields match]]
-* one or some fields are populated but differ from the content coming from PubMed, SiPaMaTo let's you know the PubMed content:
- [[pics/entering_papers_pubmed_synch_issues.png|Two compared fields differ]]
-* one or some fields have been missing in SiPaMaTo, besides filling the content, SiPaMaTo highlights the filled in values:
- [[pics/entering_papers_pubmed_synch_modified.png|Missing SiPaMaTo paper fields were updated]]
-
-**Note:** You will need to click the button `Save` (or modify any field after the comparison, which will auto save) in order to actually keep the changed values.
 
 # Importing Papers from PubMed
 
