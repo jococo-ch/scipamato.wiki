@@ -59,6 +59,7 @@ The fields that can be extracted from PubMed are:
 * first author
 * title
 * location
+* doi
 * publication year
 * original abstract
 
@@ -155,7 +156,7 @@ SiPaMaTo automatically populates the code of the first chosen option of CodeClas
 
 ## Introduction
 
-Instead of manually creating papers, you can also import PubMed articles into SiPaMaTo. You can export PubMed content as XML file. Sipamato is able to process the XML and create SiPaMaTo papers from the exported content.
+Next to the possiblity to import of compare a papers field with PubMed from within the paper using `PMID`, there's another way of importing one or more papers via the PubMed web interface. You can export PubMed content as XML file. Sipamato is able to process the XML and create SiPaMaTo papers from the exported content.
 
 The SiPaMaTo paper fields that can be populated from the PubMed XML are:
 
