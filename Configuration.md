@@ -15,7 +15,7 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 
 * ```sipamato.brand```: The brand name of the application. (default: SiPaMaTo)
 * ```sipamato.localization.default```: The default localization for the user interface (default: ```de```, currently also supported ```en```)
-* ```sipamato.paper.number.minimum-to-be-recycled```: The lowest number SiPaMaTo will consider for new papers (in case of gaps). I.e. any number below the defined value would not be recycled in case of gaps.
+* ```sipamato.paper.number.minimum-to-be-recycled```: The lowest number SiPaMaTo will consider for new papers (in case of gaps). I.e. any number below the defined value would not be recycled in case of gaps. Set this in order to either create a gap by using a higher number than the currently highest assigned number. Or to prevent SiPaMaTo from filling gaps in a lower range and only recycle free numbers in the high ranges.
 * ```wicket.external.agilcoders.bootstrap.theme```: The look and feel of the application. SiPaMaTo can use the themes provided by [Bootswatch](http://bootswatch.com/), the default theme is ```cerulean```. Other options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
 
@@ -51,6 +51,8 @@ The following example provides the default values (except the database profile!)
 sipamato.brand=SiPaMaTo
 # Default Localization [en, de]
 sipamato.localization.default=de
+# Lowest paper number that can be recycled in case of gaps
+sipamato.paper.number.minimum-to-be-recycled=30
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilcoders.bootstrap.theme=cerulean
