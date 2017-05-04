@@ -3,11 +3,12 @@
 ## Overview
 
 1. Select menu `Paper`
-1. Click the button `New Paper`. The Paper Entry Page opens.
+1. Click the button `New Paper`.
  [[pics/entering_papers_01_new.png|alt=Initiating a new Paper]]
-1. Enter at least all required fields.
+1. The entry page opens. SiPaMaTo will provide special values indicating 'not available' in all required fields.
+ [[pics/entering_papers_01a_na.png|alt=N.a. values in new papers]]
 
-The paper is saved and updated automatically. Optionally you can click the button `Save` to save your changes.
+The paper in this state is not saved yet, but it's saveable, as all required fields have _some_ value. You could either click the button `Save` to actually save the paper or modify any field. The paper will be saved immediatly.
 
 You can tell if the paper has been saved by looking at the fields `ID`, `Created`, `Last modified`. If they have values, the paper has been saved at least once.
 
@@ -22,14 +23,25 @@ You can tell if the paper has been saved by looking at the fields `ID`, `Created
 
 ## Required Fields
 
-The following fields are required - you cannot save the paper before having added some valid value to all of them:
+The following fields are required - you cannot save the paper before they have some valid value to all of them:
 
+* Number
 * Authors
 * First Author
 * Title
 * Location
 * Publication Year
 * Goals
+
+SiPaMaTo assigns a free Number to the `number` field automatically. Feel free to change the value, but it must not be used on another paper, otherwise you'll get an error message.
+
+In new papers SiPaMaTo fills the remaining required fields with dummy 'n.a.' values matching the field format specification, i.e.
+
+* 'N A.' for the author field
+* 'n.a.' for Location, Title and Goals
+* '1500' for the publication year.
+
+Make sure you replace those dummy values with the real data.
 
 ## Validated Fields
 
