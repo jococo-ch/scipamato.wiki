@@ -154,9 +154,14 @@ I use the latter also as release job, with the following release specific values
 | Setting | Value |
 | ------- | ----- |
 | Project Name | SiPaMaTo-PostgreSQL-Master |
-| Release Goals and Options | -Dspring.profiles.active=postgres -Dresume=false release:prepare release:perform |
+| Release Goals and Options | -Dspring.profiles.active=postgres -Dresume=false release:prepare release:perform -Dgoals=install |
 | Dry Run Goals and Options | -Dspring.profiles.active=postgres -Dresume=false -DdryRun=true release:prepare |
 
+I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
+
+Note: `-Dgoals=install` is necessary currently, as I do not want to deploy the artifact to maven-central or a local repository (nexus or similar).
+
+TODO some issues with the maven-release-plugin prevents that the changed poms are actually committed (tha tag is). Need to fix this to get a proper release process working
 
 ## Sonar Job
 
