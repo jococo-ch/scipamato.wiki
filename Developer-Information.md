@@ -154,7 +154,7 @@ I use the latter also as release job, with the following release specific values
 | Setting | Value |
 | ------- | ----- |
 | Project Name | SiPaMaTo-PostgreSQL-Master |
-| Release Goals and Options | -Dspring.profiles.active=postgres -Dresume=false release:prepare release:perform -Dgoals=install |
+| Release Goals and Options | -Dspring.profiles.active=postgres -Dresume=false maven.test.skip=true -Dgoals=install release:prepare release:perform |
 | Dry Run Goals and Options | -Dspring.profiles.active=postgres -Dresume=false -DdryRun=true release:prepare |
 
 I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
