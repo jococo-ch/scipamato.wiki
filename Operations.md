@@ -10,7 +10,7 @@
 
 ## Initialize the database
 
-* Make sure you have a running installation of PostgreSQL (I use 9.6)
+* Make sure you have a running installation of PostgreSQL (I use 9.6) - make sure it has UTF8 encoding (default on Linux, in case of windows, see [here](https://gist.github.com/ffmike/877447)
 * Define your choice for the following properties (I'll stick with the defaults further down - adjust if you use different ones - and you should at least specify a different password!):
   + *db_name*: name for the database in your postgres instance (default `sipamato`)
   + *flyway.user*: administrative user name for Flyway migration (default `sipamadmin`)
@@ -18,7 +18,7 @@
   + *db_host*, *db_port*: Also keep the hostname and the port ready your PostgreSQL listens on
 * Create the database `sipamato` and the administrative user for the Flyway migrations.
   * As user `postgres`:
-    `$ createdb sipamato`
+    `$ createdb -E utf8 sipamato`
   * `psql`
     * `CREATE USER sipamadmin WITH CREATEROLE PASSWORD 'sipamadmin';`
     * `GRANT ALL PRIVILEGES ON DATABASE sipamato to sipamadmin WITH GRANT OPTION;`
@@ -52,9 +52,9 @@ Note: The Flyway migration will create the operational user 'sipamato' during it
 * run the application in order to kick off the DB Flyway migration:
 
   ```
-  ./sipamato.jar
+  java -jar sipamato.jar
   ```
-  
+
 ## Amend credentials and configuration
 
 You might want to change the password of the operational user sipamato which was created by the Flyway migration. Do so in PostgreSQL and amend the config with the following configuration items:
