@@ -149,6 +149,15 @@ I have two jobs running all test, one for each supported database:
 | POM | implementation/sipamato/pom.xml |
 | Goals and Options | clean install -PallTests -Dspring.profiles.active=postgresql |
 
+I use the latter also as release job, with the following release specific values for the `Maven Release Build`:
+
+| Setting | Value |
+| ------- | ----- |
+| Project Name | SiPaMaTo-PostgreSQL-Master |
+| Release Goals and Options | -Dspring.profiles.active=postgres -Dresume=false release:prepare release:perform |
+| Dry Run Goals and Options | -Dspring.profiles.active=postgres -Dresume=false -DdryRun=true release:prepare |
+
+
 ## Sonar Job
 
 A third job runs the static code analysis for Sonar:
