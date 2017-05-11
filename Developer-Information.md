@@ -159,7 +159,13 @@ I use the latter also as release job, with the following release specific values
 
 I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
 
-Note: The maven-release-plugin used as a transitive dependency from the spring-boot-parent pom did not work in my case. The plugin goal @release:prepare@ did not commit the changed poms (while still committing and pushing the tag). An upgrade to the currently newest version (2.5.3) resolved this issue. In order to pass the spring profiles directive to the plugin, the special notation @-Darguments=-Dspring.profiles.active=postgres@ is necessary, though.
+---
+
+**Note:** The maven-release-plugin used as a transitive dependency from the spring-boot-parent pom did not work in my case. The plugin goal `release:prepare` did not commit the changed poms (while still committing and pushing the tag). An upgrade to the currently newest version (2.5.3) resolved this issue.
+
+In order to pass the spring profiles directive to the plugin, the special notation `-Darguments=-Dspring.profiles.active=postgres` is necessary though.
+
+----
 
 ## Sonar Job
 
