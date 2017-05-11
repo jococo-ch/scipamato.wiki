@@ -154,14 +154,12 @@ I use the latter also as release job, with the following release specific values
 | Setting | Value |
 | ------- | ----- |
 | Project Name | SiPaMaTo-PostgreSQL-Master |
-| Release Goals and Options | -Dspring.profiles.active=postgres -Dresume=false maven.test.skip=true -Dgoals=install release:prepare release:perform |
-| Dry Run Goals and Options | -Dspring.profiles.active=postgres -Dresume=false -DdryRun=true release:prepare |
+| Release Goals and Options | @-Dmaven.test.skip=true -Darguments=-Dspring.profiles.active=postgres release:prepare release:clean@ |
+| Dry Run Goals and Options | @-Dmaven.test.skip=true -DdryRun=true -Darguments=-Dspring.profiles.active=postgres release:prepare@ |
 
 I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
 
-Note: `-Dgoals=install` is necessary currently, as I do not want to deploy the artifact to maven-central or a local repository (nexus or similar).
-
-TODO some issues with the maven-release-plugin prevents that the changed poms are actually committed (tha tag is). Need to fix this to get a proper release process working
+Note: The maven-release-plugin used as a transitive dependency from the spring-boot-parent pom did not work in my case. The plugin goal @release:prepare@ did not commit the changed poms (while still committing and pushing the tag). An upgrade to the currently newest version (2.5.3) resolved this issue. In order to pass the spring profiles directive to the plugin, the special notation @-Darguments=-Dspring.profiles.active=postgres@ is necessary, though.
 
 ## Sonar Job
 
