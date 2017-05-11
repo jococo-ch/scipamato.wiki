@@ -159,6 +159,8 @@ I use the latter also as release job, with the following release specific values
 
 I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
 
+In order to convince Jenkins to push the changed poms back into the git repository, I needed to add an additional behavior `Check out to specific branch` with the branch name `master`. See also this [post on Stackoverflow](http://stackoverflow.com/questions/20351051/git-fatal-ref-head-is-not-a-symbolic-ref-while-using-maven-release-plugin).
+
 ---
 
 **Note:** The maven-release-plugin used as a transitive dependency from the spring-boot-parent pom did not work in my case. The plugin goal `release:prepare` did not commit the changed poms (while still committing and pushing the tag). An upgrade to the currently newest version (2.5.3) resolved this issue.
