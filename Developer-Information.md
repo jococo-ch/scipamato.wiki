@@ -159,7 +159,7 @@ I use the latter also as release job, with the following release specific values
 
 I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
 
-In order to convince Jenkins to push the changed poms back into the git repository, I needed to add an additional behavior `Check out to specific branch` with the branch name `master`. See also this [post on Stackoverflow](http://stackoverflow.com/questions/20351051/git-fatal-ref-head-is-not-a-symbolic-ref-while-using-maven-release-plugin).
+In order to convince Jenkins to push the changed poms back into the git repository, I needed to add an additional behavior `Check out to specific branch` with the branch name `master` to work around an issue (`Git fatal: ref HEAD is not a symbolic ref`). See also this [post on Stackoverflow](http://stackoverflow.com/questions/20351051/git-fatal-ref-head-is-not-a-symbolic-ref-while-using-maven-release-plugin).
 
 ---
 
