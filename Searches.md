@@ -91,7 +91,7 @@ The screen shot illustrates a search by creator and also a search by modificatio
 
 _Note:_ The date has to be entered as follows:
 
-* *Date only*: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be quoted or not. Depending on the serach operation, it will be complemented with the time "00:00:00" or "23:59:59". See details below.
+* *Date only*: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be quoted or not. Depending on the search operation, it will be complemented with the time "00:00:00" or "23:59:59". See details below.
 * *Date and time:* `"yyyy-MM-dd hh:mm:ss"`, e.g. `"2017-02-01 13:45:02"`. Quotes are compulsory if you add the time.
 
 In order to filter by date according to your intent, you can use:
