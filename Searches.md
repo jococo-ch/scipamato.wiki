@@ -96,7 +96,7 @@ _Note:_ The date has to be entered as follows:
 
 In order to filter by date according to your intent, you can use:
 
-* *EXACT match:* With *equals*: `="2017-02-01"`, without equals: `2017-02-01` or with time `"2017-02-01 10:53:00"`. Date only is complemented with "00:00::00".
+* *EXACT match:* With *equals*: `="2017-02-01"`, without equals: `2017-02-01` or with time `"2017-02-01 10:53:00"`. Date only is complemented with "00:00:00".
 * *GREATER THAN match:* `>"2017-02-01 10:53:00"` or `>2017-02-01` (equivalent to `>"2017-02-01 23:59:59"`)
 * *GREATER THAN OR EQUAL match:* `>="2017-02-01 10:00:52"` or `>=2017-02-01` (equivalent to `>="2017-02-01 00:00:00"`)
 * *LESS THAN OR EQUAL match:* `<="2017-02-01 10:00:52"` or `<=2017-02-01` (equivalent to `<="2017-02-01 23:59:59"`)
