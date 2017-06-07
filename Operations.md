@@ -37,6 +37,7 @@ Note: The Flyway migration will create the operational user 'sipamato' during it
   spring.profiles.active=postgres
   ```
   Other configuration options are described in the [[Configuration]] Page
+* Note: the port configured with `server.port` should be open for inbound connection. You might need to adjust the firwall accordingly.
 * Unless you chose to stay with all default choices for database name, Flyway user and password, provide `application-postgres.properties` in the target directory. Customize the content for the jdbc-url and your specific choices
 
   ```
