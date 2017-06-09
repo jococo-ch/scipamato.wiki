@@ -2,46 +2,11 @@
 
 ## Supported Databases
 
-Currently, the project set up supports two databases:
-
-* H2
-* PostgreSQL
-
-The advantage of the former during the early development phase: The project is self-contained with the jar file produced by maven. There's no need to install a relational database management system on the test users machines.
-
-Eventually, the production server will most probably run PostgreSQL - most probably I'll discontinue dragging H2 along to make the project setup simpler. But that's the future...
-
-## Consequence of using [jOOQ](https://www.jooq.org/)
-
-The jOOQ code generator plugin needs to run in the maven `generate-sources` phase. Even more, it needs to have any Flyway database migrations already completed before the code generator starts. Both need to know database specific properties (url, driver, dialect, Flyway migration scripts etc.). This DB specific setup partially takes place in the `pom.xml` itself and partially in db-specific application properties files. The mechanism to specify database type and therefore the relevant property file is through spring and maven profiles. As the tests that usually run with maven also need to know the spring profile, you need to specify the spring profile on the maven command line. The maven profile is activated based on the spring profile. The relevant properties files are:
-
-* application.properties (for database independent settings)
-* application-h2.properties (sourced if the spring profile `h2` is active)
-* application-postgres.properties (sourced if the spring profile `postgres` is active)
-
-Note that the Flyway migration scripts also run during the application startup. This is necessary if the users of the application do not run maven to build the project but already receive a jar file for the approperiate database.
-
-## Using H2 as database
-
-### Building the jar
-
-`mvn clean install -Dspring.profiles.active=h2`
-
-This creates an H2 database in the project root (`sipamato.mv.db`), runs all H2-Flyway scripts to create the tables in the schema `PUBLIC` and inserts the test data. It then runs the jOOQ code generator to generate the type-safe java classes from the H2 schema.
-
-### Running the application
-
-To run the application from maven:
-
-`mvn spring-boot:run -Drun.profiles=h2`
-
-This starts the application with the spring profile `h2` (datasource etc.)
-
-## Using PostgreSQL as database
+While sipamato before version 0.5.0 has supported two databases (H2 and PostgreSQL), sipamato-0.5.0 and later only support PostgreSQL.
 
 ### Preparing the database (required once)
 
-* Install PostgreSQL and configure (I use 9.6)
+* Install PostgreSQL and configure (I use 9.6.3)
 * Create the database `sipamato` and the administrative user `sipamadmin` for the Flyway migrations.
   * As user `postgres`:
     `$ createdb sipamato`
@@ -55,7 +20,7 @@ This starts the application with the spring profile `h2` (datasource etc.)
     
 ### Building the jar
 
-`mvn clean install -Dspring.profiles.active=postgres`
+`mvn clean install`
 
 This runs all PostgreSQL-Flyway scripts to create the tables in the schema `public` and inserts the test data. It then runs the jOOQ code generator to generate the type-safe java classes from the database.
 
@@ -63,9 +28,7 @@ This runs all PostgreSQL-Flyway scripts to create the tables in the schema `publ
 
 To run the application from maven:
 
-`mvn spring-boot:run -Drun.profiles=postgres`
-
-This starts the application with the spring profile `postgres` (datasource etc.)
+`mvn spring-boot:run`
 
 
 ## Running the project in Eclipse:
@@ -73,9 +36,7 @@ This starts the application with the spring profile `postgres` (datasource etc.)
 I use STS (with the Spring Boot Dashboard). Configured with the following parameters:
 
 * Main Type: `ch.difty.sipamato.SipamatoApplication`
-* Profiles: `DB_JOOQ,h2` or `DB_JOOQ,postgres` (depending on how the project was built with maven in the first place)
-
-You might want to add profile `development` as well.
+* Profiles: `development,DB_JOOQ`
 
 [[pics/sts.png|alt=STS spring boot configuration]]
 
