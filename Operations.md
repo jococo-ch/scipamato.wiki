@@ -33,23 +33,17 @@ Note: The Flyway migration will create the operational user 'sipamato' during it
 * Provide the following file `application.properties` in the target directory (change the server port according your requirements):
   ```
   server.port=8080
-  
-  spring.profiles.active=postgres
-  ```
-  Other configuration options are described in the [[Configuration]] Page
-* Note: the port configured with `server.port` should be open for inbound connection. You might need to adjust the firwall accordingly.
-* Unless you chose to stay with all default choices for database name, Flyway user and password, provide `application-postgres.properties` in the target directory. Customize the content for the jdbc-url and your specific choices
 
-  ```
   spring.datasource.hikari.jdbc-url=jdbc:postgresql://${db_host}:${db_port}/sipamato
   db.schema=public
   
   # Database Migration with Flyway
   flyway.user=sipamadmin
   flyway.password=sipamadmin
-  flyway.locations=db/migration/common/,db/migration/postgresql/
+  flyway.locations=db/migration/common/,db/migration/postgresql/  
   ```
- 
+  Other configuration options are described in the [[Configuration]] Page
+* Note: the port configured with `server.port` should be open for inbound connection. You might need to adjust the firwall accordingly.
 * run the application in order to kick off the DB Flyway migration:
 
   ```
