@@ -80,8 +80,8 @@ I use this job also as release job, with the following release specific settings
 | Setting | Value |
 | ------- | ----- |
 | Project Name | SiPaMaTo-Master |
-| Release Goals and Options | @-Dmaven.test.skip=true release:prepare release:clean@ |
-| Dry Run Goals and Options | @-Dmaven.test.skip=true -DdryRun=true release:prepare@ |
+| Release Goals and Options | `-Dmaven.test.skip=true release:prepare release:clean` |
+| Dry Run Goals and Options | `-Dmaven.test.skip=true -DdryRun=true release:prepare` |
 
 I have created an ssh key pair for the linux user jenkins (running the jenkins build server). I have then uploaded the respective public key into my github account. Also I manually tested the connection from the command line.
 
