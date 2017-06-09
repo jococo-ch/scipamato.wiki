@@ -29,14 +29,6 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 * ```loggin.level.root```: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 * ```loggin.level.ch.difty```: log level for specific package (here e.g. ch.difty.*)
 
-## Database profile
-
-In order to specify the database for which the jar has been compiled, you can set the spring.profile in the configuration file (```postgres``` or ```h2```). See the [[Operations]] section for more details.
-
-```
-spring.profiles.active=postgres
-```
-
 ## Example application properties
 
 The following example provides the default values (except the database profile!). There's no need to use this specific version. But you can use it as a template to change specific values to configure your preferred choices.
