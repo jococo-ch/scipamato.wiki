@@ -105,3 +105,5 @@ If you click on the button `previous`, SiPaMaTo will leave the current paper and
 [[pics/navigation_03_previous.png|alt=Previous paper with id 38]]
 
 If you reach the first item, the `previous` button will be rendered disabled. As is the `next` button if you forward to the last item in the result list.
+
+**Note:** Currently there is a known issue with saving and also navigating between the result items: SiPaMaTo looses track of on which field the focus was previous to saving or navigating to other papers. It will always be the first tab which is shown after the save or navigation step.
