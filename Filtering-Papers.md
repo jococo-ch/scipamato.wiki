@@ -90,3 +90,18 @@ Note that the sort indicator is in the *right* of the column title. This can be 
 
 The third sort indicator in the screen shot above belongs to *Year* while the sort indicator for Title is on the very far right.
 
+## Navigation between the papers in the result set
+
+If your search results in multiple results, you can navigate between the different papers in the result list from the paper edit page directly. Assume your search has the following result set:
+
+[[pics/navigation_01_list.png|alt=The result list with 28 items]]
+
+Enter paper with id 37 (author Kubesch) by clicking the title.
+
+[[pics/navigation_02_enter.png|alt=Paper 37]]
+
+If you click on the button `previous`, SiPaMaTo will leave the current paper and navigate back to the previous item in the result list: author Strak with Id 38.
+
+[[pics/navigation_03_previous.png|alt=Previous paper with id 38]]
+
+If you reach the first item, the `previous` button will be rendered disabled. As is the `next` button if you forward to the last item in the result list.
