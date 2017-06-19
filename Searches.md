@@ -184,3 +184,35 @@ In order to build this search order, you will need to Search Conditions (one for
 You will see the respective results, matching either 'cancer' in the results field or both 'brain' in the methods field and 'significant' in the results field.
 
 Please notice that the name of the search order indicates the combination of all search conditions, including the keywords *AND* (combining search terms within one search condition) and *OR* (joining two or more search conditions).
+
+# Navigation between the papers in the result set
+
+If your search results in multiple results, you can navigate between the different papers in the result list from the paper edit page directly. Assume your search has the following result set:
+
+[[pics/navigation_01_list.png|alt=The result list with 28 items]]
+
+Enter paper with id 37 (author Kubesch) by clicking the title.
+
+[[pics/navigation_02_enter.png|alt=Paper 37]]
+
+## Next paper and previous paper
+
+If you click on the button `previous`, SiPaMaTo will leave the current paper and navigate back to the previous item in the result list: author Strak with Id 38.
+
+[[pics/navigation_03_previous.png|alt=Previous paper with id 38]]
+
+If you reach the first item, the `previous` button will be rendered disabled. As is the `next` button if you forward to the last item in the result list.
+
+**Note:** Currently there is a known issue with saving and also navigating between the result items: SiPaMaTo looses track of on which field the focus was previous to saving or navigating to other papers. It will always be the first tab which is shown after the save or navigation step.
+
+## Back to the search
+
+Clicking on the `Back` button will bring you back to the Search Order that had the current list of papers as results:
+
+[[pics/navigation_04_back.png|Jumping back to the search]]
+
+## Excluding a paper from the search
+
+On the other hand, if you want to exclude the current paper from the current search, click the `exclude` button:
+
+[[pics/navigation_05_exclude.png|Excludinng the current paper from the search]]
