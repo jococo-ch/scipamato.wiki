@@ -151,6 +151,20 @@ SiPaMaTo automatically populates the code of the first chosen option of CodeClas
 
 [[pics/entering_papers_05_main_code_cc1.png|Main Code of CodeClass 1]]
 
+## Attached Documents
+
+You can attach documents to a paper by uploading it in the `Attachments` tab. It is recommended to upload PDF documents, but you can upload any type of document (Word, Excel etc.). Once the files are uploaded, you can open them by clicking the file name. Click the trash icon to delete an attachment.
+
+[[pics/attachments.png|Attachment tab]]
+
+There are two ways how to upload documents:
+
+* Click the `Add files...` button and select one or more files from your file system.
+* Drag and drop: Open the folder containing the document(s) (e.g. using Explorer), then drag the document(s) and drop them on the Upload buttons.
+
+In either case, the upload will start automatically. You will see the uploaded files in the file list after the download completes.
+
+
 
 # Importing Papers from PubMed
 
