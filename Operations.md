@@ -13,15 +13,15 @@
 * Make sure you have a running installation of PostgreSQL (I use 9.6) - make sure it has UTF8 encoding (default on Linux, in case of windows, see [here](https://gist.github.com/ffmike/877447)
 * Define your choice for the following properties (I'll stick with the defaults further down - adjust if you use different ones - and you should at least specify a different password!):
   + *db_name*: name for the database in your postgres instance (default `scipamato`)
-  + *flyway.user*: administrative user name for Flyway migration (default `sipamadmin`)
-  + *flyway.password*: password for above database user (default `sipamadmin`).
+  + *flyway.user*: administrative user name for Flyway migration (default `scipamadmin`)
+  + *flyway.password*: password for above database user (default `scipamadmin`).
   + *db_host*, *db_port*: Also keep the hostname and the port ready your PostgreSQL listens on
 * Create the database `scipamato` and the administrative user for the Flyway migrations.
   * As user `postgres`:
     `$ createdb -E utf8 scipamato`
   * `psql`
-    * `CREATE USER sipamadmin WITH CREATEROLE PASSWORD 'sipamadmin';`
-    * `GRANT ALL PRIVILEGES ON DATABASE scipamato to sipamadmin WITH GRANT OPTION;`
+    * `CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';`
+    * `GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;`
 
 Note: The Flyway migration will create the operational user 'scipamato' during it's first run. You'll be able to change the password for that later too.
 
@@ -38,8 +38,8 @@ Note: The Flyway migration will create the operational user 'scipamato' during i
   db.schema=public
   
   # Database Migration with Flyway
-  flyway.user=sipamadmin
-  flyway.password=sipamadmin
+  flyway.user=scipamadmin
+  flyway.password=scipamadmin
   flyway.locations=db/migration/common/,db/migration/postgresql/  
   ```
   Other configuration options are described in the [[Configuration]] Page
