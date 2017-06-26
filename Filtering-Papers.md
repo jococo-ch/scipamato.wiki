@@ -1,6 +1,6 @@
 # Filtering Pages
 
-The menu entry `Papers` provides you a complete list of the papers maintained within SiPaMaTo. There are simple filters you can use to narrow down the selection of papers.
+The menu entry `Papers` provides you a complete list of the papers maintained within SciPaMaTo. There are simple filters you can use to narrow down the selection of papers.
 
 [[pics/paper_list_page.png|alt=paper list page]]
 

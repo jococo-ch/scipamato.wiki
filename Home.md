@@ -1,4 +1,4 @@
-Welcome to the sipamato wiki!
+Welcome to the scipamato wiki!
 
 ---
 
@@ -10,7 +10,7 @@ Searching for papers is described in [[Searches]]
 
 ---
 
-Configuring SiPaMaTo:  [[Configuration]]
+Configuring SciPaMaTo:  [[Configuration]]
 
 ---
 

@@ -1,6 +1,6 @@
 # Configuration
 
-You can provide a configuration file ```application.properties``` and put it in the same directory where your ```sipamato.jar``` resides.
+You can provide a configuration file ```application.properties``` and put it in the same directory where your ```scipamato.jar``` resides.
 
 The properties are of the following form:
 
@@ -13,10 +13,10 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 
 ## Application specific settings
 
-* ```sipamato.brand```: The brand name of the application. (default: SiPaMaTo)
-* ```sipamato.localization.default```: The default localization for the user interface (default: ```de```, currently also supported ```en```)
-* ```sipamato.paper.number.minimum-to-be-recycled```: The lowest number SiPaMaTo will consider for new papers (in case of gaps). I.e. any number below the defined value would not be recycled in case of gaps. Set this in order to either create a gap by using a higher number than the currently highest assigned number. Or to prevent SiPaMaTo from filling gaps in a lower range and only recycle free numbers in the high ranges.
-* ```wicket.external.agilcoders.bootstrap.theme```: The look and feel of the application. SiPaMaTo can use the themes provided by [Bootswatch](http://bootswatch.com/), the default theme is ```cerulean```. Other options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
+* ```scipamato.brand```: The brand name of the application. (default: SciPaMaTo)
+* ```scipamato.localization.default```: The default localization for the user interface (default: ```de```, currently also supported ```en```)
+* ```scipamato.paper.number.minimum-to-be-recycled```: The lowest number SciPaMaTo will consider for new papers (in case of gaps). I.e. any number below the defined value would not be recycled in case of gaps. Set this in order to either create a gap by using a higher number than the currently highest assigned number. Or to prevent SciPaMaTo from filling gaps in a lower range and only recycle free numbers in the high ranges.
+* ```wicket.external.agilcoders.bootstrap.theme```: The look and feel of the application. SciPaMaTo can use the themes provided by [Bootswatch](http://bootswatch.com/), the default theme is ```cerulean```. Other options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
 
 ## Web Server Settings
@@ -25,7 +25,7 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 
 ## Logging
 
-* ```logging.file```: location of your log file (default: log/sipamato.log)
+* ```logging.file```: location of your log file (default: log/scipamato.log)
 * ```loggin.level.root```: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 * ```loggin.level.ch.difty```: log level for specific package (here e.g. ch.difty.*)
 
@@ -40,11 +40,11 @@ The following example provides the default values (except the database profile!)
 ##################################
 
 # Brand name of  the application
-sipamato.brand=SiPaMaTo
+scipamato.brand=SciPaMaTo
 # Default Localization [en, de]
-sipamato.localization.default=de
+scipamato.localization.default=de
 # Lowest paper number that can be recycled in case of gaps
-sipamato.paper.number.minimum-to-be-recycled=30
+scipamato.paper.number.minimum-to-be-recycled=30
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilcoders.bootstrap.theme=cerulean
@@ -64,6 +64,6 @@ server.port=8080
 #
 ###########################
 
-logging.file=log/sipamato.log
+logging.file=log/scipamato.log
 logging.level.root=INFO
 ```

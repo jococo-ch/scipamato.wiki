@@ -25,7 +25,7 @@ If a paper is to be included in the search results, it must match at least one o
 
 2. Click the button `New Search Condition`. 
 
-  SiPaMaTo opens an empty page, very similar to the paper entry page. If you enter a text into one of the paper fields, the text will later be used for filtering/searching amongst all papers available in SiPaMaTo. E.g. if you enter `turner` into the authors field, you declare that you want to restrict the search results to papers that have an author called 'turner'.
+  SciPaMaTo opens an empty page, very similar to the paper entry page. If you enter a text into one of the paper fields, the text will later be used for filtering/searching amongst all papers available in SciPaMaTo. E.g. if you enter `turner` into the authors field, you declare that you want to restrict the search results to papers that have an author called 'turner'.
 
 3. Clicking the `Search` button will confirm your search condition and bring you back to the search order page. It will automatically execute the search order and present a list with the papers matching the search criteria (in this case papers with at least one author called 'turner').
 
@@ -197,13 +197,13 @@ Enter paper with id 37 (author Kubesch) by clicking the title.
 
 ## Next paper and previous paper
 
-If you click on the button `previous`, SiPaMaTo will leave the current paper and navigate back to the previous item in the result list: author Strak with Id 38.
+If you click on the button `previous`, SciPaMaTo will leave the current paper and navigate back to the previous item in the result list: author Strak with Id 38.
 
 [[pics/navigation_03_previous.png|alt=Previous paper with id 38]]
 
 If you reach the first item, the `previous` button will be rendered disabled. As is the `next` button if you forward to the last item in the result list.
 
-**Note:** Currently there is a known issue with saving and also navigating between the result items: SiPaMaTo looses track of on which field the focus was previous to saving or navigating to other papers. It will always be the first tab which is shown after the save or navigation step.
+**Note:** Currently there is a known issue with saving and also navigating between the result items: SciPaMaTo looses track of on which field the focus was previous to saving or navigating to other papers. It will always be the first tab which is shown after the save or navigation step.
 
 ## Back to the search
 

@@ -2,21 +2,21 @@
 
 ## Supported Databases
 
-While sipamato before version 0.5.0 has supported two databases (H2 and PostgreSQL), sipamato-0.5.0 and later only support PostgreSQL.
+While scipamato before version 0.5.0 has supported two databases (H2 and PostgreSQL), scipamato-0.5.0 and later only support PostgreSQL.
 
 ### Preparing the database (required once)
 
 * Install PostgreSQL and configure (I use 9.6.3)
-* Create the database `sipamato` and the administrative user `sipamadmin` for the Flyway migrations.
+* Create the database `scipamato` and the administrative user `sipamadmin` for the Flyway migrations.
   * As user `postgres`:
-    `$ createdb sipamato`
+    `$ createdb scipamato`
   * `psql`
     * `CREATE USER sipamadmin WITH CREATEROLE PASSWORD 'sipamadmin';`
-    * `GRANT ALL PRIVILEGES ON DATABASE sipamato to sipamadmin WITH GRANT OPTION;`
+    * `GRANT ALL PRIVILEGES ON DATABASE scipamato to sipamadmin WITH GRANT OPTION;`
     
   If you use a different username or password (and maybe you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in `application-postgres.properties` file. You could e.g. create your own `application.properties` in the same directory as the jar.
 
- The Flyway scripts will create the operational user `sipamato` with a default password. Of course you can change that afterwards too and provide the changed password in your local `application.properties`
+ The Flyway scripts will create the operational user `scipamato` with a default password. Of course you can change that afterwards too and provide the changed password in your local `application.properties`
     
 ### Building the jar
 
@@ -35,7 +35,7 @@ To run the application from maven:
 
 I use STS (with the Spring Boot Dashboard). Configured with the following parameters:
 
-* Main Type: `ch.difty.sipamato.SipamatoApplication`
+* Main Type: `ch.difty.scipamato.ScipamatoApplication`
 * Profiles: `development`
 
 [[pics/sts.png|alt=STS spring boot configuration]]
@@ -70,16 +70,16 @@ One Jenkins job is running all test for continuous integration purposes:
 
 | Setting | Value |
 | ------- | ----- |
-| Project Name | SiPaMaTo-Master |
-| Project URL | https://github.com/ursjoss/sipamato/ |
-| POM | implementation/sipamato/pom.xml |
+| Project Name | SciPaMaTo-Master |
+| Project URL | https://github.com/ursjoss/scipamato/ |
+| POM | implementation/scipamato/pom.xml |
 | Goals and Options | clean install -PallTests |
 
 I use this job also as release job, with the following release specific settings for the `Maven Release Build`:
 
 | Setting | Value |
 | ------- | ----- |
-| Project Name | SiPaMaTo-Master |
+| Project Name | SciPaMaTo-Master |
 | Release Goals and Options | `-Dmaven.test.skip=true release:prepare release:clean` |
 | Dry Run Goals and Options | `-Dmaven.test.skip=true -DdryRun=true release:prepare` |
 
@@ -99,9 +99,9 @@ A second job runs the static code analysis for Sonar:
 
 | Setting | Value |
 | ------- | ----- |
-| Project Name | SiPaMaTo-Sonar |
-| Project URL | https://github.com/ursjoss/sipamato/ |
-| POM | implementation/sipamato/pom.xml |
+| Project Name | SciPaMaTo-Sonar |
+| Project URL | https://github.com/ursjoss/scipamato/ |
+| POM | implementation/scipamato/pom.xml |
 | Goals and Options | clean org.jacoco:jacoco-maven-plugin:prepare-agent install -Psonar-coverage sonar:sonar |
 
 [[pics/sonar.png|alt=Sonar Dashboard]]
