@@ -1,5 +1,6 @@
 # Configuration
 
+
 You can provide a configuration file ```application.properties``` and put it in the same directory where your ```scipamato.jar``` resides.
 
 The properties are of the following form:
