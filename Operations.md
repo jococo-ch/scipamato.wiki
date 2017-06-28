@@ -10,7 +10,7 @@
 
 ## Initialize the database
 
-* Make sure you have a running installation of PostgreSQL (I use 9.6) - make sure it has UTF8 encoding (default on Linux, in case of windows, see [here](https://gist.github.com/ffmike/877447)
+* Make sure you have a running installation of PostgreSQL (I use 9.6) - make sure it has UTF8 encoding (default on Linux, in case of windows, see [here](https://gist.github.com/ffmike/877447).
 * Define your choice for the following properties (I'll stick with the defaults further down - adjust if you use different ones - and you should at least specify a different password!):
   + *db_name*: name for the database in your postgres instance (default `scipamato`)
   + *flyway.user*: administrative user name for Flyway migration (default `scipamadmin`)
@@ -75,7 +75,7 @@ Access the application through the web browser, e.g. on `http://localhost:8080/`
 * Run as service
 * backup
 * monitoring
-* confifguration management (e.g. ansible)
+* configuration management (e.g. ansible)
 * ...
 
 For more generic information on how to run a spring-boot application, refer to [Spring Boot Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html).
