@@ -15,7 +15,7 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 ## Application specific settings
 
 * ```scipamato.brand```: The brand name of the application. (default: SciPaMaTo)
-* ```scipamato.localization.default```: The default localization for the user interface (default: ```de```, currently also supported ```en```)
+* ```scipamato.localization.default```: The default localization for the user interface (default: ```de``` (German), currently also supported ```en``` (English))
 * ```scipamato.paper.number.minimum-to-be-recycled```: The lowest number SciPaMaTo will consider for new papers (in case of gaps). I.e. any number below the defined value would not be recycled in case of gaps. Set this in order to either create a gap by using a higher number than the currently highest assigned number. Or to prevent SciPaMaTo from filling gaps in a lower range and only recycle free numbers in the high ranges.
 * ```wicket.external.agilcoders.bootstrap.theme```: The look and feel of the application. SciPaMaTo can use the themes provided by [Bootswatch](http://bootswatch.com/), the default theme is ```cerulean```. Other options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
@@ -27,8 +27,8 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 ## Logging
 
 * ```logging.file```: location of your log file (default: log/scipamato.log)
-* ```loggin.level.root```: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
-* ```loggin.level.ch.difty```: log level for specific package (here e.g. ch.difty.*)
+* ```logging.level.root```: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
+* ```logging.level.ch.difty```: log level for specific package (here e.g. ch.difty.*)
 
 ## Example application properties
 
