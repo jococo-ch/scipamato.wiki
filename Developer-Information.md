@@ -6,7 +6,7 @@ While scipamato before version 0.5.0 has supported two databases (H2 and Postgre
 
 ### Preparing the database (required once)
 
-* Install PostgreSQL and configure (I use 9.6.3)
+* Install PostgreSQL and configure (I currently develop with version 9.6.3)
 * Create the database `scipamato` and the administrative user `scipamadmin` for the Flyway migrations.
   * As user `postgres`:
     `$ createdb scipamato`
