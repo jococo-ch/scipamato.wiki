@@ -7,13 +7,13 @@ A *search order* allows you to define a more complex search definition. You can 
 * an optional name, allowing you to label the search result.
 * the global flag. Any search with the global flag will be visible to other users as well. A search lacking the global flag is visible to you only.
 
-**Note:** You can view global searches of other users. You can even modify them, but they are not persisted into the database and therefore not permanent.
+**Note:** You can view, edit and save your own global searches. You can also view and even edit global searches of other users, but you cannot save them. Thus your changes are not permanent in case of global searches of other users.
 
 The *search order* is made up of one or more *search conditions*. Every search condition consists of one or more *search terms*.
 
 [[pics/search_order.png|alt=The Search Order]]
 
-The search order is savved automatically - first when you create a new search order with the `New Search Order` button, later when you change individual parts. You can reload it at any later time. You can also delete saved search orders, which will remove them from the database permanently.
+The search order is saved automatically - first when you create a new search order with the `New Search` button, later when you change individual parts. You can reload it at any later time. You can also delete saved search orders, which will remove them from the database permanently.
 
 If a paper is to be included in the search results, it must match at least one of the search conditions. In order to match the search condition, it must match *all* search terms of the search condition. In other words, all search terms are applied with a logical *AND* while the different search conditions are applied with a logical *OR*. An example further down illustrates this in a more practical context.
 
@@ -23,9 +23,9 @@ If a paper is to be included in the search results, it must match at least one o
 
    The list of saved search orders represents the new search order with a double dash `--`, followed by the id in parentheses (e.g. `-- (8)`. It will update this representation as soon as you add some search condition or once you optionally add a name for the search order.
 
-2. Click the button `New Search Condition`. 
+2. Click the button `Add Search Condition`. 
 
-  SciPaMaTo opens an empty page, very similar to the paper entry page. If you enter a text into one of the paper fields, the text will later be used for filtering/searching amongst all papers available in SciPaMaTo. E.g. if you enter `turner` into the authors field, you declare that you want to restrict the search results to papers that have an author called 'turner'.
+   SciPaMaTo opens an empty page, very similar to the paper entry page. If you enter a text into one of the paper fields, the text will later be used for filtering/searching amongst all papers available in SciPaMaTo. E.g. if you enter `turner` into the authors field, you declare that you want to restrict the search results to papers that have an author called 'turner'.
 
 3. Clicking the `Search` button will confirm your search condition and bring you back to the search order page. It will automatically execute the search order and present a list with the papers matching the search criteria (in this case papers with at least one author called 'turner').
 
@@ -33,7 +33,7 @@ If a paper is to be included in the search results, it must match at least one o
 
   In step 2, you could also add additional *search terms* to the search condition. E.g. if you want limit the search to papers with author 'turner' but only if the publication year is 2014 or later. You would add `>=2014` to the field publication year. In this case, your search condition contained two search terms (`author contains 'turner' and publicationYear >= 2014`).
 
-4. Optionally you can exclude certain papers from the list of search results - depite the fact that your search conditions/search terms do match the criteria. Exclude any of the papers by clicking the delete icon on the particular row in the search result table.
+4. Optionally you can exclude certain papers from the list of search results - depite the fact that your search conditions/search terms do match the criteria. Exclude any of the papers by clicking the remove icon (the crossed out circle) on the particular row in the search result table.
 
   [[pics/excluding_search_results.png|alt=Excluding papers]]
 
@@ -82,7 +82,7 @@ The two fields indicate who initially created the paper and who did the last cha
 
 For either field, you can search *who* was responsible for the action (i.e. who created the paper entry or who modified it last) or *when* that happened.
 
-* To filter papers by *whom* did it, simply enter part or the full user name into the search field.
+* To filter papers by *whom* created it, simply enter part or the full user name into the search field. (Note that depending on your setup, the user name may consist of initials only)
 * To filter papers by the timestamp of a creation or modification, you can use the syntax as indicated below.
 
 The screen shot illustrates a search by creator and also a search by modification time:
@@ -137,7 +137,7 @@ The different search modes are illustrated with a search in the field `author`.
 
 If you combine several search terms in the *same field* (without quotes), the search term is split into separate tokens, all of which have to match simultanously.
 
-E.g. if you add the search term `turner -cohen` to the author fields, you would get all papers written by Turner *without* Cohen. You could also have written `-cohen turner` instead - the order of the individual parts does not matter.
+E.g. if you add the search term `turner -cohen` to the author fields, you would get all papers written by Turner *without* Cohen (as a co-author). You could also have written `-cohen turner` instead - the order of the individual parts does not matter.
 
 ### Searching for Codes
 
@@ -165,7 +165,7 @@ Assume you want to find all studies that contain either
 * the word 'brain' in the methods field *AND* (simultanesouly) the word 'significant' in the result field
 * *OR* the word 'cancer' in the result field
 
-In order to build this search order, you will need to Search Conditions (one for 'brain' and 'significant' in the respective fields) and one for the 'cancer' condition.
+In order to build this search order, you will need two search conditions (one for 'brain' and 'significant' in the respective fields) and one for the 'cancer' condition.
 
 1. Hit the button 'New Search', optionally enter a name and or the global flag.
 2. Hit the button 'Add search condition' to build up the first search condition. A new  page opens that let's you place your search terms.
@@ -174,28 +174,30 @@ In order to build this search order, you will need to Search Conditions (one for
  [[pics/example_02_sc1a_brain.png]]
 4. Add 'significant' into the result field
  [[pics/example_02_sc1b_sign.png]]
-5. Hit the button 'Search' which will close the page and refer back to the search page. A new search condition has been added, abbreviated with the string 'brain AND significant'.
+5. Hit the button 'Search' which will close the page and refer back to the search order page with the results. A new search condition has been added, abbreviated with the string 'brain AND significant'.
  [[pics/example_03_sc1_saved.png]]
 6. Hit the button 'Add search condition' once more to build up the second search condition. A new page opens once more for your search terms.
 7. Add 'cancer' into the result field
-8. Hit the button 'Search' which will close the apge and refer back to the search page. The second condition has been added, abbreviated with the string 'cancer'.
+8. Hit the button 'Search' which will close the page and refer back to the search order page with the results. The second condition has been added, abbreviated with the string 'cancer'.
  [[pics/example_04_sc2_saved.png]]
 
 You will see the respective results, matching either 'cancer' in the results field or both 'brain' in the methods field and 'significant' in the results field.
 
-Please notice that the name of the search order indicates the combination of all search conditions, including the keywords *AND* (combining search terms within one search condition) and *OR* (joining two or more search conditions).
+Please note that the name of the search order indicates the combination of all search conditions, including the keywords *AND* (combining search terms within one search condition) and *OR* (joining two or more search conditions).
 
 # Navigation between the papers in the result set
 
-If your search results in multiple results, you can navigate between the different papers in the result list from the paper edit page directly. Assume your search has the following result set:
+If your search results in multiple papers, you can navigate between the different papers in the result list from the paper edit page directly. Assume your search has the following result set:
 
 [[pics/navigation_01_list.png|alt=The result list with 28 items]]
 
-Enter paper with id 37 (author Kubesch) by clicking the title.
+Open up the paper with id 37 (author Kubesch) by clicking the title.
 
 [[pics/navigation_02_enter.png|alt=Paper 37]]
 
 ## Next paper and previous paper
+
+Note: the icons displayed for `previous` and `next` are borrowed from the metaphor of a CD player, jumping to the previous or next song.
 
 If you click on the button `previous`, SciPaMaTo will leave the current paper and navigate back to the previous item in the result list: author Strak with Id 38.
 
@@ -203,16 +205,16 @@ If you click on the button `previous`, SciPaMaTo will leave the current paper an
 
 If you reach the first item, the `previous` button will be rendered disabled. As is the `next` button if you forward to the last item in the result list.
 
-**Note:** Currently there is a known issue with saving and also navigating between the result items: SciPaMaTo looses track of on which field the focus was previous to saving or navigating to other papers. It will always be the first tab which is shown after the save or navigation step.
+**Note:** Currently there is a known issue with saving and also navigating between the result items: SciPaMaTo loses track of where (on which field) the focus was prior to saving or navigating to other papers. It will always be the first tab (`Population, Goals, Methods`) which is shown after the save or navigation step.
 
 ## Back to the search
 
-Clicking on the `Back` button will bring you back to the Search Order that had the current list of papers as results:
+Clicking on the `Back` button will bring you back to the Search Order including results that had the current list of papers as results:
 
 [[pics/navigation_04_back.png|Jumping back to the search]]
 
 ## Excluding a paper from the search
 
-On the other hand, if you want to exclude the current paper from the current search, click the `exclude` button:
+If you want to exclude the current paper from the current search, click the `exclude` button:
 
 [[pics/navigation_05_exclude.png|Excludinng the current paper from the search]]
