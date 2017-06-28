@@ -13,11 +13,11 @@ The text you enter into the filter fields can appear anywhere in the fields that
 
 If you enter search strings into more than one filter field, a paper has to match all filter criteria to be part of the resulting list (`AND` search).
 
-The strings entered into the filter fields All filters are case insensitive.
+All filters are case insensitive, e.g. you'll find the author 'Dorans' regeardless of whether you're filtering by 'dorans', 'Dorans', 'DORANS' or even 'dOrAnS'.
 
 ### Number Search
 
-The field searchd is the following:
+The field searched numerically is the following:
 
  * Number (No.)
 
@@ -57,7 +57,7 @@ There are two filter fields:
 * Pub. Year (until)
   Limit the list of papers to those issued in the specified year or before
 
-If you enter a value in both fields, your limiting the list of papers to those issued in or between the two specified years.
+If you enter a value in both fields, you are limiting the list of papers to those issued in or between the two specified years.
 
 ### All other fields
 
