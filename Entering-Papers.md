@@ -5,7 +5,7 @@
 1. Select menu `Paper`
 1. Click the button `New Paper`.
  [[pics/entering_papers_01_new.png|alt=Initiating a new Paper]]
-1. The entry page opens. SciPaMaTo will provide special values indicating 'not available' in all required fields.
+1. The entry page opens. Initially, SciPaMaTo will provide special values indicating 'not available' in all required fields, i.e. for all fields that are guarded by the database to not have missing values.
  [[pics/entering_papers_01a_na.png|alt=N.a. values in new papers]]
 
 The paper in this state is not saved yet, but it's saveable, as all required fields have _some_ value. You could either click the button `Save` to actually save the paper or modify any field. The paper will be saved immediatly.
@@ -25,12 +25,12 @@ You can tell if the paper has been saved by looking at the fields `ID`, `Created
 
 The following fields are required - you cannot save the paper before they have some valid value to all of them:
 
-* Number
+* Number (No.)
 * Authors
-* First Author
+* First Author (is usually filled in automatically, but can be overridden)
 * Title
-* Location
-* Publication Year
+* Location (Place published)
+* Publication Year (Pub. Year)
 * Goals
 
 SciPaMaTo assigns a free Number to the `number` field automatically. Feel free to change the value, but it must not be used on another paper, otherwise you'll get an error message.
@@ -49,7 +49,7 @@ The easiest way to start entering the real values is by importing from PubMed. A
 
 [[pics/entering_paper_pmid_pubmed_sync_01.png|Supply PMID]]
 
-SciPaMaTo will access PubMed through it's API, access the article with the specified PMID and walk through all fields. If the field in SciPaMaTo is empty or contains it's 'n.a.' value, SciPaMaTo fills the Pubmed value into the respective SciPaMaTo field.
+SciPaMaTo will access PubMed through it's API (Application Programming Interface, see [PubMed](https://www.ncbi.nlm.nih.gov/home/develop/api/)), access the article with the specified PMID and walk through all fields. If the field in SciPaMaTo is empty or contains the respective 'n.a.' value, SciPaMaTo fills the Pubmed value into the respective SciPaMaTo field.
 
 [[pics/entering_paper_pmid_pubmed_sync_02.png|Synchronized from PubMed]]
 
@@ -59,13 +59,13 @@ The fields that can be extracted from PubMed are:
 * first author
 * title
 * location
-* doi
+* DOI
 * publication year
 * original abstract
 
 Please note the following:
 
-* You still need to hit `save` to persist the imported values from PubMed
+* You still need to click the button `save` to actually save the imported values from PubMed
 * The field `Goals` remains the only required field with the 'n.a.' dummy value. Please make sure to enter the relevant content manually.
 
 If one of the fields synchronized from PubMed already contains a value which is different from it's 'n.a.' value, SciPaMaTo will not modify the value. It will only compare it against the respective PubMed value and report any differences (except for the field `original abstract`, which may have subtle differences that are difficult to control).
@@ -162,7 +162,7 @@ There are two ways how to upload documents:
 * Click the `Add files...` button and select one or more files from your file system.
 * Drag and drop: Open the folder containing the document(s) (e.g. using Explorer), then drag the document(s) and drop them on the Upload buttons.
 
-In either case, the upload will start automatically. You will see the uploaded files in the file list after the download completes.
+In either case, the upload will start automatically. You will see the uploaded files in the file list after the download completes. Please note that the progress bars continue to spin after the upload is finished. Just click on Cancel to remove them if they disturb you.
 
 
 
@@ -170,7 +170,7 @@ In either case, the upload will start automatically. You will see the uploaded f
 
 ## Introduction
 
-Next to the possiblity to import of compare a papers field with PubMed from within the paper using `PMID`, there's another way of importing one or more papers via the PubMed web interface. You can export PubMed content as XML file. SciPaMaTo is able to process the XML and create SciPaMaTo papers from the exported content.
+Next to the possiblity to import or compare a papers field with PubMed from within the paper using `PMID`, there's another way of importing one or more papers via the PubMed web interface. You can export PubMed content as XML file. SciPaMaTo is able to process the XML and create SciPaMaTo paper entries from the exported content.
 
 The SciPaMaTo paper fields that can be populated from the PubMed XML are:
 
@@ -192,7 +192,7 @@ In order to import one or more articles into SciPaMaTo, you need to perform the 
 * Export from PubMed
   * Use your browser to access [PubMed](https://www.ncbi.nlm.nih.gov/pubmed)
   * Use the PubMed search capabilities to find the list of articles (or the article) you want to export
-  * Export the article(s) to file using file format `XML`
+  * Export the article(s) to file using file format `XML`. Depending on the browser you're using and your configuration, it will save the downloaded file e.g. into the `Download` directory on your computer.
     [[pics/pubmed_export.png|Exporting paper(s) as XML from PubMed]]
   * Open the exported file and copy the entire XML content into your clipboard (see note on the bottom of the page if you get errors).
     [[pics/pubmed_export_xml.png|Extract from exported XML file]]
