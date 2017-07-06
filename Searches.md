@@ -101,7 +101,7 @@ In order to filter by date according to your intent, you can use:
 * *GREATER THAN OR EQUAL match:* `>="2017-02-01 10:00:52"` or `>=2017-02-01` (equivalent to `>="2017-02-01 00:00:00"`)
 * *LESS THAN OR EQUAL match:* `<="2017-02-01 10:00:52"` or `<=2017-02-01` (equivalent to `<="2017-02-01 23:59:59"`)
 * *LESS THAN match:* `<"2017-02-01 10:00:52"` or `<2017-02-01` (equivalent to `<"2017-02-01 00:00:00"`)
-* *RANGE match:* `="2017-12-01 00:00:00"-"2017-12-02 14:15:16"` or `="2017-12-01"-"2017-12-02"` (equivalent to `="2017-12-01 00:00:00"-"2017-12-02 23:59:59"`)
+* *RANGE match:* `="2017-12-01 00:00:00"-"2017-12-02 14:15:16"` or `=2017-12-01 00:00:00-2017-12-02 14:15:16` or `="2017-12-01"-"2017-12-02"` (equivalent to `="2017-12-01 00:00:00"-"2017-12-02 23:59:59"`) - all also possible without the equals `=`.
 
 You can also combine the search by the user and the time, e.g.
 
