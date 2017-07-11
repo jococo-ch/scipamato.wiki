@@ -23,6 +23,9 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 ## Web Server Settings
 
 * ```server.port```: defines the port the application server listens on (default: 8080)
+* ```spring.http.multipart.max-file-size```: The maximum file size for a single attachment (default: 10MB)
+* ```spring.http.multipart.max-request-size```: Max request size (for all files combined) (default: 10MB)
+
 
 ## Logging
 
@@ -59,6 +62,9 @@ wicket.external.agilcoders.bootstrap.theme=cerulean
 # Port exposing the application, i.e. 8080 -> http://localhost:8080/
 server.port=8080
 
+# Maximum file upload size
+spring.http.multipart.max-file-size=10MB
+spring.http.multipart.max-request-size=10MB
 
 #
 # Logging specification
