@@ -1,3 +1,1 @@
-***
-
-SciPaMaTo - the Scientific Paper Management Tool
+                             SciPaMaTo - the Scientific Paper Management Tool
