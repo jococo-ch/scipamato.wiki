@@ -17,7 +17,15 @@ While scipamato before version 0.5.0 has supported two databases (H2 and Postgre
   If you use a different username or password (and maybe you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in `application-postgres.properties` file. You could e.g. create your own `application.properties` in the same directory as the jar.
 
  The Flyway scripts will create the operational user `scipamato` with a default password. Of course you can change that afterwards too and provide the changed password in your local `application.properties`
-    
+
+### Clearing the database
+
+During development, it can be really handy to clear the database from all tables and other database objects. You can do this with the following maven command:
+
+`mvn clean -PcleanDatabase`
+
+Do not do this on production unless you know what you are doing!!! In fact, it is very strongly recommended on your production environment to prevent you (or Flyway) from doing this, see this [note](Configuration#database-migration) in the Configuration wiki.
+
 ### Building the jar
 
 `mvn clean install`
