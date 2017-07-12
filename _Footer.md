@@ -1,1 +1,1 @@
-<p align="center">SciPaMaTo - the Scientific Paper Management Tool</p>
+<p align="center"><b>SciPaMaTo - the Scientific Paper Management Tool</b></p>
