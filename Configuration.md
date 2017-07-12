@@ -35,7 +35,7 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 
 ## Database Migration
 
-* ```flyway.cleanDisabled```: If set to true: prevents flyway from deleting the database tables (default false). Should be set to true in production environments.
+* ```flyway.cleanDisabled```: If this setting is set to true, Flyway refuses to clear the database, even if called to do so. Definitely should be set to `true` in production environments.
 
 ## Example application properties
 
