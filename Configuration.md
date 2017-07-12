@@ -33,6 +33,10 @@ Any line starting with the hash (```#```) is considered a comment. You can find 
 * ```logging.level.root```: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 * ```logging.level.ch.difty```: log level for specific package (here e.g. ch.difty.*)
 
+## Database Migration
+
+* ```flyway.cleanDisabled```: If set to true: prevents flyway from deleting the database tables (default false). Should be set to true in production environments.
+
 ## Example application properties
 
 The following example provides the default values (except the database profile!). There's no need to use this specific version. But you can use it as a template to change specific values to configure your preferred choices.
@@ -73,4 +77,10 @@ spring.http.multipart.max-request-size=10MB
 
 logging.file=log/scipamato.log
 logging.level.root=INFO
+
+#
+# Database Migration settings (FlyWay)
+#
+
+flyway.cleanDisabled=true
 ```
