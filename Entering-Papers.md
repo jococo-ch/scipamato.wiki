@@ -194,15 +194,17 @@ In order to import one or more articles into SciPaMaTo, you need to perform the 
   * Use the PubMed search capabilities to find the list of articles (or the article) you want to export
   * Export the article(s) to file using file format `XML`. Depending on the browser you're using and your configuration, it will save the downloaded file e.g. into the `Download` directory on your computer.
     [[pics/pubmed_export.png|Exporting paper(s) as XML from PubMed]]
-  * Open the exported file and copy the entire XML content into your clipboard (see note on the bottom of the page if you get errors).
-    [[pics/pubmed_export_xml.png|Extract from exported XML file]]
 * Import the articles into SciPaMaTo
   * Access the PaperList page
   * Click the button`PubMed XML`
     [[pics/pubmed_import_trigger.png|Request XML import]]
-  * Paste the copied content of the XML file from your clipboard into the popup.
-    [[pics/pubmed_import_paste.png|Paste XML content into popup]]
-  * Click the button `Process`
+    [[pics/pubmed_import_1.png|Popup opens]]
+  * Load the content of the XML file into the text field of the popup. You have three ways of doing that:
+    * Click the button `Add files` and select the downloaded XML file from PubMed (probably waiting in your download folder). It will load the content into the text field.
+    * If you have a file explorer open with the downloaded file ready, you can simply drag the file from your file explorer and drop it on the `Add file` button. It will also load the content, without you having to search for the file.
+    * If you have the XML file already open (in a text editor, e.g. Notepad++), you can simply use your copy paste functionality to paste the content into the text field directly. Warning: Do not copy from a browser window. The format will not be correct.
+    [[pics/pubmed_import_2.png|XML content loaded into popup]]
+  * Click the button `Process` (or `Cancel` to abort the import).
 
 SciPaMaTo now tries to parse the XML and extract the articles contained within. For each article, SciPaMaTo checks if there is already an article with the given PMID.
 
@@ -215,16 +217,3 @@ SciPaMaTo now tries to parse the XML and extract the articles contained within. 
 If your XML contains more than one PubMed article, SciPaMaTo informs you about the import status of every single article.
 
 [[pics/pubmed_import_multiple.png|Importing multiple papers via XML import from PubMed]]
-
-**One note about copying the XML file from PubMed:** If your browser opens the XML file within a browser window, it might state a message on top about missing style information. This message is not part of the XML document itself and must not be copied and later pasted into the SciPaMaTo popup, as the additional text results in an invalid XML and therefore an import error. Only copy from 
-
-```
-<?xml version="1.0"?>
-```
-all the way down to 
-
-```
-</PubmedArticleSet>
-```
-
-The recommended way to open the XML file is in a decent editor (e.g. NotePad++ on Windows).
