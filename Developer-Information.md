@@ -7,12 +7,13 @@ While scipamato before version 0.5.0 has supported two databases (H2 and Postgre
 ### Preparing the database (required once)
 
 * Install PostgreSQL and configure (I currently develop with version 9.6.3)
-* Create the database `scipamato` and the administrative user `scipamadmin` for the Flyway migrations.
+* Create the database `scipamato`, the administrative user `scipamadmin` for the Flyway migrations as well as the application user `scipamato`.
   * As user `postgres`:
     `$ createdb scipamato`
   * `psql`
     * `CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';`
     * `GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;`
+    * `CREATE USER scipamato PASSWORD 'scipamato';`
     
   If you use a different username or password (and maybe you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in `application-postgres.properties` file. You could e.g. create your own `application.properties` in the same directory as the jar.
 
