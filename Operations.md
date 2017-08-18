@@ -22,8 +22,9 @@
   * `psql`
     * `CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';`
     * `GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;`
+    * `CREATE USER scipamato PASSWORD 'scipamato';`
 
-Note: The Flyway migration will create the operational user 'scipamato' during it's first run. You'll be able to change the password for that later too.
+Note: You'll be able to change the password for the operational user scipamato later too.
 
 ## Initialize the application
 
