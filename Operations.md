@@ -23,6 +23,7 @@
     * `CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';`
     * `GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;`
     * `CREATE USER scipamato PASSWORD 'scipamato';`
+    * `GRANT CONNECT  ON DATABASE scipamato TO scipamato;`
 
 Note: You'll be able to change the password for the operational user scipamato later too.
 
