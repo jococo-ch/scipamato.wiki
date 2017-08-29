@@ -10,12 +10,13 @@
 .  Select menu `Paper`
 .  Click the button `New Paper`.
 +
-image::entering_papers_01_new.png[]
+image::entering_papers_01_new.png[Initiating a new Paper]
 
 .  The entry page opens. Initially, SciPaMaTo will provide special
 values indicating 'not available' in all required fields, i.e. for all
 fields that are guarded by the database to not have missing values.
-[[pics/entering_papers_01a_na.png|alt=N.a. values in new papers]]
++
+image::entering_papers_01a_na.pngi[N.a. values in new papers]
 
 The paper in this state is not saved yet, but it's saveable, as all
 required fields have _some_ value. You could either click the button
