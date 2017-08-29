@@ -1,19 +1,18 @@
 :toc:
+:imagesdir: ./pics
 
 [[entering-a-new-paper]]
-Entering a New Paper
---------------------
+= Entering a New Paper
 
 [[overview]]
-Overview
-~~~~~~~~
+== Overview
 
-1.  Select menu `Paper`
-2.  Click the button `New Paper`.
+.  Select menu `Paper`
+.  Click the button `New Paper`.
 +
-image::pics/entering_papers_01_new.png[]
+image::entering_papers_01_new.png[]
 
-3.  The entry page opens. Initially, SciPaMaTo will provide special
+.  The entry page opens. Initially, SciPaMaTo will provide special
 values indicating 'not available' in all required fields, i.e. for all
 fields that are guarded by the database to not have missing values.
 [[pics/entering_papers_01a_na.png|alt=N.a. values in new papers]]
