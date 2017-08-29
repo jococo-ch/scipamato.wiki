@@ -10,7 +10,8 @@ Overview
 
 1.  Select menu `Paper`
 2.  Click the button `New Paper`.
- image::pics/entering_papers_01_new.png[]
++
+image::pics/entering_papers_01_new.png[]
 
 3.  The entry page opens. Initially, SciPaMaTo will provide special
 values indicating 'not available' in all required fields, i.e. for all
