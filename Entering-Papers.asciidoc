@@ -1,3 +1,5 @@
+:toc:
+
 [[entering-a-new-paper]]
 Entering a New Paper
 --------------------
@@ -8,7 +10,9 @@ Overview
 
 1.  Select menu `Paper`
 2.  Click the button `New Paper`.
-[[pics/entering_papers_01_new.png|alt=Initiating a new Paper]]
+
+image::pics/entering_papers_01_new.png
+
 3.  The entry page opens. Initially, SciPaMaTo will provide special
 values indicating 'not available' in all required fields, i.e. for all
 fields that are guarded by the database to not have missing values.
