@@ -1,1 +1,6 @@
-= Test Page =
+= Header 1
+
+== Header 2
+
+See <<../Entering-Papers#,Entering Papers>>.
+
