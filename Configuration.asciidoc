@@ -68,7 +68,7 @@ The following example provides the default values (except the database
 profile!). There's no need to use this specific version. But you can use it as a
 template to change specific values to configure your preferred choices.
 
-[source,in]
+[source,ini]
 ----
 #
 # Application specific settings
