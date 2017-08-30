@@ -3,9 +3,16 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
-:icons: font
 :imagesdir: ./pics
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:icons: font
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
 
 [[the-search-order]]
 == The Search Order
