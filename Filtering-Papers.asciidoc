@@ -1,5 +1,10 @@
 = Filtering Papers
 Urs Joss <urs.joss@gmx.ch>
+:toc:
+:sectnums:
+:imagesdir: ./pics
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:icons: font
 ifdef::env-github[]
 :tip-caption: :bulb:
 :note-caption: :information_source:
@@ -7,11 +12,6 @@ ifdef::env-github[]
 :caution-caption: :fire:
 :warning-caption: :warning:
 endif::[]
-:icons: font
-:toc:
-:sectnums:
-:imagesdir: ./pics
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 
 The menu entry `Papers` provides you a complete list of the papers maintained
 within SciPaMaTo. There are simple filters you can use to narrow down the
