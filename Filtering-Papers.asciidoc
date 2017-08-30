@@ -1,3 +1,5 @@
+= Filtering Papers
+Urs Joss <urs.joss@gmx.ch>
 ifdef::env-github[]
 :tip-caption: :bulb:
 :note-caption: :information_source:
@@ -5,9 +7,6 @@ ifdef::env-github[]
 :caution-caption: :fire:
 :warning-caption: :warning:
 endif::[]
-
-= Filtering Papers
-Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
 :imagesdir: ./pics
