@@ -1,9 +1,9 @@
 [[filtering-pages]]
 = Filtering Pages
 Urs Joss <urs.joss@gmx.ch>
+:icons: font
 :toc:
 :sectnums:
-:icons: awesome
 :imagesdir: ./pics
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 
