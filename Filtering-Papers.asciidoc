@@ -1,7 +1,6 @@
-[[filtering-pages]]
-= Filtering Pages
-Urs Joss <urs.joss@gmx.ch>
 :icons: font
+
+Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
 :imagesdir: ./pics
