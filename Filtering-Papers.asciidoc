@@ -1,3 +1,4 @@
+= Filtering Papers
 Urs Joss <urs.joss@gmx.ch>
 :icons: font
 :toc:
