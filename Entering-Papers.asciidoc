@@ -32,11 +32,11 @@ saved at least once.
 
 * A paper that has not yet been saved:
 
-[[pics/entering_papers_02a_unsaved.png|Unsaved paper]]
+image:entering_papers_02a_unsaved.png[Unsaved paper]
 
 * Apaper that has been saved:
 
-[[pics/entering_papers_02b_saved.png|Saved paper]]
+image:entering_papers_02b_saved.png[Saved paper]
 
 [[required-fields]]
 === Required Fields
@@ -73,7 +73,7 @@ The easiest way to start entering the real values is by importing from
 PubMed. All you need to do is supplying the `PMID` and hitting the
 button `PubMed`.
 
-[[pics/entering_paper_pmid_pubmed_sync_01.png|Supply PMID]]
+image:entering_paper_pmid_pubmed_sync_01.png[Supply PMID]
 
 SciPaMaTo will access PubMed through it's API (Application Programming
 Interface, see https://www.ncbi.nlm.nih.gov/home/develop/api/[PubMed]),
@@ -82,7 +82,7 @@ If the field in SciPaMaTo is empty or contains the respective 'n.a.'
 value, SciPaMaTo fills the Pubmed value into the respective SciPaMaTo
 field.
 
-[[pics/entering_paper_pmid_pubmed_sync_02.png|Synchronized from PubMed]]
+image:entering_paper_pmid_pubmed_sync_02.png[Synchronized from PubMed]
 
 The fields that can be extracted from PubMed are:
 
@@ -114,13 +114,15 @@ Let's illustrate the comparison of already entered papers with the
 current PubMed:
 
 SciPaMaTo will provide feedback after having processed the PubMed data.
-If * all fields were already supplied and match the fields from PubMed,
+If
+
+* all fields were already supplied and match the fields from PubMed,
 SciPaMaTo simply confirms that all fields match.
-[[pics/entering_papers_pubmed_synch_allequal.png|All compared fields
-match]] * one or some fields are populated but differ from the content
+image:entering_papers_pubmed_synch_allequal.png[All compared fields match]
+
+* one or some fields are populated but differ from the content
 coming from PubMed, SciPaMaTo let's you know the PubMed content:
-[[pics/entering_papers_pubmed_synch_issues.png|Two compared fields
-differ]]
+image:entering_papers_pubmed_synch_issues.png[Two compared fields differ]
 
 [[validated-fields]]
 === Validated Fields
@@ -146,7 +148,7 @@ space.
 * Multiple authors are separated by commas.
 * The last author must be followed by a period (`.`).
 
-[[pics/entering_papers_03a_authors.png|Example for the Authors field]]
+image:entering_papers_03a_authors.png[Example for the Authors field]
 
 [[publication-year]]
 ==== Publication Year
@@ -166,7 +168,7 @@ https://www.crossref.org/blog/dois-and-matching-regular-expressions/
 * It further continues with at least one character out of `-._;()/:`,
 capital letters or digits
 
-[[pics/entering_papers_03b_doi1.png|Example for the DOI field]]
+image:entering_papers_03b_doi1.png[Example for the DOI field]
 
 We'll have to extend it if we run into problems with it.
 
@@ -186,8 +188,7 @@ Author field.
 This can be useful if the parsing logic built into SciPaMaTo to extract
 the first author is not suitable.
 
-[[pics/entering_papers_04_first_author.png|Manually overriding the first
-author]]
+image:entering_papers_04_first_author.png[Manually overriding the first author]
 
 [[codes]]
 === Codes
@@ -218,7 +219,7 @@ CodeClass 1 into the field Main Exposure Agent. If you want to change
 the latter, you have to clear the codes from code class 1 and restart
 again until the Main Exposure Agent matches your intent.
 
-[[pics/entering_papers_05_main_code_cc1.png|Main Code of CodeClass 1]]
+image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
 [[attached-documents]]
 === Attached Documents
@@ -229,7 +230,7 @@ type of document (Word, Excel etc.). Once the files are uploaded, you
 can open them by clicking the file name. Click the trash icon to delete
 an attachment.
 
-[[pics/attachments.png|Attachment tab]]
+image:attachments.png[Attachment tab]
 
 There are two ways how to upload documents:
 
@@ -287,11 +288,12 @@ the article) you want to export
 * Export the article(s) to file using file format `XML`. Depending on
 the browser you're using and your configuration, it will save the
 downloaded file e.g. into the `Download` directory on your computer.
-[[pics/pubmed_export.png|Exporting paper(s) as XML from PubMed]]
+image:pubmed_export.png[Exporting paper(s) as XML from PubMed]
 * Import the articles into SciPaMaTo
 * Access the PaperList page
-* Click the button`PubMed XML` [[pics/pubmed_import_trigger.png|Request
-XML import]][[pics/pubmed_import_1.png|Popup opens]]
+* Click the button`PubMed XML`
+image:pubmed_import_trigger.png[Request XML import]
+image:pubmed_import_1.png[Popup opens]
 * Load the content of the XML file into the text field of the popup. You
 have three ways of doing that:
 ** Click the button `Add files` and select the downloaded XML file from
@@ -305,7 +307,7 @@ search for the file.
 Notepad++), you can simply use your copy paste functionality to paste
 the content into the text field directly. Warning: Do not copy from a
 browser window. The format will not be correct.
-[[pics/pubmed_import_2.png|XML content loaded into popup]]
+image:pubmed_import_2.png[XML content loaded into popup]
 * Click the button `Process` (or `Cancel` to abort the import).
 
 SciPaMaTo now tries to parse the XML and extract the articles contained
@@ -314,14 +316,12 @@ article with the given PMID.
 
 * If the article exists within SciPaMaTo, it does not import the
 PubMedArticle and informs you about it.
-[[pics/pubmed_import_exists.png|Import unsuccessful due to paper already
-existing]]
+image:pubmed_import_exists.png[Import unsuccessful due to paper already existing]
 * If the article is new, SciPaMaTo saves the article with the
 information extracted from the XML and also lets you know about it.
-[[pics/pubmed_import_imported.png|Successful import into SciPaMaTo]]
+image:pubmed_import_imported.png[Successful import into SciPaMaTo]
 
 If your XML contains more than one PubMed article, SciPaMaTo informs you
 about the import status of every single article.
 
-[[pics/pubmed_import_multiple.png|Importing multiple papers via XML
-import from PubMed]]
+image:pubmed_import_multiple.png[Importing multiple papers via XML import from PubMed]
