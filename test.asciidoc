@@ -2,5 +2,5 @@
 
 == Header 2
 
-See <<../Entering-Papers#,Entering Papers>>.
+See <<../wiki/Entering-Papers#,Entering Papers>>.
 
