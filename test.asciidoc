@@ -1,6 +1,0 @@
-= Header 1
-
-== Header 2
-
-See link:https://github.com/ursjoss/scipamato/wiki/Entering-Papers[Entering Papers]
-
