@@ -1,6 +1,5 @@
-:icons: font
-
 Urs Joss <urs.joss@gmx.ch>
+:icons: font
 :toc:
 :sectnums:
 :imagesdir: ./pics
