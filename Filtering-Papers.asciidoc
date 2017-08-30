@@ -1,0 +1,113 @@
+[[filtering-pages]]
+= Filtering Pages
+Urs Joss <urs.joss@gmx.ch>
+:toc:
+:sectnums:
+:imagesdir: ./pics
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+
+The menu entry `Papers` provides you a complete list of the papers maintained
+within SciPaMaTo. There are simple filters you can use to narrow down the
+selection of papers.
+
+image:paper_list_page.png[paper list page]
+
+[[filtering-records]]
+== Filtering records
+
+You can filter the records by entering a search string into any one or more of
+the filter fields. Press Enter to start querying the filtered data.
+
+The text you enter into the filter fields can appear anywhere in the fields that
+are searched.
+
+If you enter search strings into more than one filter field, a paper has to
+match all filter criteria to be part of the resulting list (`AND` search).
+
+All filters are case insensitive, e.g. you'll find the author 'Dorans'
+regeardless of whether you're filtering by 'dorans', 'Dorans', 'DORANS' or even
+'dOrAnS'.
+
+[[number-search]]
+=== Number Search
+
+The field searched numerically is the following:
+
+* Number (No.)
+
+image:paper_list_filter_number.png[Field searched with number search]
+
+NOTE: You can only enter a single number, no wildcards, no ranges etc.
+
+[[method-search]]
+=== Method Search
+
+The fields searched are the following:
+
+* Methods
+* Study Design
+* Outcome
+* Pollutant
+* Exposure Assessment
+* Statistical Method
+* Confounders
+
+image:paper_list_filter_method.png[Fields searched with method search]
+
+[[authors-search]]
+=== Authors Search
+
+The fields searched are the following:
+
+* Authors
+* First Author
+
+image:paper_list_filter_authors.png[Fileds search with authors search]
+
+[[publication-year]]
+=== Publication Year
+
+There are two filter fields:
+
+* Pub. Year (from) Limit the list of papers to those issued in the specified
+year or later.
+* Pub. Year (until) Limit the list of papers to those issued in the specified
+year or before
+
+If you enter a value in both fields, you are limiting the list of papers to
+those issued in or between the two specified years.
+
+[[all-other-fields]]
+=== All other fields
+
+Any search term entered into the `Search all other fields` filter field will be
+applied to all other fields, i.e.
+
+* DOI
+* Location
+* Title
+* Goals
+* Population
+* Place/Country (study name)
+* Participants
+* Study Duration
+* Results
+* Exposure (Range)
+* Effect Estimate/Results
+* Measured Outcome
+* Comment
+* Internal
+* Original Abstract
+
+NOTE: ID and PMID is currently not searched from this page.
+
+[[sorting-the-results]]
+== Sorting the results
+
+Note that the sort indicator is in the _right_ of the column title. This can be
+a little confusing if the column is very wide.
+
+image:sort_indicator.png[The sort indicator in the result list]
+
+The fourth sort indicator in the screen shot above belongs to _Year_ while the
+sort indicator for Title is on the very far right.
