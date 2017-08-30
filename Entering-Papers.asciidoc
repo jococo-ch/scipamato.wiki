@@ -2,10 +2,10 @@
 :imagesdir: ./pics
 
 [[entering-a-new-paper]]
-= Entering a New Paper
+== Entering a New Paper
 
 [[overview]]
-== Overview
+=== Overview
 
 .  Select menu `Paper`
 .  Click the button `New Paper`.
@@ -36,8 +36,7 @@ saved at least once.
 [[pics/entering_papers_02b_saved.png|Saved paper]]
 
 [[required-fields]]
-Required Fields
-~~~~~~~~~~~~~~~
+=== Required Fields
 
 The following fields are required - you cannot save the paper before
 they have some valid value to all of them:
@@ -65,8 +64,7 @@ In new papers SciPaMaTo fills the remaining required fields with dummy
 Make sure you replace those dummy values with the real data.
 
 [[entering-the-paper]]
-Entering the paper
-~~~~~~~~~~~~~~~~~~
+=== Entering the paper
 
 The easiest way to start entering the real values is by importing from
 PubMed. All you need to do is supplying the `PMID` and hitting the
@@ -122,24 +120,21 @@ coming from PubMed, SciPaMaTo let's you know the PubMed content:
 differ]]
 
 [[validated-fields]]
-Validated Fields
-~~~~~~~~~~~~~~~~
+=== Validated Fields
 
 Next to the required fields, there are some additional validations, that
 try to guarantee meeting some minimum requirements about valid papers.
 The following fields are validated:
 
 [[number]]
-Number
-^^^^^^
+==== Number
 
 The number must be a postive number which has not yet been assigned to
 another paper. SciPaMaTo will supply a free number, but you're free to
 change it - as long as it meets the validation criteria.
 
 [[authors]]
-Authors
-^^^^^^^
+==== Authors
 
 The authors field matches the authors from PubMed.
 
@@ -151,14 +146,12 @@ space.
 [[pics/entering_papers_03a_authors.png|Example for the Authors field]]
 
 [[publication-year]]
-Publication Year
-^^^^^^^^^^^^^^^^
+==== Publication Year
 
 The publication year must be in the range of [1500, 2100].
 
 [[digital-object-identifier-doi]]
-Digital Object Identifier (DOI)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==== Digital Object Identifier (DOI)
 
 Validation of DOI can become very complex. SciPaMaTo applies a
 reasonably balanced regex pattern that should match the use cases. See:
@@ -177,8 +170,7 @@ We'll have to extend it if we run into problems with it.
 For further reference about DOI, see https://www.doi.org/
 
 [[deriving-the-first-author-from-authors]]
-Deriving the First Author from Authors
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+=== Deriving the First Author from Authors
 
 SciPaMaTo tries to pick the first author from the authors field
 dynamically and place it into the First Author field (only the name,
@@ -195,8 +187,7 @@ the first author is not suitable.
 author]]
 
 [[codes]]
-Codes
-~~~~~
+=== Codes
 
 On the third tab of the paper entry page, there are eight code
 categories providing different classes of codes. You can select one or
@@ -217,8 +208,7 @@ are shown. You can type part of the name of an option, including the
 code itself.
 
 [[main-exposure-agent]]
-Main Exposure Agent
-~~~~~~~~~~~~~~~~~~~
+=== Main Exposure Agent
 
 SciPaMaTo automatically populates the code of the first chosen option of
 CodeClass 1 into the field Main Exposure Agent. If you want to change
@@ -228,8 +218,7 @@ again until the Main Exposure Agent matches your intent.
 [[pics/entering_papers_05_main_code_cc1.png|Main Code of CodeClass 1]]
 
 [[attached-documents]]
-Attached Documents
-~~~~~~~~~~~~~~~~~~
+=== Attached Documents
 
 You can attach documents to a paper by uploading it in the `Attachments`
 tab. It is recommended to upload PDF documents, but you can upload any
@@ -253,12 +242,10 @@ note that the progress bars continue to spin after the upload is
 finished. Just click on Cancel to remove them if they disturb you.
 
 [[importing-papers-from-pubmed]]
-Importing Papers from PubMed
-----------------------------
+== Importing Papers from PubMed
 
 [[introduction]]
-Introduction
-~~~~~~~~~~~~
+=== Introduction
 
 Next to the possiblity to import or compare a papers field with PubMed
 from within the paper using `PMID`, there's another way of importing one
@@ -285,8 +272,7 @@ the paper to have SciPaMaTo validate your paper and highlight mandatory
 fields that have not yet been provided.
 
 [[the-procedure]]
-The Procedure
-~~~~~~~~~~~~~
+=== The Procedure
 
 In order to import one or more articles into SciPaMaTo, you need to
 perform the following steps:
