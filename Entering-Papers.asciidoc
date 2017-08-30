@@ -1,4 +1,7 @@
+= Entering Papers
+Urs Joss <urs.joss@gmx.ch>
 :toc:
+:sectnums:
 :imagesdir: ./pics
 
 [[entering-a-new-paper]]
