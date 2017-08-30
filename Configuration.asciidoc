@@ -10,7 +10,7 @@ same directory where your `scipamato.jar` resides.
 
 The properties are of the following form:
 
-[source,ini]
+[source,properties]
 ----
 specific.property.name=value
 ----
@@ -68,7 +68,7 @@ The following example provides the default values (except the database
 profile!). There's no need to use this specific version. But you can use it as a
 template to change specific values to configure your preferred choices.
 
-[source,ini]
+[source,properties]
 ----
 #
 # Application specific settings
