@@ -149,7 +149,7 @@ modification time:
 
 image:created_lastmod_search_1.png[Search by creator and by modification time stamp]
 
-NOTE: The date has to be entered as follows:
+The date has to be entered as follows:
 
 Date only:: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be
 quoted or not. Depending on the search operation, it will be complemented with
