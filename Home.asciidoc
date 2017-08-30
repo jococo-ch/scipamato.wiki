@@ -1,26 +1,26 @@
 = SciPaMaTo Wiki
 Urs Joss <urs.joss@gmx.ch>
-:wiki_root: https://github.com/ursjoss/scipamato/wiki/
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 
 Welcome to the scipamato wiki!
 
 '''''
 
-Entering new papers in link:{wiki_root}Entering-Papers[Entering Papers]
+Entering new papers in {pagelink}Entering-Papers[Entering Papers]
 
 Listing Papers with simple filtering capability is described in
-[[Filtering Papers]]
+{pagelink}Filtering-Papers[Filtering Papers]
 
-Searching for papers is described in [[Searches]]
-
-'''''
-
-Configuring SciPaMaTo: [[Configuration]]
+Searching for papers is described in {pagelink}Searches[Searches]
 
 '''''
 
-More information for developers: [[Developer-Information]]
+Configuring SciPaMaTo: {pagelink}Configuration[Configuration]
 
 '''''
 
-More information for Operations: [[Operations]]
+More information for developers: {pagelink}Developer-Information[Developer Information]
+
+'''''
+
+More information for Operations: {pagelink}Operations[Operations]
