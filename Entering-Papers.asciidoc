@@ -2,6 +2,7 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
+:icons: font
 :imagesdir: ./pics
 
 [[entering-a-new-paper]]

@@ -3,6 +3,7 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
+:icons: font
 :imagesdir: ./pics
 
 You can provide a configuration file `application.properties` and put it in the
