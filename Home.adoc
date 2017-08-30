@@ -1,8 +1,12 @@
+= SciPaMaTo Wiki
+Urs Joss <urs.joss@gmx.ch>
+:wiki_root: https://github.com/ursjoss/scipamato/wiki/
+
 Welcome to the scipamato wiki!
 
 '''''
 
-Entering new papers in [[Entering Papers]]
+Entering new papers in link:{wiki_root}Entering-Papers
 
 Listing Papers with simple filtering capability is described in
 [[Filtering Papers]]
