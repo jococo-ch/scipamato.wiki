@@ -38,8 +38,8 @@ migrations.
 ----
 createdb -E utf8 scipamato
 ----
-
-** Start the PostrgreSQL interactive terminal:
++
+Start the PostrgreSQL interactive terminal:
 +
 [source,bash]
 ----
