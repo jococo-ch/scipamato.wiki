@@ -199,7 +199,11 @@ term. This will result in a _NOT_ condition, see explanations below.
 
 The different search modes are illustrated with a search in the field `author`:
 
-Contains:: `turner` (or also any of `"turner"`, `=turner` or `="turner"`) will
+Equals:: `"turner mc."` (or `="turner mc."`) will
+return any paper where the author field entirely matches the string 'turner mc.',
+it would find papers with the single author Turner.
+
+Contains:: `turner` (or also `=turner`) will
 return any paper where the author field contains the string 'turner', regardless
 of where in the field the string appears. It would find e.g.
 
@@ -208,8 +212,11 @@ Beckermann BS, Samet, JM.
 ** Cohen A, Turner MC.
 ** Footurnerbar M.
 
-Does not contain:: `-turner` (`-"turner"`) will exclude any paper that contains
-turner
+Does not contain:: `-turner` will exclude any paper that contains
+turner, wherever the string appears in the field.
+
+Does not equal:: `-"turner mc."` will list any paper that is not written by turner _allone_.
+
 Starting with some string:: `turner*` (or `"turner*"`). The field has to start
 with the string 'turner' and may continue with anything (or nothing) beyond it.
 
