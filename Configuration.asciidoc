@@ -106,6 +106,7 @@ server.port=8080
 spring.http.multipart.max-file-size=10MB
 spring.http.multipart.max-request-size=10MB
 
+
 #
 # Logging specification
 #
@@ -114,9 +115,24 @@ spring.http.multipart.max-request-size=10MB
 logging.file=log/scipamato.log
 logging.level.root=INFO
 
+
+#
+# Database Configuration
+#
+#############################
+
+spring.datasource.hikari.jdbc-url=jdbc:postgresql://localhost:5432/scipamato
+spring.datasource.hikari.username=scipamato
+spring.datasource.hikari.password=scipamato
+
+
 #
 # Database Migration settings (FlyWay)
 #
 
 flyway.cleanDisabled=true
+flyway.user=scipamadmin
+flyway.password=scipamadmin
 ----
+
+If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.

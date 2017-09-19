@@ -86,7 +86,7 @@ Other configuration options are described in the {pagelink}Configuration[Configu
 +
 * run the application in order to kick off the DB Flyway migration:
 
-`java -jar scipamato.jar`
+`./scipamato.jar`
 
 [[amend-credentials-and-configuration]]
 == Amend credentials and configuration
@@ -108,7 +108,7 @@ Start the application again and access through the browser:
 
 [source,bash]
 ----
-java -jar scipamato.jar
+./scipamato.jar
 ----
 
 Access the application through the web browser, e.g. on `http://localhost:8080/`
