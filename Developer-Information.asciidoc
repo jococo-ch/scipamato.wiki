@@ -125,17 +125,14 @@ image:sts.png[alt=STS spring boot configuration]
 [[running-tests]]
 === Running tests
 
-[[running-tests-via-maven]]
-==== Running tests via maven
-
-The project is configured to always run the Flyway migrations and the jOOQ model
-generation.
+[[running-non-db-tests-via-maven]]
+==== Running non-database tests via maven
 
 The surefire plugin is configured to run the normal tests, but not page/panel
-tests or integration tests without explicitly activating those tests via
+tests or database integration tests without explicitly activating those tests via
 profiles. Examples:
 
-Run the fast tests - excluding wicket page/panel tests and integration tests:
+Run the fast tests - excluding wicket page/panel tests and database integration tests:
 
 [source,bash]
 ----
@@ -149,11 +146,36 @@ Run the wicket tests only -- ignoring normal tests or integrationTests:
 mvn clean install -PpageTests
 ----
 
+[[running-db-tests-via-maven]]
+==== Running database tests via maven
+
+The database test require some stable sample data to run the test against. We therefore
+need a dedicated datbase which is prefilled with some test specific reference data.
+
+===== Preparation of the database (once only)
+
+** Create the test database as user `postgres`:
++
+----
+createdb scipamato_it
+----
+
+** Start the PostgreSQL interactive terminal `psql`
++
+[source,sql]
+----
+GRANT ALL PRIVILEGES ON DATABASE scipamato_it to scipamadmin WITH GRANT OPTION;
+GRANT CONNECT  ON DATABASE scipamato_it TO scipamato;
+----
+
+The project is configured to always run the Flyway migrations and the jOOQ model
+generation.
+
 Run all tests (including wicket page/panel tests and integrationTests):
 
 [source,bash]
 ----
-mvn clean install -PallTests
+mvn clean install -PtestDb,allTests
 ----
 
 [[continuous-integration]]
