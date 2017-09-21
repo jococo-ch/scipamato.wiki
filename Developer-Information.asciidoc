@@ -194,8 +194,10 @@ One Jenkins job is running all test for continuous integration purposes:
 |Project Name |SciPaMaTo-Master
 |Project URL |https://github.com/ursjoss/scipamato/
 |POM |implementation/scipamato/pom.xml
-|Goals and Options |clean install -PallTests
+|Goals and Options |clean install -PpageTests
 |==================================================
+
+NOTE: The integration tests are skipped in this job, only up to pageTest is executed.
 
 I use this job also as release job, with the following release specific settings
 for the `Maven Release Build`:
@@ -243,8 +245,11 @@ A second job runs the static code analysis for Sonar:
 
 |POM |implementation/scipamato/pom.xml
 
-|Goals and Options |clean org.jacoco:jacoco-maven-plugin:prepare-agent install
--Psonar-coverage sonar:sonar
+|Goals and Options |clean org.jacoco:jacoco-maven-plugin:prepare-agent install -PtestDb,sonar-coverage sonar:sonar
 |===============================================================================
+
+NOTE: The profile `sonar-coverage` runs _all_ test and therefore needs to point to the test database `scipamato_it`.
+Naturally that database needs to be set up and configured on the server hosting jenkins. See 
+https://github.com/ursjoss/scipamato/wiki/Developer-Information#211-preparing-the-database-required-once[instructions] on setting up the databases.
 
 image:sonar.png[alt=Sonar Dashboard]
