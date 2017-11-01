@@ -14,20 +14,34 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
+
 [[Login]]
 == Login
 
-You need to log in into the application in order to view or modify data.
+image:scipamato_menu.png[The menu structure]
 
-In a clean installation, you can use the username / password: _admin_ / _admin_
+You need to log into the application with a username and password in order to view or modify data.
+
+The users and passwords are stored in the database. In a clean installation, you can use the preconfigured 
+username / password: _admin_ / _admin_
+
+A proper user management page has not yet been implemented and is subject to further iterations.
+
 
 [[Menu]]
 == Menu
 
-image:scipamato_menu.png[The menu structure]
+The menu entires on the left hand side offer the core functionality of SciPaMaTo:
 
-The two entries on the right point to external URLs on Github:
+Papers:: Listing papers (including simple filtering capabilties); entering or importing new papers; providing PDF reports.
 
-* Help: points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
-* The build version number points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document.
+Search:: Complex search capabilities
+
+The menu entries on the right hand side offer information and additional functionality:
+
+Help:: Points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
+
+Version number:: Tells you what version of the application you're acutally running. The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the github project.
+
+Logout:: Invalidates your users session.
 
