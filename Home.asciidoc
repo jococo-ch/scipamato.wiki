@@ -6,6 +6,8 @@ Welcome to the scipamato wiki!
 
 '''''
 
+{pagelink}Introduction[Introduction]
+
 Entering new papers in {pagelink}Entering-Papers[Entering Papers]
 
 Listing Papers with simple filtering capability is described in

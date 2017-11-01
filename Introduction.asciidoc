@@ -1,0 +1,33 @@
+[[introduction]]
+= Introduction
+Urs Joss <urs.joss@gmx.ch>
+:toc:
+:sectnums:
+:imagesdir: ./pics
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:icons: font
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+[[Login]]
+== Login
+
+You need to log in into the application in order to view or modify data.
+
+In a clean installation, you can use the username / password: _admin_ / _admin_
+
+[[Menu]]
+== Menu
+
+image:scipamato_menu.png[The menu structure]
+
+The two entries on the right point to external URLs on Github:
+
+* Help: points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
+* The build version number points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document.
+
