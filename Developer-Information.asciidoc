@@ -93,7 +93,7 @@ password. Of course you can change that afterwards too and provide the changed
 password in your local `application.properties`/`db.properties`
 
 [[preparing-the-public-database]]
-==== Preparing the database for the core application (required once)
+==== Preparing the database for the public application (required once)
 
 * Create the database `scipamato_public`, the administrative user `scipamadminpub` for the
 Flyway migrations as well as the application user `scipamatopub`. Make sure you're logged
