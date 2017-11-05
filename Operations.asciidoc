@@ -176,8 +176,11 @@ spring.datasource.hikari.username=scipamato
 spring.datasource.hikari.password=${your new password}
 ----
 
+[[test-drive-your-application]]
+== Test drive your application
+
 [[test-drive-the-core-application]]
-== Test drive the core application
+=== Test drive the core application
 
 Start the core application again and access through the browser:
 
@@ -191,7 +194,7 @@ Access the application through the web browser, e.g. on `http://localhost:8080/`
 
 
 [[test-drive-the-public-application]]
-== Test drive the public application
+=== Test drive the public application
 
 Start the public application again and access through the browser:
 
