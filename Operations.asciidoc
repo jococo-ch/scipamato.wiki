@@ -102,10 +102,13 @@ later too.
 [[initialize-the-application]]
 == Initialize the application
 
+[[initializte-the-core-application]]
+=== Initialize the core application
+
 * Create a target directory for the application (e.g. `/opt/scipamato`)
-* Copy the scipamato.jar file into the target directory and make it executable,
+* Copy the scipamato-core-web-${version}.jar file into the target directory (I'm not showing the version here) and make it executable,
 e.g. on linux: +
-`chmod u+x scipamato.jar`
+`chmod u+x scipamato-core-web.jar`
 * Provide the following file `application.properties` in the target directory
 (change the server port according your requirements): 
 +
@@ -118,17 +121,47 @@ db.schema=public
 
 # Database Migration with Flyway flyway.user=scipamadmin
 flyway.password=scipamadmin
-flyway.locations=db/migration/common/,db/migration/postgresql/
 ----
 <1> the port configured with`server.port`
 should be open for inbound connection. You might need to adjust the firwall
 accordingly. 
 +
-Other configuration options are described in the {pagelink}Configuration[Configuration] Page 
+Other configuration options are described in the {pagelink}Configuration-Core[Configuration-Core] Page 
 +
 * run the application in order to kick off the DB Flyway migration:
 
-`./scipamato.jar`
+`./scipamato-core-web.jar`
+
+
+[[initializte-the-public-application]]
+=== Initialize the public application
+
+* Create a target directory for the application (e.g. `/opt/scipamato-public`)
+* Copy the scipamato-public-web-${version}.jar file into the target directory (I'm skipping the version here) and make it executable,
+e.g. on linux: +
+`chmod u+x scipamato-public-web.jar`
+* Provide the following file `application.properties` in the target directory
+(change the server port according your requirements): 
++
+[source,properties]
+----
+server.port=8080
+
+spring.datasource.hikari.jdbc-url=jdbc:postgresql://${db_host}:${db_port}/scipamato_public # <1>
+db.schema=public
+
+# Database Migration with Flyway flyway.user=scipamadmin
+flyway.password=scipamadminpub
+----
+<1> the port configured with`server.port`
+should be open for inbound connection. You might need to adjust the firwall
+accordingly. 
++
+Other configuration options are described in the {pagelink}Configuration-Public[Configuration Public] Page 
++
+* run the application in order to kick off the DB Flyway migration:
+
+`./scipamato-public-web.jar`
 
 [[amend-credentials-and-configuration]]
 == Amend credentials and configuration
