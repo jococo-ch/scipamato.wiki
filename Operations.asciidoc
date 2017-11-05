@@ -20,7 +20,10 @@ endif::[]
 * Make sure you have a running installation of PostgreSQL (I use 9.6) - make
 sure it has UTF8 encoding (default on Linux, in case of windows, see
 https://gist.github.com/ffmike/877447[here]).
-* Define your choice for the following properties (I'll stick with the defaults
+
+=== Initialize the Core database
+
+* Define your choice for the following core-specific properties (I'll stick with the defaults
 further down - adjust if you use different ones - and you should at least
 specify a different password!):
  db_name:: name for the database in your postgres instance (default
@@ -29,7 +32,7 @@ specify a different password!):
 `scipamadmin`)
  flyway.password:: password for above database user (default `scipamadmin`).
  db_host::
- db_port:: Also keep the hostname and the port ready your PostgreSQL listens on
+ db_port:: Also keep the hostname and the port ready your PostgreSQL listens on (default 8080)
 * Create the database `scipamato` and the administrative user for the Flyway
 migrations.
 ** As user `postgres`: 
@@ -52,6 +55,45 @@ CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';
 GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;
 CREATE USER scipamato PASSWORD 'scipamato';
 GRANT CONNECT  ON DATABASE scipamato TO scipamato;
+----
+
+NOTE: You'll be able to change the password for the operational user scipamato
+later too.
+
+=== Initialize the Public database
+
+* Define your choice for the following public-specific properties (I'll stick with the defaults
+further down - adjust if you use different ones - and you should at least
+specify a different password!):
+ db_name:: name for the database in your postgres instance (default
+`scipamato_public`)
+ flyway.user:: administrative user name for Flyway migration (default
+`scipamadminpub`)
+ flyway.password:: password for above database user (default `scipamadminpub`).
+ db_host::
+ db_port:: Also keep the hostname and the port ready your PostgreSQL listens on (default 8081)
+* Create the database `scipamato_public` and the administrative user for the Flyway
+migrations.
+** As user `postgres`: 
++
+[source,bash]
+----
+createdb -E utf8 scipamato_public
+----
++
+Start the PostrgreSQL interactive terminal:
++
+[source,bash]
+----
+psql
+----
++
+[source,sql]
+----
+CREATE USER scipamadminpub WITH CREATEROLE PASSWORD 'scipamadminpub';
+GRANT ALL PRIVILEGES ON DATABASE scipamato_public to scipamadminpub WITH GRANT OPTION;
+CREATE USER scipamatopub PASSWORD 'scipamatopub';
+GRANT CONNECT  ON DATABASE scipamato_public TO scipamatopub;
 ----
 
 NOTE: You'll be able to change the password for the operational user scipamato
