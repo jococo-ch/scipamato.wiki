@@ -58,8 +58,8 @@ Run maven in the `implementation/scipamato` directory. It will traverse through 
 While scipamato before version 0.5.0 has supported two databases (H2 and
 PostgreSQL), scipamato-0.5.0 and later only support PostgreSQL.
 
-[[preparing-the-database-required-once]]
-==== Preparing the database (required once)
+[[preparing-the-core-database]]
+==== Preparing the database for the core application (required once)
 
 * Install PostgreSQL and configure (I currently develop with version 9.6.5)
 * Create the database `scipamato`, the administrative user `scipamadmin` for the
@@ -83,13 +83,45 @@ GRANT CONNECT  ON DATABASE scipamato TO scipamato;
 ----
 
 If you use a different username or password (and maybe you should!), you'll need
-to override the property `flyway.user` and/or `flyway.password` defined in
-`application-postgres.properties` file. You could e.g. create your own
-`application.properties` in the same directory as the jar.
+to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunatly it's redundant):
+* `scipamato-core-web/src/main/resources/application.properties` (used runtime). You could also create your own `application.properties` in the same directory as the jar for that.
+* `scipamato-core-persistence-jooq/src/main/resources/db.properties` (used for the maven build)
 
 The Flyway scripts will create the operational user `scipamato` with a default
 password. Of course you can change that afterwards too and provide the changed
-password in your local `application.properties`
+password in your local `application.properties`/`db.properties`
+
+[[preparing-the-public-database]]
+==== Preparing the database for the core application (required once)
+
+* Create the database `scipamato_public`, the administrative user `scipamadminpub` for the
+Flyway migrations as well as the application user `scipamatopub`. Make sure you're logged
+on as user `postgres`:
+
+** Create the database:
++
+----
+createdb scipamato_public
+----
+
+** Start the PostgreSQL interactive terminal `psql`
++
+[source,sql]
+----
+CREATE USER scipamadminpub WITH CREATEROLE PASSWORD 'scipamadminpub';
+GRANT ALL PRIVILEGES ON DATABASE scipamato_public to scipamadminpub WITH GRANT OPTION;
+CREATE USER scipamatopub PASSWORD 'scipamatopub';
+GRANT CONNECT  ON DATABASE scipamato_public TO scipamatopub;
+----
+
+If you use a different username or password (and maybe you should!), you'll need
+to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunatly it's redundant):
+* `scipamato-public-web/src/main/resources/application.properties` (used runtime). You could also create your own `application.properties` in the same directory as the jar for that.
+* `scipamato-public-persistence-jooq/src/main/resources/db.properties` (used for the maven build)
+
+The Flyway scripts will create the operational user `scipamato` with a default
+password. Of course you can change that afterwards too and provide the changed
+password in your local `application.properties`/`db.properties`.
 
 [[clearing-the-database]]
 ==== Clearing the database
@@ -102,7 +134,9 @@ and other database objects. You can do this with the following maven command:
 mvn clean -PcleanDatabase
 ----
 
-Do not do this on production unless you know what you are doing!!! In fact, it
+Do not do this on production unless you know what you are doing!!! If you run this from the root directory in the project, it will clear both the core and the public databases. If you only want one of them, run it in the appropriate module (`scipamato-core-persistence-jooq` or `scipamato-public-persistence-jooq`).
+
+In fact, it
 is very strongly recommended on your production environment to prevent you (or
 Flyway) from doing this. You can find the relevant configuration property in the
 {pagelink}Configuration#database-migration[Configuration wiki page].
