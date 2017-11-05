@@ -17,7 +17,7 @@ Searching for papers is described in {pagelink}Searches[Searches]
 
 '''''
 
-Configuring SciPaMaTo: {pagelink}Configuration-of-SciPaMaTo-Core[Configuration]
+Configuring SciPaMaTo-Core: {pagelink}Configuration-Core[Configuration-Core]
 
 '''''
 
