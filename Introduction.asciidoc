@@ -29,6 +29,13 @@ SciPaMaTo-Core will not be publically accessible.
 
 SciPaMaTo-Public:: This application is the public face of SciPaMaTo. It will allow anonymous users from the internet to search the SciPaMaTo database. But not all information that is stored in the scope of SciPaMaTo-Core will be accessible in SciPaMaTo-Public.
 
+[[Languages]]
+== Languages
+
+The application currently has no explicit language switch but interprets the language settings of your browser.
+
+The user interface is currently implemented in English and in German. It is planned to also support french, but the user interface is not translated yet.
+
 [[SciPaMaTo-Core]]
 == SciPaMaTo-Core
 
