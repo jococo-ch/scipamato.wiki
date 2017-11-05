@@ -16,18 +16,33 @@ endif::[]
 [[project-structure]]
 == Project Structure
 
-The project is a maven multi-module project and consists of the following modules:
+The project is a maven multi-module project and consists of the three basic groups of modules:
 
-scipamato-utils:: Module containing utilty classes (typically static) both for the `main` and the `test` scope.
-  Also contains the `DateTimeService` interface with the two implementations `CurrentDateTimeSerivce` (for production) and `FrozenDateTimeService` for tests.
-scipamato-config:: Module containng the generic ApplicationProperty related classes.
-scipamato-entity:: Module containng the entity classes and projections (DTOs). Also contains the Filter classes used for searching papers as well as `SearchTerm` and its derivatives. In addition hosts `Role` specific classes.
-scipamato-logic:: SciPaMaTo specific business logic. Currently author parsing related classes only. Is also used by other projects, like the data migration project.
-scipamato-persistence-api:: Purely provides the service interfaces.
-scipamato-persistence-jooq:: jOOQ-specific implementation of the service interfaces.
-scipamato-pubmed-api:: Classes generated from the PubMed API dtd. Also contains the facaded classes for pubmed articles used within SciPaMaTo.
-scipamato-web:: Web application. Currently also ties all modules together. This latter function could later be externalized into an integration module, so that scipamato-web does not know the persistence implementation (only the API).
+* SciPaMaTo-Core modules comprising the core system that is used internally by the main users feeding the system with data. The Java part of the core application is resulting in an executable spring boot jar
+* SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users in the web to query the application for papers.
+* SciPaMaTo-Common modules with common code used in both the core and the public applications.
 
+The common modules are:
+
+scipamato-common-utils:: Module containing utilty classes (typically static) both for the `main` and the `test` scope. Also contains the `DateTimeService` interface with the two implementations `CurrentDateTimeSerivce` (for production) and `FrozenDateTimeService` for tests.
+scipamato-common-config:: Module containng the generic ApplicationProperty related classes.
+scipamato-common-wicket:: Wicket components and common base page, panel.
+
+The core modules are:
+
+scipamato-core-entity:: Module containing the entity classes and projections (DTOs). Also contains the Filter classes used for searching papers as well as `SearchTerm` and its derivatives. In addition hosts `Role` specific classes.
+scipamato-core-logic:: SciPaMaTo specific business logic. Currently author parsing related classes only. Is also used by other projects, like the data migration project.
+scipamato-core-persistence-api:: Purely provides the service interfaces.
+scipamato-core-persistence-jooq:: jOOQ-specific implementation of the service interfaces.
+scipamato-core-pubmed-api:: Classes generated from the PubMed API dtd. Also contains the facaded classes for pubmed articles used within SciPaMaTo.
+scipamato-core-web:: Web application. Currently also ties all modules together. This latter function could later be externalized into an integration module, so that scipamato-web does not know the persistence implementation (only the API).
+
+The public modules are:
+
+scipamato-public-entity:: Currently a stub, will contain entities, DTOs, filters etc.
+scipamato-public-persistence-api:: Purely provides the service interfaces. Currently still a stub.
+scipamato-public-persistence-jooq:: jOOQ-specific implementation of the service interfaces. Currently a stub.
+scipamato-public-web:: Web application. Currently also ties all modules together.
 
 [[build-and-run]]
 == Build and run
