@@ -19,7 +19,7 @@ endif::[]
 
 * Make sure you have a running installation of PostgreSQL (I use 9.6) - make
 sure it has UTF8 encoding (default on Linux, in case of windows, see
-https://gist.github.com/ffmike/877447[here].
+https://gist.github.com/ffmike/877447[here]).
 * Define your choice for the following properties (I'll stick with the defaults
 further down - adjust if you use different ones - and you should at least
 specify a different password!):
