@@ -149,7 +149,7 @@ Flyway) from doing this. You can find the relevant configuration property in the
 {pagelink}Configuration#database-migration[Configuration wiki page].
 
 [[building-the-jar]]
-==== Building the jar
+=== Building the jar
 
 [source,bash]
 ----
@@ -157,16 +157,25 @@ mvn clean install
 ----
 
 This runs all PostgreSQL-Flyway scripts to create the tables in the schema
-`public` and inserts the test data. It then runs the jOOQ code generator to
+`public` and inserts some generic data. It then runs the jOOQ code generator to
 generate the type-safe java classes from the database.
 
 [[running-the-application]]
-==== Running the application
+=== Running the application
 
-To run the application from maven:
+To run the core application from maven:
 
 [source,bash]
 ----
+cd scipamato-core-web/
+mvn spring-boot:run
+----
+
+To run the public application from maven:
+
+[source,bash]
+----
+cd scipamato-public-web/
 mvn spring-boot:run
 ----
 
@@ -174,12 +183,18 @@ mvn spring-boot:run
 === Running the project in Eclipse
 
 I use STS (with the Spring Boot Dashboard). Configured with the following
-parameters:
+parameters for core:
 
 Main Type:: `ch.difty.scipamato.ScipamatoApplication`
 Profile:: `development`
 
 image:sts.png[alt=STS spring boot configuration]
+
+and for SciPaMaTo Public:
+
+Main Type:: `ch.difty.scipamato.ScipamatoPublicApplication`
+Profile:: `development`
+
 
 [[running-tests]]
 === Running tests
