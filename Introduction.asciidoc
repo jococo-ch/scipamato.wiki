@@ -14,6 +14,20 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
+[[Components]]
+== Components
+
+SciPaMaTo comprises two dedicated applications, each with it's own database:
+
+SciPaMaTo-Core:: The main users of SciPaMaTo work with the core module. It serves to enter scientific papers, import from PubMed, and to attach PDFs to papers. It further offers refined searching and filtering capabilities and offers some PDF exports. There will be a basic workflow for papers to differentiate between
++
+* papers that have only been imported/entered with a minimal set of fields
+* papers that were entered in full detail, including PDFs, keywords, codes etc.
+* papers that were selected to be included in newsletters.
++
+SciPaMaTo-Core will not be publically accessible.
+
+SciPaMaTo-Public:: This application is the public face of SciPaMaTo. It will allow anonymous users from the internet to search the SciPaMaTo database. But not all information that is stored in the scope of SciPaMaTo-Core will be accessible in SciPaMaTo-Public.
 
 [[Login]]
 == Login
