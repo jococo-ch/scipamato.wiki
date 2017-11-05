@@ -52,8 +52,13 @@ Run maven in the `implementation/scipamato` directory. It will traverse through 
 * `implementation/scipamato/scipamato-core-web/target/scipamato-core-web-${version}.jar` and
 * `implementation/scipamato/scipamato-public-web/target/scipamato-public-web-${version}.jar`
 
+
+[[databases]]
+=== Databases
+
+
 [[supported-databases]]
-=== Supported Databases
+==== Supported Databases
 
 While scipamato before version 0.5.0 has supported two databases (H2 and
 PostgreSQL), scipamato-0.5.0 and later only support PostgreSQL.
