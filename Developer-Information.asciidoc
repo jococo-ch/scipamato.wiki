@@ -224,9 +224,9 @@ mvn clean install -PpageTests
 ==== Running database tests via maven
 
 The database test require some stable sample data to run the test against. We therefore
-need a dedicated datbase which is prefilled with some test specific reference data.
+need a dedicated database which is prefilled with some test specific reference data.
 
-===== Preparation of the database (once only)
+===== Preparation of the database for the core application (once only)
 
 ** Create the test database as user `postgres`:
 +
@@ -245,7 +245,29 @@ GRANT CONNECT  ON DATABASE scipamato_it TO scipamato;
 The project is configured to always run the Flyway migrations and the jOOQ model
 generation.
 
-Run all tests (including wicket page/panel tests and integrationTests):
+
+===== Preparation of the database for the public application (once only)
+
+** Create the test database as user `postgres`:
++
+----
+createdb scipamato_public_it
+----
+
+** Start the PostgreSQL interactive terminal `psql`
++
+[source,sql]
+----
+GRANT ALL PRIVILEGES ON DATABASE scipamato_public_it to scipamadminpub WITH GRANT OPTION;
+GRANT CONNECT  ON DATABASE scipamato_public_it TO scipamatopub;
+----
+
+===== Running the tests
+
+The project is configured to always run the Flyway migrations and the jOOQ model
+generation.
+
+To run all tests for both core and public (including wicket page/panel tests and integrationTests):
 
 [source,bash]
 ----
