@@ -84,6 +84,7 @@ GRANT CONNECT  ON DATABASE scipamato TO scipamato;
 
 If you use a different username or password (and maybe you should!), you'll need
 to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunatly it's redundant):
+
 * `scipamato-core-web/src/main/resources/application.properties` (used runtime). You could also create your own `application.properties` in the same directory as the jar for that.
 * `scipamato-core-persistence-jooq/src/main/resources/db.properties` (used for the maven build)
 
@@ -116,6 +117,7 @@ GRANT CONNECT  ON DATABASE scipamato_public TO scipamatopub;
 
 If you use a different username or password (and maybe you should!), you'll need
 to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunatly it's redundant):
+
 * `scipamato-public-web/src/main/resources/application.properties` (used runtime). You could also create your own `application.properties` in the same directory as the jar for that.
 * `scipamato-public-persistence-jooq/src/main/resources/db.properties` (used for the maven build)
 
