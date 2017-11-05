@@ -1,5 +1,5 @@
 [[configuration]]
-= Configuration
+= Configuration of SciPaMaTo-Core
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
