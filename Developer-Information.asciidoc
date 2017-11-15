@@ -179,6 +179,15 @@ cd scipamato-public-web/
 mvn spring-boot:run
 ----
 
+In order to run the core or public application with a profile (e.g. profile `development`), call it accordingly, e.g. for public:
+
+[source,bash]
+----
+cd scipamato-public-web/
+mvn spring-boot:run -Drun.profiles=development
+----
+
+
 [[running-the-project-in-eclipse]]
 === Running the project in Eclipse
 
