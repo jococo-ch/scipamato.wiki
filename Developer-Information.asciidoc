@@ -26,6 +26,9 @@ The common modules are:
 
 scipamato-common-utils:: Module containing utilty classes (typically static) both for the `main` and the `test` scope. Also contains the `DateTimeService` interface with the two implementations `CurrentDateTimeSerivce` (for production) and `FrozenDateTimeService` for tests.
 scipamato-common-config:: Module containng the generic ApplicationProperty related classes.
+scipamato-common-entity:: Module containing generic entity and filter base classes.
+scipamato-common-persistence-api:: Commonn pagination and sorting classes.
+scipamato-common-persistence-jooq:: Common sorting and mapping jOOQ implementations.
 scipamato-common-wicket:: Wicket components and common base page, panel.
 
 The core modules are:
@@ -129,6 +132,13 @@ to override the property `flyway.user` and/or `flyway.password` defined in two p
 The Flyway scripts will create the operational user `scipamato` with a default
 password. Of course you can change that afterwards too and provide the changed
 password in your local `application.properties`/`db.properties`.
+
+After the preparation of the two databases, the project will intialize both databases (using flyway) with the following maven run:
+
+[source,bash]
+---
+mvn clean install && mvn clean install -PtestDb,allTests
+---
 
 [[clearing-the-database]]
 ==== Clearing the database

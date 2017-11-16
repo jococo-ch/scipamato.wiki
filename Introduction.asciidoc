@@ -69,3 +69,12 @@ Version number:: Tells you what version of the application you're acutally runni
 
 Logout:: Invalidates your users session.
 
+
+[[SciPaMaTo-Public]]
+== SciPaMaTo-Public
+
+Currently with very minmal functionality. Contains two test records and a simple view (no security yet) that allows to filter in a crude way.
+
+image:public_stub.png[First version of the public homepage]
+
+The next few iterations will focus on building up the required functionality.
