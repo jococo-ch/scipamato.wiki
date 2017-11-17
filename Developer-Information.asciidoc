@@ -394,7 +394,7 @@ An additional post build step is configured to execute the jacoco analysis and a
 |===============================================================================
 |Setting |Value
 
-|Goals and Options |org.jacoco:jacoco-maven-plugin:prepare-agent install sonar:sonar -Dmaven.test.failure.ignore=false -Pall,testDb,allTests,sonar-coverage
+|Goals |org.jacoco:jacoco-maven-plugin:prepare-agent install sonar:sonar -Dmaven.test.failure.ignore=false -Pall,testDb,allTests,sonar-coverage
 |===============================================================================
 
 NOTE: The profile `sonar-coverage` runs _all_ test and therefore needs to point to the test database `scipamato_it`.
