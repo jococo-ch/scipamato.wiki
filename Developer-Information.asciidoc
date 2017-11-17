@@ -334,7 +334,7 @@ One Jenkins job is running all test for continuous integration purposes:
 |Project Name |SciPaMaTo-Master
 |Project URL |https://github.com/ursjoss/scipamato/
 |POM |implementation/scipamato/pom.xml
-|Goals and Options |clean install -PpageTests
+|Goals and Options |clean install -Pall,pageTests
 |==================================================
 
 NOTE: The integration tests are skipped in this job, only up to pageTest is executed.
@@ -374,7 +374,7 @@ this issue.
 [[sonar-job]]
 === Sonar Job
 
-A second job runs the static code analysis for Sonar:
+A second job runs the static code analysis for Sonar. The build is executed in two steps, the first one running all tests against the test db for both applications (core and public).  
 
 [cols="20%,80%",options="header",]
 |===============================================================================
@@ -385,7 +385,16 @@ A second job runs the static code analysis for Sonar:
 
 |POM |implementation/scipamato/pom.xml
 
-|Goals and Options |clean org.jacoco:jacoco-maven-plugin:prepare-agent install -PtestDb,sonar-coverage sonar:sonar
+|Goals and Options |clean install -Pall,testDb,allTests
+|===============================================================================
+
+An additional post build step is configured to execute the jacoco analysis and activate the sonar build.
+
+[cols="20%,80%",options="header",]
+|===============================================================================
+|Setting |Value
+
+|Goals and Options |org.jacoco:jacoco-maven-plugin:prepare-agent install sonar:sonar -Dmaven.test.failure.ignore=false -Pall,testDb,allTests,sonar-coverage
 |===============================================================================
 
 NOTE: The profile `sonar-coverage` runs _all_ test and therefore needs to point to the test database `scipamato_it`.
