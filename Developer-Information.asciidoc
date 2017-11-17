@@ -55,6 +55,22 @@ Run maven in the `implementation/scipamato` directory. It will traverse through 
 * `implementation/scipamato/scipamato-core-web/target/scipamato-core-web-${version}.jar` and
 * `implementation/scipamato/scipamato-public-web/target/scipamato-public-web-${version}.jar`
 
+By default, maven builds both SciPaMaTo-Core and SciPaMaTo-Public. You can limit the build on one of the two applications (or explicitly build both) using maven profiles:
+
+[source,bash]
+----
+mvn clean package -Pcore
+----
+
+[source,bash]
+----
+mvn clean package -Ppublic
+----
+
+[source,bash]
+----
+mvn clean package -Pall
+----
 
 [[databases]]
 === Databases
