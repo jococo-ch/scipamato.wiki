@@ -72,6 +72,8 @@ mvn clean package -Ppublic
 mvn clean package -Pall
 ----
 
+NOTE: If you activate another profile (e.g. development or pageTest or ...) you have to specify the application profile (core, page, all), as any explicit Profile activation will deactivate the standard profile (activeByDefault).
+
 [[databases]]
 === Databases
 
@@ -153,7 +155,7 @@ After the preparation of the two databases, the project will intialize both data
 
 [source,bash]
 ---
-mvn clean install && mvn clean install -PtestDb,allTests
+mvn clean install && mvn clean install -Pall,testDb,allTests
 ---
 
 [[clearing-the-database]]
