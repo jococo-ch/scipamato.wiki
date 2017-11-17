@@ -261,7 +261,7 @@ Run the wicket tests only -- ignoring normal tests or integrationTests:
 
 [source,bash]
 ----
-mvn clean install -PpageTests
+mvn clean install -Pall,pageTests
 ----
 
 [[running-db-tests-via-maven]]
