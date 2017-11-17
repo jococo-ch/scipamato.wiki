@@ -166,7 +166,14 @@ and other database objects. You can do this with the following maven command:
 
 [source,bash]
 ----
-mvn clean -PcleanDatabase
+mvn clean -Pcore,cleanDatabase
+----
+
+or 
+
+[source,bash]
+----
+mvn clean -Ppublic,cleanDatabase
 ----
 
 Do not do this on production unless you know what you are doing!!! If you run this from the root directory in the project, it will clear both the core and the public databases. If you only want one of them, run it in the appropriate module (`scipamato-core-persistence-jooq` or `scipamato-public-persistence-jooq`).
