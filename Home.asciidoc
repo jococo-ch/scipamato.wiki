@@ -1,30 +1,56 @@
+[[configuration-core]]
+= Configuration of SciPaMaTo-Core
+Urs Joss <urs.joss@gmx.ch>
+:toc:
+:sectnums:
+:imagesdir: ./pics
+:icons: font
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
 = SciPaMaTo Wiki
 Urs Joss <urs.joss@gmx.ch>
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 
 Welcome to the scipamato wiki!
 
-'''''
+[[introduction]]
+== Introduction
 
 {pagelink}Introduction[Introduction]
 
-Entering new papers in {pagelink}Entering-Papers[Entering Papers]
+[[user-guides]]
+== User Guides
 
-Listing Papers with simple filtering capability is described in
+[[scipamato-core-user-guides]]
+=== Guides to SciPaMaTo-Core
+
+* Entering new papers in {pagelink}Entering-Papers[Entering Papers]
+* Listing Papers with simple filtering capability is described in
 {pagelink}Filtering-Papers[Filtering Papers]
+* Searching for papers is described in {pagelink}Searches[Searches]
 
-Searching for papers is described in {pagelink}Searches[Searches]
+[[scipamato-public-user-guides]]
+=== Guides to SciPaMaTo-Public
 
-'''''
+[[configuration]]
+== Configuration
 
-Configuring SciPaMaTo-Core: {pagelink}Configuration-Core[Configuration-Core]
+* Configuring SciPaMaTo-Core: {pagelink}Configuration-Core[Configuration-Core]
+* Configuring SciPaMaTo-Public: {pagelink}Configuration-Public[Configuration-Public]
 
-Configuring SciPaMaTo-Public: {pagelink}Configuration-Public[Configuration-Public]
 
-'''''
+[[developers]]
+== Developer Information
 
-More information for developers: {pagelink}Developer-Information[Developer Information]
+Information for developers: {pagelink}Developer-Information[Developer Information]
 
-'''''
+[[operation]]
+== Operation
 
-More information for Operations: {pagelink}Operations[Operations]
+Information for Operations: {pagelink}Operations[Operations]
