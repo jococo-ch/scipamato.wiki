@@ -65,8 +65,8 @@ ch.difty.*)
 [[database-migration]]
 == Database Migration
 
-flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadminpub').
-flyway.password:: Password for above user (default: 'scipamadminpub')
+flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadmin').
+flyway.password:: Password for above user (default: 'scipamadmin')
 flyway.cleanDisabled:: If this setting is set to true, Flyway refuses to
 clear the database, even if called to do so. Definitely should be set to `true`
 in production environments.
