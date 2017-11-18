@@ -1,4 +1,4 @@
-[[configuration]]
+[[configuration Public]]
 = Configuration of SciPaMaTo-Public
 Urs Joss <urs.joss@gmx.ch>
 :toc:
