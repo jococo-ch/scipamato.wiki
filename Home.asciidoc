@@ -1,6 +1,7 @@
-[[configuration-core]]
-= Configuration of SciPaMaTo-Core
+
+= SciPaMaTo Wiki
 Urs Joss <urs.joss@gmx.ch>
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 :toc:
 :sectnums:
 :imagesdir: ./pics
@@ -12,10 +13,6 @@ ifdef::env-github[]
 :caution-caption: :fire:
 :warning-caption: :warning:
 endif::[]
-
-= SciPaMaTo Wiki
-Urs Joss <urs.joss@gmx.ch>
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 
 Welcome to the scipamato wiki!
 
