@@ -1,4 +1,4 @@
-[[configuration]]
+[[configuration-core]]
 = Configuration of SciPaMaTo-Core
 Urs Joss <urs.joss@gmx.ch>
 :toc:
