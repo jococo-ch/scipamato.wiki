@@ -123,8 +123,7 @@ db.schema=public
 flyway.password=scipamadmin
 ----
 <1> the port configured with`server.port`
-should be open for inbound connection. You might need to adjust the firwall
-accordingly. 
+should be open for inbound connection. You might need to adjust the firewall accordingly. 
 +
 Other configuration options are described in the {pagelink}Configuration-Core[Configuration-Core] Page 
 +
@@ -158,7 +157,7 @@ db.schema=public
 flyway.password=scipamadminpub
 ----
 <1> the port configured with`server.port`
-should be open for inbound connection. You might need to adjust the firwall
+should be open for inbound connection. You might need to adjust the firewall
 accordingly. 
 +
 Other configuration options are described in the {pagelink}Configuration-Public[Configuration Public] Page 
