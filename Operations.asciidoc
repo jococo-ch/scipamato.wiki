@@ -256,7 +256,7 @@ spring.boot.admin.username=${sba_user} # <1>
 spring.boot.admin.password=${sba_password} # <1>
 ----
 
-<1> '${scipamato.brand}, `${sba_url}`, `${sba_user}`, and `${sba_password}` need to be replaced
+<1> `${scipamato.brand}`, `${sba_url}`, `${sba_user}`, and `${sba_password}` need to be replaced
 with the real values used in your environment.
 
 [[primer-for-config-with-actuator-security-in-place]]
