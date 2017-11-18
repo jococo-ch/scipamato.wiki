@@ -35,11 +35,6 @@ Welcome to the scipamato wiki!
 [[scipamato-public-user-guides]]
 === Guides to SciPaMaTo-Public
 
-[[configuration]]
-== Configuration
-
-* Configuring SciPaMaTo-Core: {pagelink}Configuration-Core[Configuration-Core]
-* Configuring SciPaMaTo-Public: {pagelink}Configuration-Public[Configuration-Public]
 
 
 [[developers]]
@@ -50,4 +45,6 @@ Information for developers: {pagelink}Developer-Information[Developer Informatio
 [[operation]]
 == Operation
 
-Information for Operations: {pagelink}Operations[Operations]
+* Configuring SciPaMaTo-Core: {pagelink}Configuration-Core[Configuration-Core]
+* Configuring SciPaMaTo-Public: {pagelink}Configuration-Public[Configuration-Public]
+* More fnformation for Operations: {pagelink}Operations[Operations]
