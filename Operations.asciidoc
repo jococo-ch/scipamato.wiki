@@ -147,6 +147,10 @@ e.g. on linux: +
 ----
 server.port=8080
 
+# User name and password for accessing the actuator end-points
+security.user.name=admin
+security.user.password=admin
+
 spring.datasource.hikari.jdbc-url=jdbc:postgresql://${db_host}:${db_port}/scipamato_public # <1>
 db.schema=public
 
