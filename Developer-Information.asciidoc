@@ -57,20 +57,27 @@ Run maven in the `implementation/scipamato` directory. It will traverse through 
 
 By default, maven builds both SciPaMaTo-Core and SciPaMaTo-Public. You can limit the build on one of the two applications (or explicitly build both) using maven profiles:
 
+|===
+|SciPaMaTo-Core |SciPaMaTo-Public|Core and Public
+
+a|
 [source,bash]
 ----
 mvn clean package -Pcore
 ----
 
+a|
 [source,bash]
 ----
 mvn clean package -Ppublic
 ----
 
+a|
 [source,bash]
 ----
 mvn clean package -Pall
 ----
+|===
 
 NOTE: If you activate another profile (e.g. development or pageTest or ...) you have to specify the application profile (core, page, all), as any explicit Profile activation will deactivate the standard profile (activeByDefault).
 
@@ -162,19 +169,51 @@ mvn clean install && mvn clean install -Pall,testDb,allTests
 ==== Clearing the database
 
 During development, it can be really handy to clear the database from all tables
-and other database objects. You can do this with the following maven command:
+and other database objects. For the main databases, you can achieve this with one of the following maven commands:
 
+|===
+|Main vs Test-Database | Clearing SciPaMaTo-Core |Clearing SciPaMaTo-Public|Clearing both Core and Public
+
+a| Main
+
+a|
 [source,bash]
 ----
 mvn clean -Pcore,cleanDatabase
 ----
 
-or 
-
+a|
 [source,bash]
 ----
 mvn clean -Ppublic,cleanDatabase
 ----
+
+a|
+[source,bash]
+----
+mvn clean -Pall,cleanDatabase
+----
+
+| Test
+
+a|
+[source,bash]
+----
+mvn clean -Pcore,cleanTestDatabase
+----
+
+a|
+[source,bash]
+----
+mvn clean -Ppublic,cleanTestDatabase
+----
+
+a|
+[source,bash]
+----
+mvn clean -Pall,cleanTestDatabase
+----
+|===
 
 Do not do this on production unless you know what you are doing!!! If you run this from the root directory in the project, it will clear both the core and the public databases. If you only want one of them, run it in the appropriate module (`scipamato-core-persistence-jooq` or `scipamato-public-persistence-jooq`).
 
@@ -200,19 +239,24 @@ generate the type-safe java classes from the database.
 
 To run the core application from maven:
 
+
+|===
+|SciPaMaTo-Core |SciPaMaTo-Public
+
+a|
 [source,bash]
 ----
 cd scipamato-core-web/
 mvn spring-boot:run
 ----
 
-To run the public application from maven:
-
+a|
 [source,bash]
 ----
 cd scipamato-public-web/
 mvn spring-boot:run
 ----
+|===
 
 In order to run the core or public application with a profile (e.g. profile `development`), call it accordingly, e.g. for public:
 
