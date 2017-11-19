@@ -162,7 +162,7 @@ After the preparation of the two databases, the project will intialize both data
 
 [source,bash]
 ---
-mvn clean install && mvn clean install -Pall,testDb,allTests
+mvn clean package && mvn clean package -Pall,testDb,allTests
 ---
 
 [[clearing-the-database]]
@@ -225,10 +225,33 @@ Flyway) from doing this. You can find the relevant configuration property in the
 [[building-the-jar]]
 === Building the jar
 
+|===
+|SciPaMaTo-Core |SciPaMaTo-Public |Core and Public
+
+a|
 [source,bash]
 ----
-mvn clean install
+mvn clean package -Pcore
 ----
+
+a|
+[source,bash]
+----
+mvn clean package -Ppublic
+----
+a|
+[source,bash]
+----
+mvn clean package -Pall
+----
+or simply 
+
+[source,bash]
+----
+mvn clean package
+----
+|===
+
 
 This runs all PostgreSQL-Flyway scripts to create the tables in the schema
 `public` and inserts some generic data. It then runs the jOOQ code generator to
@@ -298,14 +321,14 @@ Run the fast tests - excluding wicket page/panel tests and database integration 
 
 [source,bash]
 ----
-mvn clean install
+mvn clean package
 ----
 
 Run the wicket tests only -- ignoring normal tests or integrationTests:
 
 [source,bash]
 ----
-mvn clean install -Pall,pageTests
+mvn clean package -Pall,pageTests
 ----
 
 [[running-db-tests-via-maven]]
@@ -359,7 +382,7 @@ To run all tests for both core and public (including wicket page/panel tests and
 
 [source,bash]
 ----
-mvn clean install -PtestDb,allTests
+mvn clean package -PtestDb,allTests
 ----
 
 [[continuous-integration]]
