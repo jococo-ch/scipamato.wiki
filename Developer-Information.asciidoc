@@ -119,11 +119,11 @@ If you use a different username or password (and maybe you should!), you'll need
 to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunatly it's redundant):
 
 * `scipamato-core-web/src/main/resources/application.properties` (used runtime). You could also create your own `application.properties` in the same directory as the jar for that.
-* `scipamato-core-persistence-jooq/src/main/resources/db.properties` (used for the maven build)
+* `scipamato-core-persistence-jooq/src/main/resources/application.properties` (used for the maven build)
 
 The Flyway scripts will create the operational user `scipamato` with a default
 password. Of course you can change that afterwards too and provide the changed
-password in your local `application.properties`/`db.properties`
+password in your local `application.properties`
 
 [[preparing-the-public-database]]
 ==== Preparing the database for the public application (required once)
@@ -152,11 +152,11 @@ If you use a different username or password (and maybe you should!), you'll need
 to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunatly it's redundant):
 
 * `scipamato-public-web/src/main/resources/application.properties` (used runtime). You could also create your own `application.properties` in the same directory as the jar for that.
-* `scipamato-public-persistence-jooq/src/main/resources/db.properties` (used for the maven build)
+* `scipamato-public-persistence-jooq/src/main/resources/application.properties` (used for the maven build)
 
 The Flyway scripts will create the operational user `scipamato` with a default
 password. Of course you can change that afterwards too and provide the changed
-password in your local `application.properties`/`db.properties`.
+password in your local `application.properties`.
 
 After the preparation of the two databases, the project will intialize both databases (using flyway) with the following maven run:
 
