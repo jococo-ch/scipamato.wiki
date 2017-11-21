@@ -291,3 +291,12 @@ Resources for enabling https:
 * https://drissamri.be/blog/java/enable-https-in-spring-boot/
 * http://nemerosa.ghost.io/2015/07/06/enabling-ssl-with-spring-boot/
 * http://nemerosa.ghost.io/2015/07/25/enabling-ssl-with-spring-boot-going-real/
+
+[[deployment]]
+== Deployment
+
+With a new release of SciPaMaTo, you will receive a new jar file for SciPaMaTo-Core and/or Public.
+
+Stop the currently running services, replace the jars and restart the service.
+
+If necessary, database-migrations are performed by Flyway during the startup of the application.
