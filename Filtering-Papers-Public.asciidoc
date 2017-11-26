@@ -61,3 +61,25 @@ CodeClass 7: Duration of Exposure:: Filter by whether the study is a short- or l
 CodeClass 8: Setting:: Limit the study by setting.
 
 If you specify more than one code within one CodeClass, all selected codes must be present in the same study (`AND` condition).
+
+
+[[details-screen]]
+== Details Screen
+
+If you click on the study title of a paper in the result list, the paper is opened in a detail view panel.
+
+
+image:public_details.png[Paper Detail View]
+
+You have four navigation options:
+
+Back:: Return to the search overview page to refine your search.
+
+Go to the previous paper:: Unless you are already on the first paper in the result list, you can jump to the previous paper in the list (without having to go back to the result list first).
+
+Go to the next paper:: Unless you are already on the last paper in the result list, you can jump to the next paper in the list (without having to go back to the result list).
+
+Pubmed:: If you click this button, SciPaMaTo-Public will open the Pubmed-Page for the current paper in a new browser tab.
+
+NOTE: the icons displayed for `previous` and `next` are borrowed from the
+metaphor of a CD player, jumping to the previous or next song.      
