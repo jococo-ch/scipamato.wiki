@@ -35,6 +35,8 @@ Welcome to the scipamato wiki!
 [[scipamato-public-user-guides]]
 === Guides to SciPaMaTo-Public
 
+* Filter Papers with scimple and extended search
+{pagelink}Filtering-Papers-Public[Filtering Papers]
 
 
 [[developers]]
