@@ -1,0 +1,63 @@
+[[introduction]]
+= SciPaMaTo-Public: Filtering papers
+Urs Joss <urs.joss@gmx.ch>
+:toc:
+:sectnums:
+:imagesdir: ./pics
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:icons: font
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+[[simple-search]]
+== Simple Search
+
+image:public_stub.png[First version of the public homepage]
+
+The default search is a `Simple Search` allowing to filter the papers by
+
+Keyword:: Finds papers with the specified keywords in the `Methods` field. If there are multiple words, separated by spaces, all those words must be present in the methods field in any order.
+
+Author(s)::  Finds papers with the specified keywords in the `Authors` field. If ther are multiple names, separated by spaces, all names must be present in the methods field in any order.
+
+Publication Year (from/until):: Limits the papers by `Publication Year`. Both fields are inclusive (e.g. From `2014` until `2017` will find papers published in 2014, 2015, 2016, and 2017. If you leave any field empty, papers will not be limited in that direction. E.g. `Pub. Year (from): 2016, Pub. Year (until): blank` will find papers published since 2016.
+
+ID-Number:: Filter by ID-number, the internal business key used within SciPaMato-Core.
+
+Population:: Filters the papers based on the study population: `Children` or `Adults`.
+
+Study Design:: Filters the papers based on the study design: `Experimental Studies`, `Epidemiological Studies` or `Overview\Methodology`.
+
+Note: All search conditions are currently combined as `AND` conditions, i. e. all conditions must be met - including the code selections.
+
+[[extended-search]]
+== Extended Search
+
+If you click the button `Extended Search`, SciPaMaTo-Public presents additional filter options.
+
+image:public_extended.png[Additional Filter Options of the Extended Search]
+
+In addition to the filter capabilities of the simple search, there are additional eight Code Classes with a number of Codes in each class you can use for filtering the papers:
+
+CodeClass 1: Exposure Agent:: Classification of the studies based on the various exposure agents. 
+
+CodeClass 2: Region:: Europe or Other Countries
+
+CodeClass 3: Study Population:: An extended categorization of the two categories in the `Population` filter field already described in the simple search.
+
+CodeClass 4: Health Outcome:: Offers filtering by health impact.
+
+CodeClass 5: Study Design:: An extended categorization of the three categories in the `Study Design` field already described in the simple search.
+
+CodeClass 6: Species:: Filtering by affected species.
+
+CodeClass 7: Duration of Exposure:: Filter by whether the study is a short- or long-term study.
+
+CodeClass 8: Setting:: Limit the study by setting.
+
+If you specify more than one code within one CodeClass, all selected codes must be present in the same study (`AND` condition).

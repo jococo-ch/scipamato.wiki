@@ -73,8 +73,7 @@ Logout:: Invalidates your users session.
 [[SciPaMaTo-Public]]
 == SciPaMaTo-Public
 
-Currently with very minmal functionality. Contains two test records and a simple view that allows to filter in a crude way. No login is required to access the page.
+SciPaMaTo-Public will be publically accessible without authorization. It will make selected records from SciPaMaTo-Core available for public read-only access. Currently there are three sample records
+and a not yet complete filter mask. No login is required to access the page.
 
 image:public_stub.png[First version of the public homepage]
-
-The next few iterations will focus on building up the required functionality.
