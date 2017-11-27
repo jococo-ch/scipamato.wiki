@@ -310,6 +310,12 @@ Profile:: `development`
 [[running-tests]]
 === Running tests
 
+[[test-profiles]]
+==== Test-Profiles
+
+Normal maven builds run the fast unit test, but not integration or page tests. In order to run those, you need to explicitly activate the respective maven profile.
+
+
 [[running-non-db-tests-via-maven]]
 ==== Running non-database tests via maven
 
@@ -336,6 +342,16 @@ mvn clean package -Pall,pageTests
 
 The database test require some stable sample data to run the test against. We therefore
 need a dedicated database which is prefilled with some test specific reference data.
+
+[cols="30%,70%",options="header",]
+|==================================================
+|Profile |Description
+| - (none) | runs unit tests but not pageTests or integration tests
+| pageTests | runs unit tests and wicket pageTests but skips integration tests
+| allTests | runs unit tests, wicket page tests and database integration tests 
+|==================================================
+
+NOTE: all maven test profiles ignore `AdHocTests` that access resources over the internet.
 
 ===== Preparation of the database for the core application (once only)
 
