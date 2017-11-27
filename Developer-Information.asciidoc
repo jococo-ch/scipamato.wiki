@@ -385,6 +385,8 @@ To run all tests for both core and public (including wicket page/panel tests and
 mvn clean package -PtestDb,allTests
 ----
 
+NOTE: AdHocTests are excluded even from profile `allTests`. One example is the `PubmedXmlServiceIntegrationAdHocTest`, which acccesses PubMed over the internet. It will fail if there is no connection to Pubmed.
+
 [[continuous-integration]]
 == Continuous integration
 
