@@ -12,7 +12,7 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-[[Introduction]]
+[[introduction]]
 == Introduction
 
 The main users of SciPaMaTo-Core maintain the data in SciPaMaTo-Core, which is only accessible through VPN or in the internal network. A separate application SciPaMaTo-Public exposes parts of papers eligible for public access over the internet. SciPaMaTo-Public maintains its data in a dedicated database. Potentially both the application and the database may be running on a dedicated server, e.g. in a DMZ. SciPaMaTo-Public has know access or knowledge of SciPaMaTo-Core at all, thus limiting potential damage in case of a security breach.
@@ -22,7 +22,7 @@ SciPaMaTo-Core on the other hand offers the functionality of pushing (parts of) 
 It is planned that Papers maintained in SciPaMaTo-Core go through a workflow with different states. The synchronization will only pick up papers in a particular state and push them into SciPaMaTo-Public. Currently the workflow is not implemented yet, so all papers are eligible for being sent to SciPaMaTo-Public. However, only a selected subset of fields is synchronized into SciPaMaTo-Public.
 
 
-[[Synchronizing]]
+[[synchronizing]]
 == Synchronizing the data
 
 Click on the menu entry `Synchronization`
