@@ -148,18 +148,26 @@ logging.level.root=INFO
 #
 #############################
 
-spring.datasource.hikari.jdbc-url=jdbc:postgresql://localhost:5432/scipamato
-spring.datasource.hikari.username=scipamato
-spring.datasource.hikari.password=scipamato
+sync.source.datasource.jdbc-url=jdbc:postgresql://localhost:5432/scipamato
+sync.source.datasource.username=scipamato
+sync.source.datasource.password=scipamato
+
+sync.target.datasource.jdbc-url=jdbc:postgresql://localhost:5432/scipamato_public
+sync.target.datasource.username=scipamadminpub
+sync.target.datasource.password=scipamadminpub
+
+sync.batch.datasource.jdbc-url=${sync.source.datasource.jdbc-url}
+sync.batch.datasource.username=scipamadmin
+sync.batch.datasource.password=scipamadmin
 
 
 #
 # Database Migration settings (FlyWay)
 #
 
-flyway.cleanDisabled=true
-flyway.user=scipamadmin
-flyway.password=scipamadmin
+flyway.url=${sync.batch.datasource.jdbc-url}
+flyway.user=${sync.batch.datasource.username}
+flyway.password=${sync.batch.datasource.password}
 ----
 
 If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.
