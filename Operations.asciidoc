@@ -143,7 +143,7 @@ Other configuration options are described in the {pagelink}Configuration-Core[Co
 e.g. on linux: +
 `chmod u+x scipamato-public-web.jar`
 * Provide the following file `application.properties` in the target directory
-(change the server port according your requirements): 
+(make sure you adjust usernames/passwords according to your changes above): 
 +
 [source,properties]
 ----
@@ -168,19 +168,6 @@ Other configuration options are described in the {pagelink}Configuration-Public[
 * run the application in order to kick off the DB Flyway migration:
 
 `./scipamato-public-web.jar`
-
-[[amend-credentials-and-configuration]]
-== Amend credentials and configuration
-
-You might want to change the password of the operational user scipamato which
-was created by the Flyway migration. Do so in PostgreSQL and amend the config
-with the following configuration items:
-
-[source,properties]
-----
-spring.datasource.hikari.username=scipamato
-spring.datasource.hikari.password=${your new password}
-----
 
 [[test-drive-your-application]]
 == Test drive your application
