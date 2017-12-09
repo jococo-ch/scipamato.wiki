@@ -62,6 +62,31 @@ logging.level.root:: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 logging.level.ch.difty:: log level for specific package (here e.g.
 ch.difty.*)
 
+[[database]]
+== Database
+
+The core application needs both the connection information for the core database and the public database. The latter is required for pushing data from the core to the public database (synchronization).
+
+The application uses user/password and jdbc connection string starting with `sync.source` both for working purely within SciPaMaTo-Core, but also for reading core data during the synchronization.
+
+Spring-batch uses user/password and jdbc connection string starting with  `sync.target` for writing into the public application (the user needs permissions select, insert, update and delete in the respective public tables).
+
+Spring-batch further uses user/password and jdbc connection string starting with `sync.batch` to store the meta information about the synchronization steps and jobs in the SciPaMaTo-Core table.
+
+db.schema:: the database schema (default: public)
+
+sync.source.datasource.jdbc-url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato)
+sync.source.datasource.username:: the user name for the application to connect to the core database (default: scipamato)
+sync.source.datasource.password:: the password for the application to connect to the core database (default: scipamato)
+
+sync.target.datasource.jdbc-url:: the jdbc connection string for the pulibc database (default: jdbc:postgresql://localhost:5432/scipamato_public)
+sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub)
+sync.target.datasource.password:: the password for the core application for pushing the data into the public database (default: scipamadminpub)
+
+sync.batch.datasource.jdbc-url:: the jdbc connection string for the application for the administration of the data synchronization process from core to public (spring-batch meta-tables) (default:  inherits the setting from sync.source.datasource.jdbc-url)
+sync.batch.datasource.username:: user to maintain the spring batch meta tables (default: scipamadmin)
+sync.batch.datasource.password:: password for above user (default: scipamadmin)
+
 [[database-migration]]
 == Database Migration
 
