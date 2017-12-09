@@ -27,7 +27,9 @@ The project is a maven multi-module project and consists of the three basic grou
 
 image:architecture-SciPaMaTo-Core.png[Overview on SciPaMaTo-Core]
 
-image:architecture-SciPaMaTo-Public.png[Overview on SciPaMaTo-Public]
+image:architecture-LSM-Core.png[Levelized Structure Map of SciPaMaTo-Core]
+
+image:architecture-LSM-Public.png[Levelized Structure Map of SciPaMaTo-Public]
 
 The common modules are:
 
