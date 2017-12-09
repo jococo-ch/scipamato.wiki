@@ -209,6 +209,8 @@ Access the application through the web browser, e.g. on `http://localhost:8081/`
 * configuration management (e.g. ansible)
 * ...
 
+It is a simple step to install a spring boot app like SciPaMaTo as a linux service (systemd or the older sysvinit). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
+
 For more generic information on how to run a spring-boot application, refer to
 https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html[Spring
 Boot Documentation].
