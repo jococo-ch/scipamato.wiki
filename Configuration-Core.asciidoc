@@ -156,18 +156,8 @@ sync.target.datasource.jdbc-url=jdbc:postgresql://localhost:5432/scipamato_publi
 sync.target.datasource.username=scipamadminpub
 sync.target.datasource.password=scipamadminpub
 
-sync.batch.datasource.jdbc-url=${sync.source.datasource.jdbc-url}
 sync.batch.datasource.username=scipamadmin
 sync.batch.datasource.password=scipamadmin
-
-
-#
-# Database Migration settings (FlyWay)
-#
-
-flyway.url=${sync.batch.datasource.jdbc-url}
-flyway.user=${sync.batch.datasource.username}
-flyway.password=${sync.batch.datasource.password}
 ----
 
 If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.
