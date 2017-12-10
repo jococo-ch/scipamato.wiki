@@ -120,7 +120,7 @@ on as user `postgres`:
 ** Create the database:
 +
 ----
-createdb scipamato
+createdb -E utf8 scipamato
 ----
 
 ** Start the PostgreSQL interactive terminal `psql`
@@ -129,8 +129,6 @@ createdb scipamato
 ----
 CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';
 GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;
-CREATE USER scipamato PASSWORD 'scipamato';
-GRANT CONNECT  ON DATABASE scipamato TO scipamato;
 ----
 
 If you use a different username and/or password (and maybe you should!), you'll need
@@ -155,7 +153,7 @@ on as user `postgres`:
 ** Create the database:
 +
 ----
-createdb scipamato_public
+createdb -E utf8 scipamato_public
 ----
 
 ** Start the PostgreSQL interactive terminal `psql`
@@ -164,8 +162,6 @@ createdb scipamato_public
 ----
 CREATE USER scipamadminpub WITH CREATEROLE PASSWORD 'scipamadminpub';
 GRANT ALL PRIVILEGES ON DATABASE scipamato_public to scipamadminpub WITH GRANT OPTION;
-CREATE USER scipamatopub PASSWORD 'scipamatopub';
-GRANT CONNECT  ON DATABASE scipamato_public TO scipamatopub;
 ----
 
 If you use a different username and/or password (and maybe you should!), you'll need
@@ -378,7 +374,8 @@ NOTE: all maven test profiles ignore `AdHocTests` that access resources over the
 ** Create the test database as user `postgres`:
 +
 ----
-createdb scipamato_it
+createdb -E utf8 scipamato_it
+createdb -E utf8 scipamato_public_it
 ----
 
 ** Start the PostgreSQL interactive terminal `psql`
