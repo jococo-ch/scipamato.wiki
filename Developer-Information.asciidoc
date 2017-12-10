@@ -79,7 +79,7 @@ By default, maven builds both SciPaMaTo-Core and SciPaMaTo-Public.
 You can limit the build to only one of the two applications (or explicitly build both) using maven profiles:
 
 |===
-|SciPaMaTo-Core |SciPaMaTo-Public|Core and Public
+|SciPaMaTo-Core only | SciPaMaTo-Public only | Core and Public
 
 a|
 [source,bash]
@@ -110,7 +110,7 @@ NOTE: If you activate another profile (e.g. development or pageTest or ...) you 
 ==== Supported Databases
 
 While scipamato before version 0.5.0 has supported two databases (H2 and
-PostgreSQL), scipamato-0.5.0 and later only support PostgreSQL.
+PostgreSQL), scipamato-0.5.0 and later only supports PostgreSQL.
 
 [[preparing-the-core-database]]
 ==== Preparing the database for the core application (required once)
@@ -177,23 +177,24 @@ The Flyway scripts will create the operational user `scipamato` with a default
 password. Of course you can change that afterwards too and provide the changed
 password in your local `application.properties`.
 
+[[building-the-applications]]
+==== Build the applications
+
 After the preparation of the two databases, the project will intialize both databases (using flyway) with the following maven run:
 
 [source,bash]
----
-mvn clean package && mvn clean package -Pall,testDb,allTests
----
+----
+mvn clean package
+----
 
-[[clearing-the-database]]
-==== Clearing the database
+[[clearing-the-databases]]
+==== Clearing the databases
 
 During development, it can be really handy to clear the database from all tables
 and other database objects. For the main databases, you can achieve this with one of the following maven commands:
 
 |===
-|Main vs Test-Database | Clearing SciPaMaTo-Core |Clearing SciPaMaTo-Public|Clearing both Core and Public
-
-a| Main
+| Clearing SciPaMaTo-Core |Clearing SciPaMaTo-Public|Clearing both Core and Public
 
 a|
 [source,bash]
@@ -211,26 +212,6 @@ a|
 [source,bash]
 ----
 mvn clean -Pall,cleanDatabase
-----
-
-| Test
-
-a|
-[source,bash]
-----
-mvn clean -Pcore,cleanTestDatabase
-----
-
-a|
-[source,bash]
-----
-mvn clean -Ppublic,cleanTestDatabase
-----
-
-a|
-[source,bash]
-----
-mvn clean -Pall,cleanTestDatabase
 ----
 |===
 
@@ -371,7 +352,7 @@ We therefore need a dedicated database which is prefilled with some test specifi
 
 NOTE: all maven test profiles ignore `AdHocTests` that access resources over the internet.
 
-===== Preparation of the database for the core application (once only)
+===== Preparation of the databases (once only)
 
 ** Create the test database as user `postgres`:
 +
@@ -385,42 +366,57 @@ createdb -E utf8 scipamato_public_it
 [source,sql]
 ----
 GRANT ALL PRIVILEGES ON DATABASE scipamato_it to scipamadmin WITH GRANT OPTION;
-GRANT CONNECT  ON DATABASE scipamato_it TO scipamato;
-----
-
-The project is configured to always run the Flyway migrations and the jOOQ model
-generation.
-
-
-===== Preparation of the database for the public application (once only)
-
-** Create the test database as user `postgres`:
-+
-----
-createdb scipamato_public_it
-----
-
-** Start the PostgreSQL interactive terminal `psql`
-+
-[source,sql]
-----
 GRANT ALL PRIVILEGES ON DATABASE scipamato_public_it to scipamadminpub WITH GRANT OPTION;
-GRANT CONNECT  ON DATABASE scipamato_public_it TO scipamatopub;
 ----
+
+The project is configured to always run the Flyway migrations and the jOOQ model generation.
 
 ===== Running the tests
 
-The project is configured to always run the Flyway migrations and the jOOQ model
-generation.
+The project is configured to always run the Flyway migrations and the jOOQ model generation.
 
 To run all tests for both core and public (including wicket page/panel tests and integrationTests):
 
 [source,bash]
 ----
-mvn clean package -PtestDb,allTests
+mvn clean package -Pall,testDb,allTests
 ----
 
-NOTE: AdHocTests are excluded even from profile `allTests`. One example is the `PubmedXmlServiceIntegrationAdHocTest`, which acccesses PubMed over the internet. It will fail if there is no connection to Pubmed.
+[NOTE]
+====
+AdHocTests are excluded even from profile `allTests`.
+One example is the `PubmedXmlServiceIntegrationAdHocTest`, which acccesses PubMed over the internet.
+It will fail if there is no connection to Pubmed.
+====
+
+
+[[clearing-the-test-database]]
+==== Clearing the test databases
+
+In order to clear the test databases, do the following:
+
+|===
+| Clearing SciPaMaTo-Core |Clearing SciPaMaTo-Public|Clearing both Core and Public
+
+a|
+[source,bash]
+----
+mvn clean -Pcore,cleanTestDatabase
+----
+
+a|
+[source,bash]
+----
+mvn clean -Ppublic,cleanTestDatabase
+----
+
+a|
+[source,bash]
+----
+mvn clean -Pall,cleanTestDatabase
+----
+|===
+
 
 [[continuous-integration]]
 == Continuous integration
