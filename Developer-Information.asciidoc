@@ -22,7 +22,8 @@ Refer to the {pagelink}QuickStart[quick start guide] in order to get the project
 [[project-structure]]
 == Project Structure
 
-SciPaMaTo consists of two applications sharing common aspects. SciPaMaTo-Core is the main application, SciPaMaTo-Public the public facade of data that is exposed over the internet.
+SciPaMaTo consists of two applications sharing common aspects.
+SciPaMaTo-Core is the main application, SciPaMaTo-Public the public facade of data that is exposed over the internet.
 
 The project is a maven multi-module project and consists of the three basic groups of modules:
 
@@ -68,12 +69,14 @@ scipamato-public-web:: Web application. Currently also ties all modules together
 [[build-and-run]]
 == Build and run
 
-Run maven in the `implementation/scipamato` directory. It will traverse through all modules and build the executable artifacts within
+Run maven in the `implementation/scipamato` directory.
+It will traverse through all modules and build the executable artifacts within
 
 * `implementation/scipamato/scipamato-core-web/target/scipamato-core-web-${version}.jar` and
 * `implementation/scipamato/scipamato-public-web/target/scipamato-public-web-${version}.jar`
 
-By default, maven builds both SciPaMaTo-Core and SciPaMaTo-Public. You can limit the build on one of the two applications (or explicitly build both) using maven profiles:
+By default, maven builds both SciPaMaTo-Core and SciPaMaTo-Public.
+You can limit the build to only one of the two applications (or explicitly build both) using maven profiles:
 
 |===
 |SciPaMaTo-Core |SciPaMaTo-Public|Core and Public
@@ -231,12 +234,12 @@ mvn clean -Pall,cleanTestDatabase
 ----
 |===
 
-Do not do this on production unless you know what you are doing!!! If you run this from the root directory in the project, it will clear both the core and the public databases. If you only want one of them, run it in the appropriate module (`scipamato-core-persistence-jooq` or `scipamato-public-persistence-jooq`).
+Do not do this on production unless you know what you are doing!!!
+If you run this from the root directory in the project, it will clear both the core and the public databases.
+If you only want one of them, run it in the appropriate module (`scipamato-core-persistence-jooq` or `scipamato-public-persistence-jooq`).
 
-In fact, it
-is very strongly recommended on your production environment to prevent you (or
-Flyway) from doing this. You can find the relevant configuration property in the
-{pagelink}Configuration#database-migration[Configuration wiki page].
+In fact, it is very strongly recommended on your production environment to prevent you (or Flyway) from doing this.
+You can find the relevant configuration property in the {pagelink}Configuration#database-migration[Configuration wiki page].
 
 [[building-the-jar]]
 === Building the jar
@@ -269,9 +272,8 @@ mvn clean package
 |===
 
 
-This runs all PostgreSQL-Flyway scripts to create the tables in the schema
-`public` and inserts some generic data. It then runs the jOOQ code generator to
-generate the type-safe java classes from the database.
+This runs all PostgreSQL-Flyway scripts to create the tables in the schema `public` and inserts some generic data.
+It then runs the jOOQ code generator to generate the type-safe java classes from the database.
 
 [[running-the-application]]
 === Running the application
@@ -309,8 +311,7 @@ mvn spring-boot:run -Drun.profiles=development
 [[running-the-project-in-eclipse]]
 === Running the project in Eclipse
 
-I use STS (with the Spring Boot Dashboard). Configured with the following
-parameters for core:
+I use STS (with the Spring Boot Dashboard). Configured with the following parameters for core:
 
 Main Type:: `ch.difty.scipamato.ScipamatoApplication`
 Profile:: `development`
@@ -329,7 +330,8 @@ Profile:: `development`
 [[test-profiles]]
 ==== Test-Profiles
 
-Normal maven builds run the fast unit test, but not integration or page tests. In order to run those, you need to explicitly activate the respective maven profile.
+Normal maven builds run the fast unit test, but not integration or page tests.
+In order to run those, you need to explicitly activate the respective maven profile.
 
 
 [[running-non-db-tests-via-maven]]
@@ -356,8 +358,8 @@ mvn clean package -Pall,pageTests
 [[running-db-tests-via-maven]]
 ==== Running database tests via maven
 
-The database test require some stable sample data to run the test against. We therefore
-need a dedicated database which is prefilled with some test specific reference data.
+The database test require some stable sample data to run the test against.
+We therefore need a dedicated database which is prefilled with some test specific reference data.
 
 [cols="30%,70%",options="header",]
 |==================================================
@@ -456,27 +458,31 @@ for the `Maven Release Build`:
 |`-Dmaven.test.skip=true -DdryRun=true release:prepare`
 |===============================================================================
 
-I have created an ssh key pair for the linux user jenkins (running the jenkins
-build server). I have then uploaded the respective public key into my github
-account. Also I manually tested the connection from the command line.
+I have created an ssh key pair for the linux user jenkins (running the jenkins build server).
+I have then uploaded the respective public key into my github account.
+Also I manually tested the connection from the command line.
 
 In order to convince Jenkins to push the changed poms back into the git
 repository, I needed to add an additional behavior
 `Check out to specific branch` with the branch name `master` to work around an
-issue (`Git fatal: ref HEAD is not a symbolic ref`). See also this
+issue (`Git fatal: ref HEAD is not a symbolic ref`).
+See also this
 http://stackoverflow.com/questions/20351051/git-fatal-ref-head-is-not-a-symbolic-ref-while-using-maven-release-plugin[post
 on Stackoverflow].
 
-NOTE: The maven-release-plugin used as a transitive dependency from the
-spring-boot-parent pom did not work in my case. The plugin goal
-`release:prepare` did not commit the changed poms (while still committing and
-pushing the tag). An upgrade to the currently newest version (2.5.3) resolved
-this issue.
+[NOTE]
+====
+The maven-release-plugin used as a transitive dependency from the spring-boot-parent pom did not work in my case.
+The plugin goal `release:prepare` did not commit the changed poms (while still committing and pushing the tag).
+An upgrade to the currently newest version (2.5.3) resolved this issue.
+====
+
 
 [[sonar-job]]
 === Sonar Job
 
-A second job runs the static code analysis for Sonar. The build is executed in two steps, the first one running all tests against the test db for both applications (core and public).  
+A second job runs the static code analysis for Sonar.
+The build is executed in two steps, the first one running all tests against the test db for both applications (core and public).
 
 [cols="20%,80%",options="header",]
 |===============================================================================
