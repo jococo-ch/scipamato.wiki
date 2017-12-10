@@ -21,6 +21,8 @@ Welcome to the scipamato wiki!
 
 {pagelink}Introduction[Introduction]
 
+The {pagelink}QuickStart[Quick-Start Guide] provides minimal instructions to get the project up and running.
+
 [[user-guides]]
 == User Guides
 

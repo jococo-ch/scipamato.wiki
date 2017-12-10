@@ -13,6 +13,12 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
+[[quick-start]]
+== Quickstart
+
+Refer to the {pagelink}QuickStart[quick start guide] in order to get the project up and running with minimal configuration.
+
+
 [[project-structure]]
 == Project Structure
 
