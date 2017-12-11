@@ -22,15 +22,16 @@ Refer to the {pagelink}QuickStart[quick start guide] in order to get the project
 [[project-structure]]
 == Project Structure
 
+image:architecture-AllModules.png[Overview on all SciPaMaTo modules]
+
 SciPaMaTo consists of two applications sharing common aspects.
 SciPaMaTo-Core is the main application, SciPaMaTo-Public the public facade of data that is exposed over the internet.
 
-The project is a maven multi-module project and consists of the three basic groups of modules:
+The project is a maven multi-module project consisting of the three basic groups of modules:
 
 * SciPaMaTo-Core modules comprising the core system that is used internally by the main users feeding the system with data. The Java part of the core application is resulting in an executable spring boot jar
 * SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users in the web to query the application for papers.
 * SciPaMaTo-Common modules with common code used in both the core and the public applications.
-
 
 image:architecture-SciPaMaTo-Core.png[Overview on SciPaMaTo-Core]
 
