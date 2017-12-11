@@ -22,7 +22,7 @@ Refer to the {pagelink}QuickStart[quick start guide] in order to get the project
 [[project-structure]]
 == Project Structure
 
-image:architecture-AllModules.png[Overview on all SciPaMaTo modules]
+image:architecture-All-Modules.png[Overview on all SciPaMaTo modules]
 
 SciPaMaTo consists of two applications sharing common aspects.
 SciPaMaTo-Core is the main application, SciPaMaTo-Public the public facade of data that is exposed over the internet.
