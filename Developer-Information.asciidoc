@@ -295,14 +295,14 @@ mvn spring-boot:run -Drun.profiles=development
 
 I use STS (with the Spring Boot Dashboard). Configured with the following parameters for core:
 
-Main Type:: `ch.difty.scipamato.ScipamatoApplication`
+Main Type:: `ch.difty.scipamato.core.ScipamatoApplication`
 Profile:: `development`
 
 image:sts.png[alt=STS spring boot configuration]
 
 and for SciPaMaTo Public:
 
-Main Type:: `ch.difty.scipamato.ScipamatoPublicApplication`
+Main Type:: `ch.difty.scipamato.public_.ScipamatoPublicApplication`
 Profile:: `development`
 
 
