@@ -166,3 +166,48 @@ mvn spring-boot:run
 
 Open the web-browser and access https://localhost:8081/.
 No login is required for regular usage.
+
+[[quick-start-data-transfer]]
+== Data-Transfer (optional and not part of the open-source project)
+
+I have a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files exported from the application that is replaced by SciPaMaTo. The maven build compiles a jar file that will import the processed data into SciPaMaTo-Core.
+
+If you have this jar file, put it into a directory, together with an application.properties file that has the correct jdbc-url, user name and password etc. configured for SciPaMaTo-Core 
+
+[source,ini]
+.application.properties
+====
+#
+# Application specific settings
+#
+##################################
+
+#
+# Logging specification
+#
+###########################
+
+logging.file=log/migration.log
+logging.level.root=INFO
+
+#
+# Database Configuration
+#
+#############################
+db.schema=public
+spring.datasource.type=com.zaxxer.hikari.HikariDataSource
+spring.datasource.hikari.driver-class-name=org.postgresql.Driver
+spring.datasource.hikari.jdbc-url=jdbc:postgresql://localhost:5432/scipamato
+spring.datasource.hikari.username=scipamadmin
+spring.datasource.hikari.password=scipamadmin
+spring.datasource.hikari.connection-timeout=60000
+spring.datasource.hikari.maximum-pool-size=7
+====
+
+Run the jar:
+
+[source,bash]
+.Import the data from the former application
+====
+java -jar ./ludok-migration-0.0.1-SNAPSHOT.jar
+====
