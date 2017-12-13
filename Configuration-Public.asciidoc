@@ -62,6 +62,14 @@ logging.level.root:: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 logging.level.ch.difty:: log level for specific package (here e.g.
 ch.difty.*)
 
+[[database]]
+== Database
+
+spring.datasource.hikari.jdbc-url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato_public)
+spring.datasource.hikari.username:: the user name for the application to connect to the core database (default: scipamatopub)
+spring.datasource.hikari.password:: 
+the password for the application to connect to the core database (default: scipamatopub)
+
 [[database-migration]]
 == Database Migration
 
