@@ -134,39 +134,6 @@ mvn clean package -Pall,allTests,testDb
 Maven now uses the integration test databases and also executes the integration tests and user interface tests that were skipped in the previous maven command.
 
 
-[[quick-start-run]]
-== Run the applications
-
-There are a few possibilities to run a spring boot project such as SciPaMaTo. This guide describes only one of them involving maven.
-
-[[quick-start-run-core]]
-=== Run SciPaMaTo-Core
-
-From the root directory in the git repository:
-
-[source,bash]
-----
-cd implementation/scipamato/scipamato-core-web/
-mvn spring-boot:run
-----
-
-Open the web-browser and access https://localhost:8080/.
-You can login with username/password `admin`/`admin`.
-
-[[quick-start-run-public]]
-=== Run SciPaMaTo-Public
-
-From the root directory in the git repository:
-
-[source,bash]
-----
-cd implementation/scipamato/scipamato-public-web/
-mvn spring-boot:run
-----
-
-Open the web-browser and access https://localhost:8081/.
-No login is required for regular usage.
-
 [[quick-start-data-transfer]]
 == Data-Transfer (optional and not part of the open-source project)
 
@@ -211,3 +178,41 @@ Run the jar:
 ----
 java -jar ./ludok-migration-0.0.1-SNAPSHOT.jar
 ----
+
+[WARNING]
+====
+If you want to import the data, be sure to do it *before* you start the application. Currently a bug creates the spring batch meta tables with the wrong permissions. Those ared both used for data import and for exporting data from core to public. If you start the application first, the data import will fail.
+====
+
+[[quick-start-run]]
+== Run the applications
+
+There are a few possibilities to run a spring boot project such as SciPaMaTo. This guide describes only one of them involving maven.
+
+[[quick-start-run-core]]
+=== Run SciPaMaTo-Core
+
+From the root directory in the git repository:
+
+[source,bash]
+----
+cd implementation/scipamato/scipamato-core-web/
+mvn spring-boot:run
+----
+
+Open the web-browser and access https://localhost:8080/.
+You can login with username/password `admin`/`admin`.
+
+[[quick-start-run-public]]
+=== Run SciPaMaTo-Public
+
+From the root directory in the git repository:
+
+[source,bash]
+----
+cd implementation/scipamato/scipamato-public-web/
+mvn spring-boot:run
+----
+
+Open the web-browser and access https://localhost:8081/.
+No login is required for regular usage.
