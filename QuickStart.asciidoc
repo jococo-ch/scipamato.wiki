@@ -176,7 +176,7 @@ If you have this jar file, put it into a directory, together with an application
 
 [source,ini]
 .application.properties
-====
+----
 #
 # Application specific settings
 #
@@ -202,12 +202,12 @@ spring.datasource.hikari.username=scipamadmin
 spring.datasource.hikari.password=scipamadmin
 spring.datasource.hikari.connection-timeout=60000
 spring.datasource.hikari.maximum-pool-size=7
-====
+----
 
 Run the jar:
 
 [source,bash]
 .Import the data from the former application
-====
+----
 java -jar ./ludok-migration-0.0.1-SNAPSHOT.jar
-====
+----
