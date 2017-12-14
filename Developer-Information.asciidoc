@@ -13,6 +13,21 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
+[[intro]]
+== Introduction
+
+In order to build the project successfully, you need to meet some preconditions:
+
+- Your IDE must be enabled to run https://projectlombok.org/[Lombok] to enhance the bytecode based on lombok annotations. https://projectlombok.org/setup/eclipse[Eclipse] does that automatically. https://projectlombok.org/setup/intellij[IntelliJ] requires you to install a plugin.
+- You need to create two PostgreSQL databases with the respective users the project will use to create the database objects.
+
+The latter is a consequence of using https://www.jooq.org/[jOOQ] for the data access layer. It is configured to generate java classes out of the database schema. Those classes are referenced in the presentation layer of the project. Without those classes, the build fails.
+
+[NOTE]
+====
+The authoritative source for the database is still in the project. Once you have (manually) created the databases the users with sufficient permissions, https://flywaydb.org/[Flyway] will go through the database migrations, build up the tables and load some data. After that jOOQ kicks in and generates the typesafe classes from the database tables.
+====
+ 
 [[quick-start]]
 == Quickstart
 
