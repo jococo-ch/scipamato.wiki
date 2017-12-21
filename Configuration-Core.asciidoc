@@ -30,9 +30,9 @@ full sample `application.properties` at the end of the page.
 == Application specific settings
 
 scipamato.brand:: The brand name of the application. (default: SciPaMaTo)
-scipamato.localization.default:: The default localization for the user
+scipamato.default-localization:: The default localization for the user
 interface (default: `de` (German), currently also supported `en` (English))
-scipamato.paper.number.minimum-to-be-recycled:: The lowest number SciPaMaTo
+scipamato.paper-number-minimum-to-be-recycled:: The lowest number SciPaMaTo
 will consider for new papers (in case of gaps). I.e. any number below the
 defined value would not be recycled in case of gaps. Set this in order to either
 create a gap by using a higher number than the currently highest assigned
@@ -113,9 +113,9 @@ template to change specific values to configure your preferred choices.
 # Brand name of  the application
 scipamato.brand=SciPaMaTo
 # Default Localization [en, de]
-scipamato.localization.default=de
+scipamato.default-localization=de
 # Lowest paper number that can be recycled in case of gaps
-scipamato.paper.number.minimum-to-be-recycled=30
+scipamato.paper-number-minimum-to-be-recycled=30
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilcoders.bootstrap.theme=cerulean
