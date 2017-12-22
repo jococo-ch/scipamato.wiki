@@ -157,3 +157,93 @@ flyway.cleanDisabled=true
 ----
 
 If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.
+
+
+[[security-configuration]]
+== Security Configuration
+
+[[secure-connection-https]]
+=== Secure Connection over https
+
+As I do not yet have an official certifcate,
+I generated a self-signed certifacte, see e.g.
+https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores[here]:
+
+[source,bash]
+----
+keytool -genkey -alias undertow -storetype PKCS12 -keyalg RSA -keysize 2048  -keystore keystore.p12 -validity 3650
+----
+
+Please note the following parameters you will need to reference further down in the configuration:
+
+keystore:: the name of the generated keystore file - here `keystore.p12`.
+
+storetype:: the type of keystore - here `PKCS12`
+
+alias:: an alias to the keystore file - here `undertow`.
+
+
+In order to enable a `https` as a secure connection protocol,
+you can configure the following properties in the `application.properties` file:
+
+server.port:: Port on which the secure connection can be established (e.g. `8443`).
+
+server.ssl.key-store:: The name of the keystore file that contains the certificate.
+Corresponds to the parameter `keystore` when running `keytool`.
+
+server.ssl.key-store-type:: The type of keystore of the above keystore file.
+Corresponds with the parmaetre `storetype` when running `keytool`.
+
+server.ssl.key-store-password:: The password necessary to access the certificates from the keystore.
+You had to provide this password during the execution of `keytool` above.
+
+server.ssl.key-alias:: The alias used when the keystore was created.
+Corresponds with the parameter `alias` for `keytool`.
+
+security.require-ssl:: Set to `true`.
+
+Make sure the keystore file is on the class path,
+e.g. in the same directory as the jar file.
+
+You should now be able to access the application via https: on port 8443.
+If you try to access it from http instead of https,
+you should be redirected to https on port 8443.
+
+[[behind-proxy]]
+=== Serving the page behind a proxy
+
+Set the following property:
+
+server.use-forward-headers:: set to `true`.
+
+
+[[redirect-from-other-port]]
+=== Redirect from another unsecured port
+
+Set the following property:
+
+scipamato.ridirect-from-port:: If you set this property to e.g. `8081`, you will be redirected from http://...:8081 to https://...:8443.
+
+[[example]]
+==== Example
+
+[source,properties]
+----
+# secured port for https
+server.port=8443
+
+# the keystore file with name, type, password and alias
+server.ssl.key-store=keystore.p12
+server.ssl.key-store-type=PKCS12
+server.ssl.key-store-password=abcdefg
+server.ssl.key-alias=undertow
+
+# redirect from http://...:8443 to https://...:8443
+security.require-ssl=true
+
+# also redirect from http://...:8081 to https://...:8443
+scipamato.redirect-from-port=8081
+
+# Allow accessing through proxy
+server.use-forward-headers=true
+----
