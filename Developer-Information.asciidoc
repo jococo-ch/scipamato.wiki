@@ -70,7 +70,6 @@ scipamato-common-wicket:: Wicket components and common base page, panel.
 The core modules are:
 
 scipamato-core-entity:: Module containing the entity classes and projections (DTOs). Also contains the Filter classes used for searching papers as well as `SearchTerm` and its derivatives. In addition hosts `Role` specific classes.
-scipamato-core-logic:: SciPaMaTo specific business logic. Currently author parsing related classes only. Is also used by other projects, like the data migration project.
 scipamato-core-persistence-api:: Purely provides the service interfaces.
 scipamato-core-persistence-jooq:: jOOQ-specific implementation of the service interfaces.
 scipamato-core-pubmed-api:: Classes generated from the PubMed API dtd. Also contains the facaded classes for pubmed articles used within SciPaMaTo.
