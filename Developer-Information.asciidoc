@@ -61,7 +61,6 @@ image:architecture-LSM-Public.png[Levelized Structure Map of SciPaMaTo-Public]
 The common modules are:
 
 scipamato-common-utils:: Module containing utilty classes (typically static) both for the `main` and the `test` scope. Also contains the `DateTimeService` interface with the two implementations `CurrentDateTimeSerivce` (for production) and `FrozenDateTimeService` for tests.
-scipamato-common-config:: Module containng the generic ApplicationProperty related classes.
 scipamato-common-entity:: Module containing generic entity and filter base classes.
 scipamato-common-persistence-api:: Commonn pagination and sorting classes.
 scipamato-common-persistence-jooq:: Common sorting and mapping jOOQ implementations.
