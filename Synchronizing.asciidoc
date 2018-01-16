@@ -22,6 +22,7 @@ SciPaMaTo-Core on the other hand offers the functionality of pushing (parts of) 
 It is planned that Papers maintained in SciPaMaTo-Core go through a workflow with different states. The synchronization will only pick up papers in a particular state and push them into SciPaMaTo-Public. Currently the workflow is not implemented yet, so all papers are eligible for being sent to SciPaMaTo-Public. However, only a selected subset of fields is synchronized into SciPaMaTo-Public.
 
 
+
 [[synchronizing]]
 == Synchronizing the data
 
