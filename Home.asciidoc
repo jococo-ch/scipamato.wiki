@@ -1,4 +1,3 @@
-
 = SciPaMaTo Wiki
 Urs Joss <urs.joss@gmx.ch>
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
