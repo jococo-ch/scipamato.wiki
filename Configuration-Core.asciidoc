@@ -76,15 +76,15 @@ Spring-batch further uses user/password and jdbc connection string starting with
 db.schema:: the database schema (default: public)
 
 sync.source.datasource.jdbc-url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato)
-sync.source.datasource.username:: the user name for the application to connect to the core database (default: scipamato)
+sync.source.datasource.username:: the user name for the application to connect to the core database (default: scipamato). Needs read writes for the synchronized tables in the core database.
 sync.source.datasource.password:: the password for the application to connect to the core database (default: scipamato)
 
 sync.target.datasource.jdbc-url:: the jdbc connection string for the pulibc database (default: jdbc:postgresql://localhost:5432/scipamato_public)
-sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub)
+sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub). Needs write access to the synchronized tables in the public database.
 sync.target.datasource.password:: the password for the core application for pushing the data into the public database (default: scipamadminpub)
 
 sync.batch.datasource.jdbc-url:: the jdbc connection string for the application for the administration of the data synchronization process from core to public (spring-batch meta-tables) (default:  inherits the setting from sync.source.datasource.jdbc-url)
-sync.batch.datasource.username:: user to maintain the spring batch meta tables (default: scipamadmin)
+sync.batch.datasource.username:: user to maintain the spring batch meta tables (default: scipamadmin). Needs write access to the batch meta data tables. Initially needs rights to create the batch meta data tables.
 sync.batch.datasource.password:: password for above user (default: scipamadmin)
 
 [[database-migration]]
