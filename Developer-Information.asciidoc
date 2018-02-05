@@ -50,11 +50,7 @@ The project is a maven multi-module project consisting of the three basic groups
 * SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users in the web to query the application for papers.
 * SciPaMaTo-Common modules with common code used in both the core and the public applications.
 
-image:architecture-SciPaMaTo-Core.png[Overview on SciPaMaTo-Core]
-
 image:architecture-LSM-Core.png[Levelized Structure Map of SciPaMaTo-Core]
-
-image:architecture-SciPaMaTo-Public.png[Overview on SciPaMaTo-Public]
 
 image:architecture-LSM-Public.png[Levelized Structure Map of SciPaMaTo-Public]
 
