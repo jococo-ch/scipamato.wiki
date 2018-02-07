@@ -50,10 +50,6 @@ The project is a maven multi-module project consisting of the three basic groups
 * SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users in the web to query the application for papers.
 * SciPaMaTo-Common modules with common code used in both the core and the public applications.
 
-image:architecture-LSM-Core.png[Levelized Structure Map of SciPaMaTo-Core]
-
-image:architecture-LSM-Public.png[Levelized Structure Map of SciPaMaTo-Public]
-
 The common modules are:
 
 scipamato-common-utils:: Module containing utilty classes (typically static) both for the `main` and the `test` scope. Also contains the `DateTimeService` interface with the two implementations `CurrentDateTimeSerivce` (for production) and `FrozenDateTimeService` for tests.
@@ -61,6 +57,8 @@ scipamato-common-entity:: Module containing generic entity and filter base class
 scipamato-common-persistence-api:: Commonn pagination and sorting classes.
 scipamato-common-persistence-jooq:: Common sorting and mapping jOOQ implementations.
 scipamato-common-wicket:: Wicket components and common base page, panel.
+
+image:architecture-LSM-Core.png[Levelized Structure Map of SciPaMaTo-Core]
 
 The core modules are:
 
@@ -70,6 +68,8 @@ scipamato-core-persistence-jooq:: jOOQ-specific implementation of the service in
 scipamato-core-pubmed-api:: Classes generated from the PubMed API dtd. Also contains the facaded classes for pubmed articles used within SciPaMaTo.
 scipamato-core-sync:: Module with the responsibility to push data from the core to the public database. At a later stage, there will be a workflow in SciPaMaTo-Core defining which papers are eligible for being pushed to public. Currently all papers are pushed to public.
 scipamato-core-web:: Web application. Currently also ties all modules together. This latter function could later be externalized into an integration module, so that scipamato-web does not know the persistence implementation (only the API).
+
+image:architecture-LSM-Public.png[Levelized Structure Map of SciPaMaTo-Public]
 
 The public modules are:
 
