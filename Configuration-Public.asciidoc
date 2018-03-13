@@ -38,6 +38,16 @@ http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
 options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
 sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
+[[implementation-specific-settings]]
+== Implementation specific/customized settings
+
+Certain properties are implementation specific, i.e. specific to the customer site where SciPaMaTo runs.
+
+scipamato.cms-url-search-page:: The URL of the page of the customer CMS that has the SciPaMaTo-Public search page in an iframe.
+scipamato.cms-url-new-study-page:: The URL of the page of the customer CMS that has the SciPaMaTo-Public new-studies page in an iframe.
+scipamato.commercial-font-present:: If this property is set to true, SciPaMaTo-Public expectes the commercial font MetaOT to be on the classpath. The respective CSS classes are included. If set to false, the CSS for the fonts will be ignored.
+scipamato.navbar-visible-by-default:: In case of a customer CMS showing SciPaMaTo-Public in an iframe, we do not show the Navbar by default (can be overridden with the page parameter `showNavbar=true` in the URL).
+
 [[web-server-settings]]
 == Web Server Settings
 
@@ -79,6 +89,12 @@ flyway.cleanDisabled:: If this setting is set to true, Flyway refuses to
 clear the database, even if called to do so. Definitely should be set to `true`
 in production environments.
 
+[[development-properties]]
+== Development properties
+
+scipamato.less-used-over-css:: Development option that dynamically works with the less classes instead of the precompiled CSS classes if set to true.
+
+
 [[example-application-properties]]
 == Example application properties
 
@@ -100,6 +116,17 @@ scipamato.deafult-localization=de
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilcoders.bootstrap.theme=cerulean
+
+#
+# Site specific settings
+#
+##################################
+
+scipamato.navbar-visible-by-default=false
+scipamato.commercial-font-present=true
+
+scipamato.cms-url-search-page=https://customer-cms:8443/scipamato-search-page/
+scipamato.cms-url-new-study-page=https://customer-cms:8443/scipamato-new-studies/
 
 
 #
