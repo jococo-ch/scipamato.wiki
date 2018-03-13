@@ -19,7 +19,7 @@ endif::[]
 
 image:public_stub.png[First version of the public homepage]
 
-The default search is a `Simple Search` allowing to filter the papers by
+The default search is a `Simple Search`, sits on the first tab and allows to filter papers by
 
 Keyword:: Finds papers with the specified keywords in the `Methods` field. If there are multiple words, separated by spaces, all those words must be present in the methods field in any order.
 
@@ -27,18 +27,29 @@ Author(s)::  Finds papers with the specified keywords in the `Authors` field. If
 
 Publication Year (from/until):: Limits the papers by `Publication Year`. Both fields are inclusive (e.g. From `2014` until `2017` will find papers published in 2014, 2015, 2016, and 2017. If you leave any field empty, papers will not be limited in that direction. E.g. `Pub. Year (from): 2016, Pub. Year (until): blank` will find papers published since 2016.
 
-ID-Number:: Filter by ID-number, the internal business key used within SciPaMato-Core.
-
 Population:: Filters the papers based on the study population: `Children` or `Adults`.
 
 Study Design:: Filters the papers based on the study design: `Experimental Studies`, `Epidemiological Studies` or `Overview\Methodology`.
 
 Note: All search conditions are currently combined as `AND` conditions, i. e. all conditions must be met - including the code selections.
 
+Some additional information regarding searches in text fields (keywords, author(s)):
+
+* Spaces are normally interpreted to separate individual words that are combined with AND.
+* If your search term contains spaces, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
+* You cannot combine quoted and unquoted terms - if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
+
+Searching by ID/Number: There is no search field by number id. If you know the number, you can search the study and jump directly into the detail view of the study by applying the following URL:
+
+https://servername:port/papers/number/X
+
+where X is the number.
+
+
 [[extended-search]]
 == Extended Search
 
-If you click the button `Extended Search`, SciPaMaTo-Public presents additional filter options.
+On the second tab `Extended Search`, SciPaMaTo-Public presents additional filter options.
 
 image:public_extended.png[Additional Filter Options of the Extended Search]
 
