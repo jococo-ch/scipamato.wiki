@@ -37,7 +37,7 @@ The {pagelink}QuickStart[Quick-Start Guide] provides minimal instructions to get
 [[scipamato-public-user-guides]]
 === Guides to SciPaMaTo-Public
 
-* Filter Papers with scimple and extended search
+* Filter Papers with simple and extended search
 {pagelink}Filtering-Papers-Public[Filtering Papers]
 
 
