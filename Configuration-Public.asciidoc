@@ -30,6 +30,7 @@ full sample `application.properties` at the end of the page.
 == Application specific settings
 
 scipamato.brand:: The brand name of the application. (default: SciPaMaTo)
+scipamato.page-title:: The page title that is used in the browser tab. If not present, `scipamato.brand` will be used instead.
 scipamato.default-localization:: The default localization for the user
 interface (default: `de` (German), `en` (English), or `fr` (French)
 wicket.external.agilcoders.bootstrap.theme:: The look and feel of the
