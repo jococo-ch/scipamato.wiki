@@ -17,15 +17,16 @@ endif::[]
 [[simple-search]]
 == Simple Search
 
-image:public_stub.png[First version of the public homepage]
+image:public_simple_search.png[Simple Search Tab of the Public Paper Search]
 
-The default search is a `Simple Search`, sits on the first tab and allows to filter papers by
+The default search is a `Simple Search`, sitting on the first tab and allows to filter papers by:
 
 Keyword:: Finds papers with the specified keywords in the `Methods` field. If there are multiple words, separated by spaces, all those words must be present in the methods field in any order.
 
 Author(s)::  Finds papers with the specified keywords in the `Authors` field. If ther are multiple names, separated by spaces, all names must be present in the methods field in any order.
 
-Publication Year (from/until):: Limits the papers by `Publication Year`. Both fields are inclusive (e.g. From `2014` until `2017` will find papers published in 2014, 2015, 2016, and 2017. If you leave any field empty, papers will not be limited in that direction. E.g. `Pub. Year (from): 2016, Pub. Year (until): blank` will find papers published since 2016.
+Publication Year (exact/range):: Limits the papers by `Publication Year`. If you specify `Pub. Year` but leave out `Pub. Year (until)`, only papers with the exact publication year as specified in the `Pub. Year` field will be shown.
+Specifying both fields finds papers in the entire range (including the two specified years), i.e. `Pub. Year = 2016`, `Pub. Year (until) = 2018` will provide papers published within the years 2016, 2017, and 2018. If you only specify `Pub. Year (until)`, you will get papers published in that year or before.
 
 Population:: Filters the papers based on the study population: `Children` or `Adults`.
 
@@ -39,13 +40,14 @@ Some additional information regarding searches in text fields (keywords, author(
 * If your search term contains spaces, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
 * You cannot combine quoted and unquoted terms - if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
 
+Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and let's you start a new search from scratch.
 
 [[extended-search]]
 == Extended Search
 
-On the second tab `Extended Search`, SciPaMaTo-Public presents additional filter options.
+On the second tab `Extended Search`, SciPaMaTo-Public presents additional filter options (in addition to those presented in the simple search tab).
 
-image:public_extended.png[Additional Filter Options of the Extended Search]
+image:public_extended_search.png[Additional Filter Options of the Extended Search]
 
 In addition to the filter capabilities of the simple search, there are additional eight Code Classes with a number of Codes in each class you can use for filtering the papers:
 
@@ -67,6 +69,7 @@ CodeClass 8: Setting:: Limit the study by setting.
 
 If you specify more than one code within one CodeClass, all selected codes must be present in the same study (`AND` condition).
 
+Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and let's you start a new search from scratch.
 
 [[details-screen]]
 == Details Screen
