@@ -39,12 +39,6 @@ Some additional information regarding searches in text fields (keywords, author(
 * If your search term contains spaces, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
 * You cannot combine quoted and unquoted terms - if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
 
-Searching by ID/Number: There is no search field by number id. If you know the number, you can search the study and jump directly into the detail view of the study by applying the following URL:
-
-https://servername:port/papers/number/X
-
-where X is the number.
-
 
 [[extended-search]]
 == Extended Search
@@ -94,3 +88,12 @@ Pubmed:: If you click this button, SciPaMaTo-Public will open the Pubmed-Page fo
 
 NOTE: the icons displayed for `previous` and `next` are borrowed from the
 metaphor of a CD player, jumping to the previous or next song.      
+
+[[direct-access-to-details-via-number]]
+== Direct Access to Detail Screen via Number
+
+There is no filter option to filter a paper by it's unique number. However, you can directly access a particular paper's detail page using the following URL in your browser:
+
+https://`servername`:`port`/papers/number/`number`
+
+Replace `servername`, `port` with the respective values of your instance of SciPaMaTo. Replace `number` with the particular unique number of the paper.
