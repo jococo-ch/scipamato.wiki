@@ -94,6 +94,10 @@ metaphor of a CD player, jumping to the previous or next song.
 
 There is no filter option to filter a paper by it's unique number. However, you can directly access a particular paper's detail page using the following URL in your browser:
 
-https://`servername`:`port`/papers/number/`number`
+https://${servername}:${port}/papers/number/${number}
 
-Replace `servername`, `port` with the respective values of your instance of SciPaMaTo. Replace `number` with the particular unique number of the paper.
+Replace `${servername}`, `${port}` with the respective values of your instance of SciPaMaTo. Replace `${number}` with the particular unique number of the paper.
+
+Example: To enter the detail screen of paper 5678 on a SciPaMaTo-instance running on localhost:8443, the URL would be:
+
+https://localhost:8443/papers/number/5678
