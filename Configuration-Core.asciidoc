@@ -30,6 +30,7 @@ full sample `application.properties` at the end of the page.
 == Application specific settings
 
 scipamato.brand:: The brand name of the application. (default: SciPaMaTo)
+scipamato.page-title:: The page title that is used in the browser tab. If not present, `scipamato.brand` will be used instead.
 scipamato.default-localization:: The default localization for the user
 interface (default: `de` (German), currently also supported `en` (English))
 scipamato.paper-number-minimum-to-be-recycled:: The lowest number SciPaMaTo
