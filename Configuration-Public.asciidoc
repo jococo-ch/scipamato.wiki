@@ -37,6 +37,9 @@ scipamato.authors-abbreviated-max-length:: Maximum number of characters the
 authors string will be truncated to in the result view. If you filter by
 author, the entire author string will be used in the filter, but the view
 showing the result displays the truncated author string.
+scipamato.responsive-iframe-support-enabled:: If set to true, SciPaMaTo-Public
+utilizes http://blog.apps.npr.org/pym.js/[pym.js] to be included in a
+responsive iframe.
 wicket.external.agilcoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
@@ -117,7 +120,10 @@ template to change specific values to configure your preferred choices.
 # Brand name of  the application
 scipamato.brand=SciPaMaTo
 # Default Localization [en, de]
-scipamato.deafult-localization=de
+scipamato.default-localization=de
+
+# if used in a responsive iframe with pym.js
+scipamato.responsive-iframe-support-enabled=true
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilcoders.bootstrap.theme=cerulean
