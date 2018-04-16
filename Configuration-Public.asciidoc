@@ -40,7 +40,7 @@ showing the result displays the truncated author string.
 scipamato.responsive-iframe-support-enabled:: If set to true, SciPaMaTo-Public
 utilizes http://blog.apps.npr.org/pym.js/[pym.js] to be included in a
 responsive iframe.
-wicket.external.agilcoders.bootstrap.theme:: The look and feel of the
+wicket.external.agilecoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
 options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
@@ -126,7 +126,7 @@ scipamato.default-localization=de
 scipamato.responsive-iframe-support-enabled=true
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
-wicket.external.agilcoders.bootstrap.theme=cerulean
+wicket.external.agilecoders.bootstrap.theme=cerulean
 
 #
 # Site specific settings

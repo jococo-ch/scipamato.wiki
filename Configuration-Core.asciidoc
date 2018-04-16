@@ -39,7 +39,7 @@ defined value would not be recycled in case of gaps. Set this in order to either
 create a gap by using a higher number than the currently highest assigned
 number. Or to prevent SciPaMaTo from filling gaps in a lower range and only
 recycle free numbers in the high ranges.
-wicket.external.agilcoders.bootstrap.theme:: The look and feel of the
+wicket.external.agilecoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
 options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
@@ -119,7 +119,7 @@ scipamato.default-localization=de
 scipamato.paper-number-minimum-to-be-recycled=30
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
-wicket.external.agilcoders.bootstrap.theme=cerulean
+wicket.external.agilecoders.bootstrap.theme=cerulean
 
 
 #
