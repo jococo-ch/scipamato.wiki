@@ -146,17 +146,17 @@ e.g. on linux: +
 server.port=8081
 
 # User name and password for accessing the actuator end-points
-security.user.name=admin
-security.user.password=admin
+scipamato.management-user-name=admin
+scipamato.management-user-password=admin
 
-spring.datasource.hikari.jdbc-url=jdbc:postgresql://${db_host_public}:${db_port_public}/scipamato_public
+spring.datasource.url=jdbc:postgresql://${db_host_public}:${db_port_public}/scipamato_public
 db.schema=public
 spring.datasource.hikari.username=scipamatopub
 spring.datasource.hikari.password=scipamatopub
 
 # Database Migration with Flyway
-flyway.user=scipamadminpub
-flyway.password=scipamadminpub
+spring.flyway.user=scipamadminpub
+spring.flyway.password=scipamadminpub
 ----
 +
 Other configuration options are described in the {pagelink}Configuration-Public[Configuration Public] Page 
@@ -233,6 +233,8 @@ Configuration])
 
 [[simple-configuration]]
 ==== Simple Configuration
+
+NOTE: The following config was used for spring-boot-1.5. I guess it changed for spring-boot-2.0 but I have not had time yet to investigate this...
 
 [source,properties]
 ----
