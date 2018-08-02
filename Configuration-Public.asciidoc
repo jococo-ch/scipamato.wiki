@@ -65,9 +65,9 @@ server.port:: defines the port the application server listens on (default:
 [[actuator-settings]]
 == Actuator Settings
 
-management.context-path:: The path the actuator is exposed on (default: /actuator/**)
-security.user.name:: User name for accessing the actuator (default 'admin')
-security.user.password:: Password for accessing the actuator (default 'admin')
+scipamato.management-user-name:: User name for accessing the actuator (default 'admin')
+scipamato.management-user-password:: Password for accessing the actuator (default 'admin')
+
 info.app.name:: Application name exposed in the actuator (default: 'SciPaMaTo Public')
 info.app.description:: Description exposed in the actuator (default: 'Scientific Paper Management Tools - Public')
 
@@ -83,7 +83,7 @@ ch.difty.*)
 [[database]]
 == Database
 
-spring.datasource.hikari.jdbc-url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato_public)
+spring.datasource.url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato_public)
 spring.datasource.hikari.username:: the user name for the application to connect to the core database (default: scipamatopub)
 spring.datasource.hikari.password:: 
 the password for the application to connect to the core database (default: scipamatopub)
@@ -91,9 +91,9 @@ the password for the application to connect to the core database (default: scipa
 [[database-migration]]
 == Database Migration
 
-flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadminpub').
-flyway.password:: Password for above user (default: 'scipamadminpub')
-flyway.cleanDisabled:: If this setting is set to true, Flyway refuses to
+spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadminpub').
+spring.flyway.password:: Password for above user (default: 'scipamadminpub')
+spring.flyway.clean-disabled:: If this setting is set to true, Flyway refuses to
 clear the database, even if called to do so. Definitely should be set to `true`
 in production environments.
 
@@ -155,12 +155,9 @@ server.port=8081
 #
 ##########################################################################
 
-# URL exposing the actuator end points, i.e. http://localhost:{port}/actuator/info
-management.context-path=/actuator/**
-
 # Login/Password for access to the actuator endpoints
-security.user.name=admin
-security.user.password=admin
+scipamato.management-user-name=admin
+scipamato.management-user-password=admin
 
 # actuator information
 info.app.name=SciPaMaTo Public
@@ -181,6 +178,8 @@ logging.level.root=INFO
 #
 #############################
 
+spring.datasource.url=jdbc:postgresql://localhost:5432/scipamato_public
+
 spring.datasource.hikari.jdbc-url=jdbc:postgresql://localhost:5432/scipamato
 spring.datasource.hikari.username=scipamatopub
 spring.datasource.hikari.password=scipamatopub
@@ -190,9 +189,9 @@ spring.datasource.hikari.password=scipamatopub
 # Database Migration settings (FlyWay)
 #
 
-flyway.user=scipamadminpub
-flyway.password=scipamadminpub
-flyway.cleanDisabled=true
+spring.flyway.user=scipamadminpub
+spring.flyway.password=scipamadminpub
+spring.flyway.cleanDisabled=true
 ----
 
 If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.
