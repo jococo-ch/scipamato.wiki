@@ -50,9 +50,9 @@ sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
 server.port:: defines the port the application server listens on (default:
 8080)
-spring.http.multipart.max-file-size:: The maximum file size for a single
+spring.servlet.http.multipart.max-file-size:: The maximum file size for a single
 attachment (default: 10MB)
-spring.http.multipart.max-request-size:: Max request size (for all files
+spring.servlet.http.multipart.max-request-size:: Max request size (for all files
 combined) (default: 10MB)
 
 [[logging]]
@@ -91,9 +91,9 @@ sync.batch.datasource.password:: password for above user (default: scipamadmin)
 [[database-migration]]
 == Database Migration
 
-flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadmin').
-flyway.password:: Password for above user (default: 'scipamadmin')
-flyway.cleanDisabled:: If this setting is set to true, Flyway refuses to
+spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadmin').
+spring.flyway.password:: Password for above user (default: 'scipamadmin')
+spring.flyway.clean-disabled:: If this setting is set to true, Flyway refuses to
 clear the database, even if called to do so. Definitely should be set to `true`
 in production environments.
 
@@ -131,8 +131,8 @@ wicket.external.agilecoders.bootstrap.theme=cerulean
 server.port=8080
 
 # Maximum file upload size
-spring.http.multipart.max-file-size=10MB
-spring.http.multipart.max-request-size=10MB
+spring.servlet.http.multipart.max-file-size=10MB
+spring.servlet.http.multipart.max-request-size=10MB
 
 
 #
