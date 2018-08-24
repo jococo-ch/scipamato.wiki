@@ -46,7 +46,7 @@ SciPaMaTo-Core is the main application, SciPaMaTo-Public the public facade of da
 
 The project is a maven multi-module project consisting of the three basic groups of modules:
 
-* SciPaMaTo-Core modules comprising the core system that is used internally by the main users feeding the system with data. The Java part of the core application is resulting in an executable spring boot jar
+* SciPaMaTo-Core modules comprising the core system that is used internally by the main users feeding the system with data. The Java part of the core application is resulting in an executable spring boot jar.
 * SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users in the web to query the application for papers.
 * SciPaMaTo-Common modules with common code used in both the core and the public applications.
 
@@ -351,7 +351,7 @@ mvn clean package -Pall,pageTests
 [[running-db-tests-via-maven]]
 ==== Running database tests via maven
 
-The database test require some stable sample data to run the test against.
+The database test requires some stable sample data to run the test against.
 We therefore need a dedicated database which is prefilled with some test specific reference data.
 
 [cols="30%,70%",options="header",]
@@ -362,7 +362,7 @@ We therefore need a dedicated database which is prefilled with some test specifi
 | allTests | runs unit tests, wicket page tests and database integration tests 
 |==================================================
 
-NOTE: all maven test profiles ignore `AdHocTests` that access resources over the internet.
+NOTE: All maven test profiles ignore `AdHocTests` that access resources over the internet.
 
 ===== Preparation of the databases (once only)
 
@@ -435,7 +435,7 @@ mvn clean -Pall,cleanTestDatabase
 
 image:ci.png[alt=Jenkins Jobs]
 
-One Jenkins job is running all test for continuous integration purposes:
+One Jenkins job is running all tests for continuous integration purposes:
 
 [[normal-ci-jobs]]
 === Normal CI Jobs

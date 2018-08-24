@@ -80,8 +80,8 @@ publication year. In this case, your search condition contained two search terms
 (`author contains 'turner' and publicationYear >= 2014`).
 
 [start=4]
-.  Optionally you can exclude certain papers from the list of search results --
-depite the fact that your search conditions/search terms do match the criteria.
+.  Optionally, you can exclude certain papers from the list of search results --
+despite the fact that your search conditions/search terms do match the criteria.
 Exclude any of the papers by clicking the remove icon (the crossed out circle)
 on the particular row in the search result table.
 +
@@ -110,7 +110,7 @@ Boolean fields can have three states in the search condition: set (active),
 unset (inactive) and neutral (neither set nor unset).
 
 [horizontal]
-Set:: papers with the first author overriden
+Set:: papers with the first author overridden
 image:boolean_searchterm_set.png[boolean options: set]
 
 Unset:: papers with the first author _not_ overridden only
@@ -146,7 +146,7 @@ image:created_lastmod.png[Created/Last Modified fields]
 For either field, you can search _who_ was responsible for the action (i.e. who
 created the paper entry or who modified it last) or _when_ that happened.
 
-* To filter papers by _whom_ created it, simply enter part or the full user name
+* To filter papers by _who_ created it, simply enter part or the full user name
 into the search field. (Note that depending on your setup, the user name may
 consist of initials only)
 * To filter papers by the timestamp of a creation or modification, you can use
@@ -259,7 +259,7 @@ You can select one or more of the codes per code class. Simply click the entry
 with your mouse once to select it or again to deselect it.
 
 Instead of using the mouse, you can also press `space` to open the dropdown
-list, navigate to the entry to select/deselect (sing your arrow keys) and hit
+list, navigate to the entry to select/deselect (using your arrow keys) and hit
 enter to select/deselect. Alternatively you can also restrict the list of
 entries by typing part of the name/codes and then hit enter to select/deselect.
 
@@ -294,7 +294,7 @@ condition.
 
 .  Hit the button 'New Search', optionally enter a name and or the global flag.
 .  Hit the button 'Add search condition' to build up the first search
-condition. A new page opens that let's you place your search terms.
+condition. A new page opens that lets you place your search terms.
 +
 image:example_01_add_sc.png[]
 .  Add 'brain' into the methods field
@@ -328,8 +328,8 @@ one search condition) and _OR_ (joining two or more search conditions).
 [[navigation-between-the-papers-in-the-result-set]]
 == Navigation between the papers in the result set
 
-If your search results in multiple papers, you can navigate between the
-different papers in the result list from the paper edit page directly. Assume
+If your search returns more than one paper, you can navigate between the
+different papers in the result list from within the paper edit page. Assume
 your search has the following result set:
 
 image:navigation_01_list.png[The result list with 28 items]
@@ -350,8 +350,8 @@ and navigate back to the previous item in the result list: author Strak with Id
 
 image:navigation_03_previous.png[Previous paper with id 38]
 
-If you reach the first item, the `previous` button will be rendered disabled. As
-is the `next` button if you forward to the last item in the result list.
+If you reach the first item, the `previous` button will be rendered disabled, as
+is the `next` button once you reach the last item in the result list.
 
 NOTE: Currently there is a known issue with saving and also navigating between
 the result items: SciPaMaTo loses track of where (on which field) the focus was

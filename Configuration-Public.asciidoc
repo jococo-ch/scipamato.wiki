@@ -196,7 +196,7 @@ spring.flyway.password=scipamadminpub
 spring.flyway.cleanDisabled=true
 ----
 
-If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.
+If the property file contains passwords, it makes sense to protect the file from reading for unauthorized users.
 
 
 [[security-configuration]]
@@ -206,7 +206,7 @@ If the property file contains passwords, it makes sense to protecte the file fro
 === Secure Connection over https
 
 As I do not yet have an official certifcate,
-I generated a self-signed certifacte, see e.g.
+I generated a self-signed certifacate, see e.g.
 https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores[here]:
 
 [source,bash]
@@ -232,7 +232,7 @@ server.ssl.key-store:: The name of the keystore file that contains the certifica
 Corresponds to the parameter `keystore` when running `keytool`.
 
 server.ssl.key-store-type:: The type of keystore of the above keystore file.
-Corresponds with the parmaetre `storetype` when running `keytool`.
+Corresponds with the parameter `storetype` when running `keytool`.
 
 server.ssl.key-store-password:: The password necessary to access the certificates from the keystore.
 You had to provide this password during the execution of `keytool` above.

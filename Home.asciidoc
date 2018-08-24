@@ -51,4 +51,4 @@ Information for developers: {pagelink}Developer-Information[Developer Informatio
 
 * Configuring SciPaMaTo-Core: {pagelink}Configuration-Core[Configuration-Core]
 * Configuring SciPaMaTo-Public: {pagelink}Configuration-Public[Configuration-Public]
-* More fnformation for Operations: {pagelink}Operations[Operations]
+* More Information for Operations: {pagelink}Operations[Operations]

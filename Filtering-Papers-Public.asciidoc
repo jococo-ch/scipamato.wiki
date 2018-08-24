@@ -23,7 +23,7 @@ The default search is a `Simple Search`, sitting on the first tab and allows to 
 
 Keyword:: Finds papers with the specified keywords in the `Methods` field. If there are multiple words, separated by spaces, all those words must be present in the methods field in any order.
 
-Author(s)::  Finds papers with the specified keywords in the `Authors` field. If ther are multiple names, separated by spaces, all names must be present in the methods field in any order.
+Author(s)::  Finds papers with the specified keywords in the `Authors` field. If there are multiple names, separated by spaces, all names must be present in the methods field in any order.
 
 Publication Year (exact/range):: Limits the papers by `Publication Year`. If you specify `Pub. Year` but leave out `Pub. Year (until)`, only papers with the exact publication year as specified in the `Pub. Year` field will be shown.
 Specifying both fields finds papers in the entire range (including the two specified years), i.e. `Pub. Year = 2016`, `Pub. Year (until) = 2018` will provide papers published within the years 2016, 2017, and 2018. If you only specify `Pub. Year (until)`, you will get papers published in that year or before.
@@ -40,7 +40,7 @@ Some additional information regarding searches in text fields (keywords, author(
 * If your search term contains spaces, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
 * You cannot combine quoted and unquoted terms - if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
 
-Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and let's you start a new search from scratch.
+Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
 
 [[extended-search]]
 == Extended Search
@@ -69,7 +69,7 @@ CodeClass 8: Setting:: Limit the study by setting.
 
 If you specify more than one code within one CodeClass, all selected codes must be present in the same study (`AND` condition).
 
-Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and let's you start a new search from scratch.
+Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
 
 [[details-screen]]
 == Details Screen
@@ -95,7 +95,7 @@ metaphor of a CD player, jumping to the previous or next song.
 [[direct-access-to-details-via-number]]
 == Direct Access to Detail Screen via Number
 
-There is no filter option to filter a paper by it's unique number. However, you can directly access a particular paper's detail page using the following URL in your browser:
+There is no filter option to filter a paper by its unique number. However, you can directly access a particular paper's detail page using the following URL in your browser:
 
 https://${servername}:${port}/papers/number/${number}
 

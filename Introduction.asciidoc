@@ -17,7 +17,7 @@ endif::[]
 [[Components]]
 == Components
 
-SciPaMaTo comprises two dedicated applications, each with it's own database:
+SciPaMaTo comprises two dedicated applications, each with its own database:
 
 SciPaMaTo-Core:: The main users of SciPaMaTo work with the core module. It serves to enter scientific papers, import from PubMed, and to attach PDFs to papers. It further offers refined searching and filtering capabilities and offers some PDF exports. There will be a basic workflow for papers to differentiate between
 +
@@ -57,7 +57,7 @@ A proper user management page has not yet been implemented and is subject to fur
 
 The menu entires on the left hand side offer the core functionality of SciPaMaTo:
 
-Papers:: Listing papers (including simple filtering capabilties); entering or importing new papers; providing PDF reports.
+Papers:: Listing papers (including simple filtering capabilities); entering or importing new papers; providing PDF reports.
 
 Search:: Complex search capabilities
 

@@ -223,9 +223,10 @@ code itself.
 === Main Exposure Agent
 
 SciPaMaTo automatically populates the code of the first chosen option of
-CodeClass 1 into the field Main Exposure Agent. If you want to change
-the latter, you have to clear the codes from code class 1 and restart
-again until the Main Exposure Agent matches your intent.
+CodeClass 1 into the field Main Exposure Agent. In order to change the Main
+Exposure Agent at a later point in time, you have to first clear all codes from
+CodeClass1 and restart populating it again until the Main Exposure Agent
+matches your intent.
 
 image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
@@ -259,16 +260,16 @@ finished. Just click on Cancel to remove them if they disturb you.
 [[introduction]]
 === Introduction
 
-Next to the possiblity to import or compare a papers field with PubMed
-from within the paper using `PMID`, there's another way of importing one
-or more papers via the PubMed web interface. You can export PubMed
-content as XML file. SciPaMaTo is able to process the XML and create
+In addition to the possibility of importing or comparing some of a papers
+fields with PubMed from within the paper using `PMID`, there's another way of
+importing one or even more papers via the PubMed web interface. You can export
+PubMed content as XML file; SciPaMaTo is able to process the XML and create
 SciPaMaTo paper entries from the exported content.
 
 The SciPaMaTo paper fields that can be populated from the PubMed XML
 are:
 
-* PM ID
+* PMID
 * authors
 * first author
 * publication year
@@ -302,7 +303,7 @@ image:pubmed_export.png[Exporting paper(s) as XML from PubMed]
 * Click the button`PubMed XML`
 image:pubmed_import_trigger.png[Request XML import]
 image:pubmed_import_1.png[Popup opens]
-* Load the content of the XML file into the text field of the popup. You
+* Load the content of the XML file into the text field of the pop-up. You
 have three ways of doing that:
 ** Click the button `Add files` and select the downloaded XML file from
 PubMed (probably waiting in your download folder). It will load the

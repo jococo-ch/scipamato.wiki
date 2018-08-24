@@ -164,4 +164,4 @@ sync.batch.datasource.username=scipamadmin
 sync.batch.datasource.password=scipamadmin
 ----
 
-If the property file contains passwords, it makes sense to protecte the file from reading for unauthorized users.
+If the property file contains passwords, it makes sense to protect the file from reading for unauthorized users.
