@@ -61,6 +61,7 @@ scipamato.navbar-visible-by-default:: In case of a customer CMS showing SciPaMaT
 
 server.port:: defines the port the application server listens on (default:
 8081)
+server.servlet.session.timeout:: the session timeout of the webserver (default: 1800s)
 
 [[actuator-settings]]
 == Actuator Settings
@@ -148,7 +149,8 @@ scipamato.cms-url-new-study-page=https://customer-cms:8443/scipamato-new-studies
 
 # Port exposing the application, i.e. 8081 -> http://localhost:8081/
 server.port=8081
-
+# Session Timeout
+server.servlet.session.timeout:1800s
 
 #
 # Actuator settings - see http://www.baeldung.com/spring-boot-actuators
