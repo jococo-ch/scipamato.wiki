@@ -206,7 +206,7 @@ If the property file contains passwords, it makes sense to protect the file from
 === Secure Connection over https
 
 As I do not yet have an official certifcate,
-I generated a self-signed certifacate, see e.g.
+I generated a self-signed certificate, see e.g.
 https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores[here]:
 
 [source,bash]

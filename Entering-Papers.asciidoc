@@ -223,10 +223,10 @@ code itself.
 === Main Exposure Agent
 
 SciPaMaTo automatically populates the code of the first chosen option of
-CodeClass 1 into the field Main Exposure Agent. In order to change the Main
-Exposure Agent at a later point in time, you have to first clear all codes from
-CodeClass1 and restart populating it again until the Main Exposure Agent
-matches your intent.
+CodeClass 1 (Exposure Agent) into the field Main Exposure Agent. In order to
+change the Main Exposure Agent at a later point in time, you have to first
+clear all codes from CodeClass1 and restart populating it again until the
+Main Exposure Agent matches your intent.
 
 image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
