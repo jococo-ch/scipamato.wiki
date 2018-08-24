@@ -9,7 +9,7 @@ ifdef::env-github[]
 :tip-caption: :bulb:
 :note-caption: :information_source:
 :important-caption: :heavy_exclamation_mark:
-:caution-caption: :fire:
+:caution-caption: :+1: fire:
 :warning-caption: :warning:
 endif::[]
 
@@ -50,6 +50,7 @@ sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 
 server.port:: defines the port the application server listens on (default:
 8080)
+server.servlet.session.timeout:: The session timeout for the web server (default: 3600s)
 spring.servlet.http.multipart.max-file-size:: The maximum file size for a single
 attachment (default: 10MB)
 spring.servlet.http.multipart.max-request-size:: Max request size (for all files
@@ -129,6 +130,8 @@ wicket.external.agilecoders.bootstrap.theme=cerulean
 
 # Port exposing the application, i.e. 8080 -> http://localhost:8080/
 server.port=8080
+# Session Timeout
+server.servlet.session.timeout=3600s
 
 # Maximum file upload size
 spring.servlet.http.multipart.max-file-size=10MB
