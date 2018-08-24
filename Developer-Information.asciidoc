@@ -127,7 +127,7 @@ PostgreSQL), scipamato-0.5.0 and later only supports PostgreSQL.
 [[preparing-the-core-database]]
 ==== Preparing the database for the core application (required once)
 
-* Install PostgreSQL and configure (I currently develop with version 9.6.5)
+* Install PostgreSQL and configure (I currently develop with version 10.5)
 * Create the database `scipamato`, the administrative user `scipamadmin` for the
 Flyway migrations as well as the application user `scipamato`. Make sure you're logged
 on as user `postgres`:
