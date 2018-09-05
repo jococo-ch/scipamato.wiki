@@ -38,6 +38,8 @@ authors string will be truncated to in the result view. If you filter by
 author, the entire author string will be used in the filter, but the view
 showing the result displays the truncated author string.
 scipamato.number-of-previous-newsletters-in-archive:: Number of previous newsletters are to be listed in the archive section of the new study page (default: 14)
+scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries above which a multiselectbox may present the action box (providing select all/none buttons) - if configured so (default: 4).
+
 scipamato.responsive-iframe-support-enabled:: If set to true, SciPaMaTo-Public
 utilizes http://blog.apps.npr.org/pym.js/[pym.js] to be included in a
 responsive iframe.
@@ -139,6 +141,7 @@ scipamato.navbar-visible-by-default=false
 scipamato.commercial-font-present=true
 scipamato.authors-abbreviated-max-length=60
 scipamato.number-of-previous-newsletters-in-archive=14
+scipamato.multi-select-box-action-box-with-more-entries-than=4
 
 scipamato.cms-url-search-page=https://customer-cms:8443/scipamato-search-page/
 scipamato.cms-url-new-study-page=https://customer-cms:8443/scipamato-new-studies/
