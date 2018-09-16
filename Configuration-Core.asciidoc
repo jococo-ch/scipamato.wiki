@@ -40,6 +40,7 @@ create a gap by using a higher number than the currently highest assigned
 number. Or to prevent SciPaMaTo from filling gaps in a lower range and only
 recycle free numbers in the high ranges.
 scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries in a multiselect box above which the actionBox (buttons for 'select all/none') is presented (if configured). Default: 4.
+scipamato.pubmed-api-key:: The api_key used for accessing pubmed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
 wicket.external.agilecoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
@@ -121,6 +122,8 @@ scipamato.default-localization=de
 scipamato.paper-number-minimum-to-be-recycled=30
 # Threshold above which a multi-select-box may show the action box
 scipamato.multi-select-box-action-box-with-more-entries-than=4
+# The PubMed api_key
+scipamato.pubmed-api-key=xxx
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilecoders.bootstrap.theme=cerulean
