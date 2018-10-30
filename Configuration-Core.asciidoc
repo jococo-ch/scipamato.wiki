@@ -169,6 +169,13 @@ sync.target.datasource.password=scipamadminpub
 
 sync.batch.datasource.username=scipamadmin
 sync.batch.datasource.password=scipamadmin
+
+#
+# Synchronization settings
+#
+#############################
+# purge grace time - any records not touched by synchronization within the last X minutes will be purged
+purge_grace_time_in_minutes=30
 ----
 
 If the property file contains passwords, it makes sense to protect the file from reading for unauthorized users.
