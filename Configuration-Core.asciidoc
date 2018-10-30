@@ -46,6 +46,7 @@ application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
 options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
 sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
+purge_grace_time_in_minutes:: Setting for the data synchronization from SciPaMaTo-Core to SciPaMaTo-Public. The synchronization process will touch a timestamp (column `last_synched` in the synchronized tables) of any record that is synchronized from core to public. Any record that has not been touched within X minutes (default: 30) will be deleted in SciPaMaTo-Public after the synchronization.
 
 [[web-server-settings]]
 == Web Server Settings
