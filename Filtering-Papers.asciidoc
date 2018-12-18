@@ -53,6 +53,7 @@ The fields searched are the following:
 
 * Methods
 * Study Design
+* Place/Country (study name)
 * Outcome
 * Pollutant
 * Exposure Assessment
@@ -95,13 +96,13 @@ applied to all other fields, i.e.
 * Title
 * Goals
 * Population
-* Place/Country (study name)
 * Participants
 * Study Duration
 * Results
 * Exposure (Range)
 * Effect Estimate/Results
 * Measured Outcome
+* Conclusion
 * Comment
 * Internal
 * Original Abstract
