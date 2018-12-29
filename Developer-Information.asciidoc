@@ -435,7 +435,7 @@ mvn clean -Pall,cleanTestDatabase
 
 image:ci.png[alt=Jenkins Jobs]
 
-One Jenkins job is running all tests for continuous integration purposes:
+One Jenkins job is running all the unit tests for continuous integration purposes:
 
 [[normal-ci-jobs]]
 === Normal CI Jobs
@@ -447,9 +447,12 @@ One Jenkins job is running all tests for continuous integration purposes:
 |Project URL |https://github.com/ursjoss/scipamato/
 |POM |implementation/scipamato/pom.xml
 |Goals and Options |clean install -Pall,pageTests
+|MAVEN_OPTS | -T1C -XX:+TieredCompilation -XX:TieredStopAtLevel=1
 |==================================================
 
 NOTE: The integration tests are skipped in this job, only up to pageTest is executed.
+
+NOTE: The MAVEN_OPTS are purely for performance purposes.
 
 I use this job also as release job, with the following release specific settings
 for the `Maven Release Build`:
@@ -489,32 +492,20 @@ An upgrade to the currently newest version (2.5.3) resolved this issue.
 [[sonar-job]]
 === Sonar Job
 
-A second job runs the static code analysis for Sonar.
-The build is executed in two steps, the first one running all tests against the test db for both applications (core and public).
+A second job runs all tests (including integration tests against the test db for both applications (core and public)  and pushes the analysis into  https://sonarcloud.io/dashboard?id=ursjoss_scipamato[SonarCloud].
 
 [cols="20%,80%",options="header",]
 |===============================================================================
 |Setting |Value
 |Project Name |SciPaMaTo-Sonar
-
 |Project URL |https://github.com/ursjoss/scipamato/
-
 |POM |implementation/scipamato/pom.xml
-
-|Goals and Options |clean install -Pall,testDb,allTests
+|Goals and Options |-Pall,testDb,allTests,sonar-coverage clean install sonar:sonar -Dsonar.projectKey=ursjoss_scipamato -Dsonar.organization=ursjoss-github -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=XXXX
+|MAVEN_OPTS | -XX:+TieredCompilation -XX:TieredStopAtLevel=1
 |===============================================================================
 
-An additional post build step is configured to execute the jacoco analysis and activate the sonar build.
-
-[cols="20%,80%",options="header",]
-|===============================================================================
-|Setting |Value
-
-|Goals |org.jacoco:jacoco-maven-plugin:prepare-agent install sonar:sonar -Dmaven.test.failure.ignore=false -Pall,testDb,allTests,sonar-coverage
-|===============================================================================
+In the `Goals and Options` make sure to replace the XXXX in `-Dsonar.login=XXXX` with the relevant token from SonarCloud.
 
 NOTE: The profile `sonar-coverage` runs _all_ test and therefore needs to point to the test database `scipamato_it`.
 Naturally that database needs to be set up and configured on the server hosting jenkins. See 
 https://github.com/ursjoss/scipamato/wiki/Developer-Information#211-preparing-the-database-required-once[instructions] on setting up the databases.
-
-image:sonar.png[alt=Sonar Dashboard]
