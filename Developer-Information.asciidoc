@@ -446,13 +446,13 @@ One Jenkins job is running all the unit tests for continuous integration purpose
 |Project Name |SciPaMaTo-Master
 |Project URL |https://github.com/ursjoss/scipamato/
 |POM |implementation/scipamato/pom.xml
-|Goals and Options |clean install -Pall,pageTests
-|MAVEN_OPTS | -T1C -XX:+TieredCompilation -XX:TieredStopAtLevel=1
+|Goals and Options |-T1C clean install -Pall,pageTests
+|MAVEN_OPTS | -XX:+TieredCompilation -XX:TieredStopAtLevel=1
 |==================================================
 
 NOTE: The integration tests are skipped in this job, only up to pageTest is executed.
 
-NOTE: The MAVEN_OPTS are purely for performance purposes.
+NOTE: The configuration `-T1C` and the MAVEN_OPTS are purely for performance purposes.
 
 I use this job also as release job, with the following release specific settings
 for the `Maven Release Build`:
