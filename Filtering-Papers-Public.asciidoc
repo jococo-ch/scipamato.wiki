@@ -42,10 +42,10 @@ Some additional information regarding searches in text fields (keywords, author(
 
 * Spaces are interpreted to separate individual words that are combined with AND (in any order).
 * If your search term contains spaces itself, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
-* You cannot combine quoted and unquoted terms - if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
+* You cannot combine quoted and unquoted terms -- if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
 * Text searches are case-insensitive.
 * Search terms do not respect word boundaries, however. If you search for `Entzündung`, you will also find papers that contain the word `Lungenentzündung`.
-* All search conditions are currently combined as `AND` conditions, i. e. all conditions must be met - including the code selections.
+* All search conditions are currently combined as `AND` conditions, i. e. all conditions must be met -- including the code selections.
 
 Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
 
