@@ -38,7 +38,7 @@ Study Design:: Filters the papers based on the study design: `Experimental Studi
 
 Population:: Filters the papers based on the study population: `Children` or `Adults`.
 
-Some additional information regarding searches in text fields (keywords, author(s)):
+Some additional information regarding searches in text fields (keywords, author(s), title):
 
 * Spaces are interpreted to separate individual words that are combined with AND (in any order).
 * If your search term contains spaces itself, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
