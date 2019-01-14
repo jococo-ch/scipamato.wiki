@@ -215,7 +215,7 @@ Beckermann BS, Samet, JM.
 Does not contain:: `-turner` will exclude any paper that contains
 turner, wherever the string appears in the field.
 
-Does not equal:: `-"turner mc."` will list any paper that is not written by turner _allone_.
+Does not equal:: `-"turner mc."` will list any paper that is not written by turner _alone_.
 
 Starting with some string:: `turner*` (or `"turner*"`). The field has to start
 with the string 'turner' and may continue with anything (or nothing) beyond it.
