@@ -29,10 +29,10 @@ fields that are guarded by the database to not have missing values.
 +
 image::entering_papers_01a_na.png[N.a. values in new papers]
 
-The paper in this state is not saved yet, but it's saveable, as all
+The paper in this state is not saved yet, but it's savable, as all
 required fields have _some_ value. You could either click the button
 `Save` to actually save the paper or modify any field. The paper will be
-saved immediatly.
+saved immediately.
 
 You can tell if the paper has been saved by looking at the fields `ID`,
 `Created`, `Last modified`. If they have values, the paper has been
@@ -42,7 +42,7 @@ saved at least once.
 
 image:entering_papers_02a_unsaved.png[Unsaved paper]
 
-* Apaper that has been saved:
+* A paper that has been saved:
 
 image:entering_papers_02b_saved.png[Saved paper]
 
@@ -85,9 +85,9 @@ image:entering_paper_pmid_pubmed_sync_01.png[Supply PMID]
 
 SciPaMaTo will access PubMed through it's API (Application Programming
 Interface, see https://www.ncbi.nlm.nih.gov/home/develop/api/[PubMed]),
-access the article with the specified PMID and walk through all fields.
-If the field in SciPaMaTo is empty or contains the respective 'n.a.'
-value, SciPaMaTo fills the Pubmed value into the respective SciPaMaTo
+access the article with the specified PMID and walk through all relevant fields.
+If the respective field in SciPaMaTo is empty or contains the respective 'n.a.'
+value, SciPaMaTo fills the Pubmed value into the corresponding SciPaMaTo
 field.
 
 image:entering_paper_pmid_pubmed_sync_02.png[Synchronized from PubMed]
@@ -106,30 +106,30 @@ Please note the following:
 
 * You still need to click the button `save` to actually save the
 imported values from PubMed
-* The field `Goals` remains the only required field with the 'n.a.'
-dummy value. Please make sure to enter the relevant content manually.
+* The field `Goals` remains the only required field with the 'n.a.' dummy value.
+It cannot be retrieved from PubMed.
+Please make sure to enter the relevant content manually.
 
-If one of the fields synchronized from PubMed already contains a value
-which is different from it's 'n.a.' value, SciPaMaTo will not modify the
-value. It will only compare it against the respective PubMed value and
-report any differences (except for the field `original abstract`, which
-may have subtle differences that are difficult to control).
+If one of the fields synchronized from PubMed already contains a value (different from it's 'n.a.' value),
+SciPaMaTo will not update the field.
+It will only compare it against the respective PubMed value
+and report any differences -- with the exception of the field `original abstract`,
+which may have subtle differences between PubMed and SciPaMaTo that are difficult to control.
 
-Then continue to enter fields relevant to that paper. SciPaMaTo will
-save the paper after each change.
+After the import from PubMed continue to add the content of fields relevant to that paper.
+SciPaMaTo will save the paper after each change.
 
-Let's illustrate the comparison of already entered papers with the
-current PubMed:
+Let's illustrate the comparison of already entered papers with the current fields in PubMed:
 
 SciPaMaTo will provide feedback after having processed the PubMed data.
 If
 
-* all fields were already supplied and match the fields from PubMed,
+* all fields were already filled with content that matches the fields in PubMed,
 SciPaMaTo simply confirms that all fields match.
 image:entering_papers_pubmed_synch_allequal.png[All compared fields match]
 
 * one or some fields are populated but differ from the content
-coming from PubMed, SciPaMaTo let's you know the PubMed content:
+coming from PubMed, SciPaMaTo lets you know the PubMed content:
 image:entering_papers_pubmed_synch_issues.png[Two compared fields differ]
 
 [[validated-fields]]
@@ -142,9 +142,8 @@ The following fields are validated:
 [[number]]
 ==== Number
 
-The number must be a postive number which has not yet been assigned to
-another paper. SciPaMaTo will supply a free number, but you're free to
-change it - as long as it meets the validation criteria.
+The number must be a positive numeric value which has not yet been assigned to another paper.
+SciPaMaTo will supply a yet unused number, but you're free to change it - as long as it meets the validation criteria.
 
 [[authors]]
 ==== Authors
@@ -153,7 +152,7 @@ The authors field matches the authors from PubMed.
 
 * A single Author consists of the name plus the initials, separated by a
 space.
-* Multiple authors are separated by commas.
+* Multiple authors are separated by commas. Each must match the previous criterion.
 * The last author must be followed by a period (`.`).
 
 image:entering_papers_03a_authors.png[Example for the Authors field]
@@ -161,13 +160,13 @@ image:entering_papers_03a_authors.png[Example for the Authors field]
 [[publication-year]]
 ==== Publication Year
 
-The publication year must be in the range of [1500, 2100].
+The publication year must be within the range between 1500 and 2100.
 
 [[digital-object-identifier-doi]]
 ==== Digital Object Identifier (DOI)
 
 Validation of DOI can become very complex. SciPaMaTo applies a
-reasonably balanced regex pattern that should match the use cases. See:
+reasonably balanced regex pattern that should match the relevant use cases. See for more details:
 
 https://www.crossref.org/blog/dois-and-matching-regular-expressions/
 
@@ -178,23 +177,19 @@ capital letters or digits
 
 image:entering_papers_03b_doi1.png[Example for the DOI field]
 
-We'll have to extend it if we run into problems with it.
+We'll have to extend the validation if we run into problems with it.
 
 For further reference about DOI, see https://www.doi.org/
 
 [[deriving-the-first-author-from-authors]]
 === Deriving the First Author from Authors
 
-SciPaMaTo tries to pick the first author from the authors field
-dynamically and place it into the First Author field (only the name,
-ignoring the initial).
+SciPaMaTo tries to pick the first author from the `Authors` field dynamically
+and puts the name part into the `First Author` field (the initial is ignored).
 
-If you choose to override this behavior manually, you can check the
-`Override` checkbox. It let's you manually enter any text into the First
-Author field.
-
-This can be useful if the parsing logic built into SciPaMaTo to extract
-the first author is not suitable.
+If you choose to override SciPaMaTos guess, you can check the `Override` checkbox.
+It lets you manually enter any text into the `First Author` field.
+This can be useful if the parsing logic built into SciPaMaTo to extract the first author is not suitable.
 
 image:entering_papers_04_first_author.png[Manually overriding the first author]
 
@@ -207,9 +202,9 @@ more code within each code class.
 
 You can either use the mouse to select/unselect options (simply click to
 select, click again to unselect) or use your keyboard. The most
-important keys:
+important keys for working with Codes:
 
-* `Tab`/`Shift+Tab` to move from one field to the next
+* `Tab`/`Shift+Tab` to move from one field to the next or vice versa
 * `Enter` to open the select box
 * `Cursor up/down` to move between the options within the list
 * `Enter` to select an option or unselect it
@@ -219,14 +214,16 @@ has the focus, you can simply start typing to reduce the options that
 are shown. You can type part of the name of an option, including the
 code itself.
 
+There are also buttons to select or unselect all choices in the combobox.
+
 [[main-exposure-agent]]
 === Main Exposure Agent
 
 SciPaMaTo automatically populates the code of the first chosen option of
-CodeClass 1 (Exposure Agent) into the field Main Exposure Agent. In order to
-change the Main Exposure Agent at a later point in time, you have to first
-clear all codes from CodeClass1 and restart populating it again until the
-Main Exposure Agent matches your intent.
+CodeClass 1 (`Exposure Agent`) into the field `Main Exposure Agent`.
+In order to change the Main Exposure Agent at a later point in time,
+you have to first clear all codes from CodeClass1 and restart populating it again
+until the `Main Exposure Agent` matches your intent.
 
 image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
@@ -246,13 +243,11 @@ There are two ways how to upload documents:
 * Click the `Add files...` button and select one or more files from your
 file system.
 * Drag and drop: Open the folder containing the document(s) (e.g. using
-Explorer), then drag the document(s) and drop them on the Upload
+Windows Explorer), then drag the document(s) and drop them onto the Upload
 buttons.
 
-In either case, the upload will start automatically. You will see the
-uploaded files in the file list after the download completes. Please
-note that the progress bars continue to spin after the upload is
-finished. Just click on Cancel to remove them if they disturb you.
+In either case, the upload will _not_ start automatically.
+You need to click `Start upload` to trigger the actual upload(s).
 
 [[importing-papers-from-pubmed]]
 == Importing Papers from PubMed
@@ -260,14 +255,13 @@ finished. Just click on Cancel to remove them if they disturb you.
 [[introduction]]
 === Introduction
 
-In addition to the possibility of importing or comparing some of a papers
-fields with PubMed from within the paper using `PMID`, there's another way of
-importing one or even more papers via the PubMed web interface. You can export
-PubMed content as XML file; SciPaMaTo is able to process the XML and create
-SciPaMaTo paper entries from the exported content.
+In addition to the possibility of importing or comparing some of a papers fields with PubMed
+from within an existing paper using `PMID`, there's another way of importing one or even more papers
+via the PubMed web interface.
+You can export PubMed content as XML file from the PubMed web page.
+SciPaMaTo is able to process the XML file and create SciPaMaTo paper entries from the exported content.
 
-The SciPaMaTo paper fields that can be populated from the PubMed XML
-are:
+The SciPaMaTo paper fields that can be populated from the PubMed XML file are:
 
 * PMID
 * authors
@@ -278,11 +272,10 @@ are:
 * doi
 * original abstract
 
-*Note:* The imported paper is not yet consistent. There are some fields
-that should be present which cannot be populated from the PubMed export
-(`Goals`). The next time you open the paper, you should explicitly save
-the paper to have SciPaMaTo validate your paper and highlight mandatory
-fields that have not yet been provided.
+NOTE: The imported papers are not yet consistent.
+There are some fields that should be present which cannot be populated from the PubMed export (`Goals`).
+The next time you open the paper, you should explicitly save the paper to have SciPaMaTo validate your paper
+and highlight mandatory fields that have not yet been provided.
 
 [[the-procedure]]
 === The Procedure
@@ -291,46 +284,40 @@ In order to import one or more articles into SciPaMaTo, you need to
 perform the following steps:
 
 * Export from PubMed
-* Use your browser to access https://www.ncbi.nlm.nih.gov/pubmed[PubMed]
-* Use the PubMed search capabilities to find the list of articles (or
-the article) you want to export
-* Export the article(s) to file using file format `XML`. Depending on
-the browser you're using and your configuration, it will save the
-downloaded file e.g. into the `Download` directory on your computer.
+** Use your browser to access https://www.ncbi.nlm.nih.gov/pubmed[PubMed]
+** Use the PubMed search capabilities to find the list of articles (or the article) you want to export
+** Export the article(s) to file using file format `XML`.
+Depending on the browser you're using and your configuration, it will save the downloaded file e.g.
+into the `Download` directory on your computer.
 image:pubmed_export.png[Exporting paper(s) as XML from PubMed]
 * Import the articles into SciPaMaTo
-* Access the PaperList page
-* Click the button`PubMed XML`
+** Access the PaperList page
+** Click the button`PubMed XML`
 image:pubmed_import_trigger.png[Request XML import]
 image:pubmed_import_1.png[Popup opens]
-* Load the content of the XML file into the text field of the pop-up. You
-have three ways of doing that:
-** Click the button `Add files` and select the downloaded XML file from
-PubMed (probably waiting in your download folder). It will load the
-content into the text field.
-** If you have a file explorer open with the downloaded file ready, you
-can simply drag the file from your file explorer and drop it on the
-`Add file` button. It will also load the content, without you having to
-search for the file.
-** If you have the XML file already open (in a text editor, e.g.
-Notepad++), you can simply use your copy paste functionality to paste
-the content into the text field directly. Warning: Do not copy from a
-browser window. The format will not be correct.
+** Load the content of the XML file into the text field of the pop-up.
+You have three ways of doing that:
+*** Click the button `Add files` and select the downloaded XML file from PubMed
+(probably waiting in your download folder).
+It will load the content into the text field.
+*** If you have a file explorer open with the downloaded file ready,
+you can simply drag the file from your file explorer and drop it on the `Add file` button.
+It will also load the content, without you having to search for the file.
+*** If you have the XML file already open (in a text editor, e.g. Notepad++),
+you can simply use your copy paste functionality to paste the content into the text field directly.
+Warning: Do not copy from a browser window.
+The format will not be correct.
 image:pubmed_import_2.png[XML content loaded into popup]
 * Click the button `Process` (or `Cancel` to abort the import).
 
-SciPaMaTo now tries to parse the XML and extract the articles contained
-within. For each article, SciPaMaTo checks if there is already an
-article with the given PMID.
+SciPaMaTo now tries to parse the XML and extract the articles contained within.
+For each article, SciPaMaTo checks if there is already an article with the given PMID.
 
-* If the article exists within SciPaMaTo, it does not import the
-PubMedArticle and informs you about it.
+* If the article exists within SciPaMaTo, it does not import the PubMedArticle and informs you about it.
 image:pubmed_import_exists.png[Import unsuccessful due to paper already existing]
-* If the article is new, SciPaMaTo saves the article with the
-information extracted from the XML and also lets you know about it.
+* If the article is new, SciPaMaTo saves the article with the information extracted from the XML.
 image:pubmed_import_imported.png[Successful import into SciPaMaTo]
 
-If your XML contains more than one PubMed article, SciPaMaTo informs you
-about the import status of every single article.
+If your XML contains more than one PubMed article, SciPaMaTo informs you about the import status of every single article.
 
 image:pubmed_import_multiple.png[Importing multiple papers via XML import from PubMed]
