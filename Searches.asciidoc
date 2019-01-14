@@ -192,7 +192,7 @@ image:created_lastmod_search_2.png[Combining searching by creator and created ti
 
 Please note upfront:
 
-* All searches are case insensitive. This means you fill find 'Turner' if you
+* All searches are case insensitive. This means you will find 'Turner' if you
 search for `turner` or even `tUrNeR`.
 * You can invert a search by pre-pending a minus/dash in front of the search
 term. This will result in a _NOT_ condition, see explanations below.
