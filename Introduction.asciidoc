@@ -25,7 +25,7 @@ SciPaMaTo-Core:: The main users of SciPaMaTo work with the core module. It serve
 * papers that were entered in full detail, including PDFs, keywords, codes etc.
 * papers that were selected to be included in newsletters.
 +
-SciPaMaTo-Core will not be publically accessible.
+SciPaMaTo-Core will not be publicly accessible.
 
 SciPaMaTo-Public:: This application is the public face of SciPaMaTo. It will allow anonymous users from the internet to search the SciPaMaTo database. But not all information that is stored in the scope of SciPaMaTo-Core will be accessible in SciPaMaTo-Public.
 
@@ -55,7 +55,7 @@ A proper user management page has not yet been implemented and is subject to fur
 [[Menu]]
 === Menu
 
-The menu entires on the left hand side offer the core functionality of SciPaMaTo:
+The menu entries on the left hand side offer the core functionality of SciPaMaTo:
 
 Papers:: Listing papers (including simple filtering capabilities); entering or importing new papers; providing PDF reports.
 
@@ -65,7 +65,7 @@ The menu entries on the right hand side offer information and additional functio
 
 Help:: Points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
 
-Version number:: Tells you what version of the application you're acutally running. The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the github project.
+Version number:: Tells you what version of the application you're actually running. The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the github project.
 
 Logout:: Invalidates your users session.
 
@@ -73,7 +73,7 @@ Logout:: Invalidates your users session.
 [[SciPaMaTo-Public]]
 == SciPaMaTo-Public
 
-SciPaMaTo-Public will be publically accessible without authorization. It will make selected records from SciPaMaTo-Core available for public read-only access. Currently there are three sample records
+SciPaMaTo-Public will be publicly accessible without authorization. It will make selected records from SciPaMaTo-Core available for public read-only access. Currently there are three sample records
 and a not yet complete filter mask. No login is required to access the page.
 
 image:public_stub.png[First version of the public homepage]

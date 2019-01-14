@@ -13,7 +13,7 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-The quickstart assists you in getting the project up and running as quick as possible.
+The quick-start assists you in getting the project up and running as quick as possible.
 
 [WARNING]
 ====
@@ -45,7 +45,7 @@ Ensure that the following preconditions are met:
 - Apache Maven is installed
 - git is installed
 - PostgreSQL-Database is installed and running
-- You have permissions to create databases, users or can switch to a user that hase them.
+- You have permissions to create databases, users or can switch to a user that has them.
 - Your computer has internet access
 
 Consult the internet on how to accomplish the installations for your operating system.

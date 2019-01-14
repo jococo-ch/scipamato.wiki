@@ -194,7 +194,7 @@ Please note upfront:
 
 * All searches are case insensitive. This means you fill find 'Turner' if you
 search for `turner` or even `tUrNeR`.
-* You can invert a search by prepending a minus/dash in front of the search
+* You can invert a search by pre-pending a minus/dash in front of the search
 term. This will result in a _NOT_ condition, see explanations below.
 
 The different search modes are illustrated with a search in the field `author`:
@@ -239,13 +239,13 @@ Not ending with some string:: `-*turner` (or `-"*turner"`) -- cannot end with
 Has content:: `>""` -- the field cannot be empty, i.e. must have some content.
 Is empty:: `=""` -- field has no content (null or empty) (aka. "has no")
 Regex:: `s/regex/` -- returns papers matching the regex. Very powerful way of
-specifing complex search conditions. TODO To be explained in more detail.
+specifying complex search conditions. TODO To be explained in more detail.
 Negative regex:: `-s/regex/` -- excludes papers matching the regex. TODO explain
 later
 
 If you combine several search terms in the _same field_ (without quotes), the
 search term is split into separate tokens, all of which have to match
-simultanously.
+simultaneously.
 
 E.g. if you add the search term `turner -cohen` to the author fields, you would
 get all papers written by Turner _without_ Cohen (as a co-author). You could
@@ -284,7 +284,7 @@ year.
 
 Assume you want to find all studies that contain either
 
-* the word 'brain' in the methods field _AND_ (simultanesouly) the word
+* the word 'brain' in the methods field _AND_ (simultaneously) the word
 'significant' in the result field
 * _OR_ the word 'cancer' in the result field
 
@@ -372,4 +372,4 @@ image:navigation_04_back.png[Jumping back to the search]
 If you want to exclude the current paper from the current search, click the
 `exclude` button:
 
-image:navigation_05_exclude.png[Excludinng the current paper from the search]
+image:navigation_05_exclude.png[Excluding the current paper from the search]

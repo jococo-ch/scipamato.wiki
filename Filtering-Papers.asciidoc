@@ -32,7 +32,7 @@ If you enter search strings into more than one filter field, a paper has to
 match all filter criteria to be part of the resulting list (`AND` search).
 
 All filters are case insensitive, e.g. you'll find the author 'Dorans'
-regeardless of whether you're filtering by 'dorans', 'Dorans', 'DORANS' or even
+regardless of whether you're filtering by 'dorans', 'Dorans', 'DORANS' or even
 'dOrAnS'.
 
 [[number-search]]
@@ -70,7 +70,7 @@ The fields searched are the following:
 * Authors
 * First Author
 
-image:paper_list_filter_authors.png[Fileds search with authors search]
+image:paper_list_filter_authors.png[Fields search with authors search]
 
 [[publication-year]]
 === Publication Year

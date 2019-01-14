@@ -42,7 +42,7 @@ migrations.
 createdb -E utf8 scipamato
 ----
 +
-Start the PostrgreSQL interactive terminal:
+Start the PostgreSQL interactive terminal:
 +
 [source,bash]
 ----
@@ -78,7 +78,7 @@ specify a different password!):
 createdb -E utf8 scipamato_public
 ----
 +
-Start the PostrgreSQL interactive terminal:
+Start the PostgreSQL interactive terminal:
 +
 [source,bash]
 ----
@@ -105,7 +105,7 @@ later too.
 e.g. on linux: +
 `chmod u+x scipamato-core-web.jar`
 * Provide the following file `application.properties` in the target directory
-(make sure you adjust the usernames/passwords according to your choices above): 
+(make sure you adjust the user names/passwords according to your choices above):
 +
 [source,properties]
 ----
@@ -139,7 +139,7 @@ Other configuration options are described in the {pagelink}Configuration-Core[Co
 e.g. on linux: +
 `chmod u+x scipamato-public-web.jar`
 * Provide the following file `application.properties` in the target directory
-(make sure you adjust usernames/passwords according to your changes above): 
+(make sure you adjust user names/passwords according to your changes above):
 +
 [source,properties]
 ----
@@ -179,7 +179,7 @@ Start the core application again and access through the browser:
 ----
 
 Access the application through the web browser, e.g. on `http://localhost:8080/`
-(unless you changed the port in the configration above)
+(unless you changed the port in the configuration above)
 
 
 [[test-drive-the-public-application]]
@@ -193,7 +193,7 @@ Start the public application again and access through the browser:
 ----
 
 Access the application through the web browser, e.g. on `http://localhost:8081/`
-(unless you changed the port in the configration above)
+(unless you changed the port in the configuration above)
 
 
 [[implement-the-application-into-your-operational-environment-and-processes]]
