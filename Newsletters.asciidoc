@@ -115,6 +115,7 @@ That means that you do not need to reset a published newsletter back into status
 Perform normal searching in SciPaMaTo (Menu `Papers` -> `Search`).
 
 If a newsletter has previously been associated with the current or an older newsletter issue, you will see a closed envelope icon on the right hand side.
+Hovering the mouse over the icon shows the newsletter issue as title text.
 
 If exactly one newsletter is in status 'In Progress', any newsletter that has not yet been associated with a newsletter, you can do so by clicking the `+` icon in the same column.
 

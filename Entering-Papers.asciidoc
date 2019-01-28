@@ -227,6 +227,20 @@ until the `Main Exposure Agent` matches your intent.
 
 image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
+
+[[newsletters]]
+
+If there is a newsletter in status 'In Progress', you can associate the paper with the newsletter by
+clicking the `+` icon left to the save button.
+If the paper has already been associated with the current or a previous newsletter, the button is inactive.
+Hovering over it displays the newsletter issue the paper is associated with.
+If it is the current newsletter (with status 'In Progress'), you can cancel the association by clicking the button again.
+
+If the paper _is_ associated with the current newsletter, the tab `Newsletter` allows you to select a `topic` from
+the drop-down-list and enter a free-text `Headline`.
+The topic is used to group papers in the newsletter. The Headline is displayed in the newsletter and in the new study
+page that can be linked from the newsletter.
+
 [[attached-documents]]
 === Attached Documents
 
