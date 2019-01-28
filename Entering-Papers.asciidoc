@@ -229,6 +229,7 @@ image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
 
 [[newsletters]]
+=== Newsletters
 
 If there is a newsletter in status 'In Progress', you can associate the paper with the newsletter by
 clicking the `+` icon left to the save button.
