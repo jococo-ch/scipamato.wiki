@@ -32,6 +32,7 @@ The {pagelink}QuickStart[Quick-Start Guide] provides minimal instructions to get
 * Listing Papers with simple filtering capability is described in
 {pagelink}Filtering-Papers[Filtering Papers]
 * Searching for papers is described in {pagelink}Searches[Searches]
+* All about {pagelink}Newsletters[Newsletters]
 * Synchronizing/Pushing data from core to public: {pagelink}Synchronizing[Synchronizing]
 
 [[scipamato-public-user-guides]]
