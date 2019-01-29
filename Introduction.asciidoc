@@ -57,9 +57,24 @@ A proper user management page has not yet been implemented and is subject to fur
 
 The menu entries on the left hand side offer the core functionality of SciPaMaTo:
 
-Papers:: Listing papers (including simple filtering capabilities); entering or importing new papers; providing PDF reports.
+Papers:: Paper related topics -- with two submenu items:
+ - `Papers`: Listing papers (including simple filtering capabilities); entering or importing new papers; providing PDF reports.
+ - `Search`: Complex search capabilities
 
-Search:: Complex search capabilities
+Newsletters:: Newsletter relatd topics -- with two submenu items:
+ - `Newsletter`: Lists existing newsletter issues, allows to view or modify them and to create new ones.
+ - `Newsletter Topics`: List and maintain the newsletter topics in all relevant languages.
+
+Reference Data:: Any sort of reference data -- with a number of submenu items:
+ - `Keywords`: List and maintain the Keywords in all relevant languages.
+ - `Codes`: List and maintain the Codes in all relevant languages.
+ - `Code Classes`: List and maintain the Code Classes in all relevant languages.
+ - `Sync: Core -> Public`: Synchronize data from SciPaMaTo-Core into SciPaMaTo-Public
+
+Preferences:: Profile and User Management -- with a number of submenu items:
+ - `User Management`: (only for users with Admin rights) List existing users, allow to modify or delete them, offer to create new uses. Change passwords for users.
+ - `Profile`: List your own profile and offer to change some of the aspects.
+ - `Change Password`: List your profile but only offer to change your own password.
 
 The menu entries on the right hand side offer information and additional functionality:
 
