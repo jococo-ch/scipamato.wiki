@@ -78,19 +78,6 @@ If you specify more than one code within one CodeClass, all selected codes must 
 
 Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
 
-[[Newsletter Association]]
-== Newsletter Association
-
-Both the result lists from the simple and the extended search allow you to associate a paper with the current newsletter issue -- the one in status 'In progress'.
-If there is no newsletter with this status, the icon for associating a paper with it is not visible.
-
-If you associate a paper with the current newsletter, the icon changes from a `+` to an open envelope.
-Clicking that will remove the association again, also reverting the open envelope to the `+` icon.
-An association with an older newsletter issue is indicated with a closed envelope.
-
-NOTE: If no newsletter is 'In Progress', the `+` icon is not displayed -- and neither is the open envelope.
-You will only see closed envelopes for paper-newsletter associations with older newsletters.
-
 [[details-screen]]
 == Details Screen
 

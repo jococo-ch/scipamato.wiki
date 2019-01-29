@@ -373,3 +373,29 @@ If you want to exclude the current paper from the current search, click the
 `exclude` button:
 
 image:navigation_05_exclude.png[Excluding the current paper from the search]
+
+[[newsletter-association]]
+== Newsletter Association
+
+In the column on the right in the result table, you can see icons indicating newsletter associations.
+A closed envelope indicates a paper has been associated with a newsletter issue.
+Hovering over the icon reveals the actual issue number.
+
+The next screen shot illustrates the situation where we do not have a newsletter in status `In Progress`.
+You cannot add or remove associations but only view existing ones.
+
+image::newsletter_association_filter_notinprogress.png[Newsletter icons with not newsletter in progress]
+
+If there is a newsletter in status `In Progress`, the view changes.
+In addition to the closed envelope -- now indicating an association with an older newsletter` -- we now also have two more icons:
+
+- a paper associated with the current (i.e. status `In progress`) newsletter shows an open envelope.
+- any paper with no association with any newsletter offers a `+` icon
+
+image::newsletter_association_filter.png[Newsletter icons with newsletter in progress]
+
+- Clicking the `+` icon associates the paper with the current newsletter.
+- Clicking the open envelope removes the association of the paper with the current newsletter.
+
+Hence you can add and/or remove papers from the current newsletter from this view as it suits your purposes.
+You can also do this from the Paper Edit Page or from the Paper filter page.
