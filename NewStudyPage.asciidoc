@@ -1,0 +1,43 @@
+[[introduction]]
+= SciPaMaTo-Public: Filtering papers
+Urs Joss <urs.joss@gmx.ch>
+:toc:
+:sectnums:
+:imagesdir: ./pics
+:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:icons: font
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+[[new-study-page]]
+== New Study Page
+
+The NewStudy Page directly loads the the list of studies associated with the latest (synchronized) newsletter,
+grouped by Topic, each study with the respective headline.
+
+image::newstudy_page.png[New Studies]
+
+* Clicking the link on one of the older issues in the `Archive` section loads the papers associated with that
+  older newsletter issue instead.
+* Clicking the link in the author reference of a particular study opens that study in the detail view.
+
+
+[[detail-page]]
+== The paper detail page
+
+Clicking the link in the new study page brings you to the detail page.
+
+image::paper_detali_page_public.png[Paper Detail Page]
+
+You can
+
+* Skip to the next or previous study from the newsletter study page by clicking the blue `next` or `previous` buttons in the right-hand corner.
+* You can also directly open the respective https://www.ncbi.nlm.nih.gov/pubmed/[PubMed] page for that paper.
+* The `back` button brings you back to the new study page that brought you here.
+
+NOTE: You may also land on this page using a direct access link by number, e.g. https://ludok-public.swisstph.ch/paper/number/9379
