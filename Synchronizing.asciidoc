@@ -31,3 +31,46 @@ Click on the menu entry `Synchronization`
 image::core_synchronization_menu.png[Menu Synchronization]
 
 SciPaMaTo opens a new page with a single button `Synchronize`. If you click it, the synchronization starts (you'll see a spinner during the synchronization). SciPaMaTo will provide some information about the synchronization steps in the end.
+
+=== The synchronized items
+
+The following data is synchronized from SciPaMaTo-Core to SciPaMaTo-Public:
+
+Languages::
+The maintained languages in the database (used for Code, Code Class, Keyword translations).
+This includes the information about which is the main language, e.g. which Keyword translation is used for actually searching the database.
+All languages in the core database are synchronized to SciPaMaTo-Public.
+
+New Study Page Links::
+The additional links that are displayed on the New Study Page.
+All links in the core database are synchronized to SciPaMaTo-Public.
+
+Code Classes::
+The Code Classes in all translations.
+All Code Classes in the core database are synchronized to SciPaMaTo-Public, as long as they have Codes assigned to them.
+
+Codes::
+The Codes in all translations -- except for internal codes that are not synchronized.
+All non-internal Codes in the core database are synchronized to SciPaMaTo-Public.
+
+Papers::
+The studies/papers in the database.
+Papers are only synchronized, if they have at least one Code assigned.
+Certain Codes are aggregated.
+
+Newsletters::
+The Newsletter Issues for newsletters with status `Published`.
+
+Newsletter Topics::
+The generic list of Newsletter Topics.
+
+New Studies::
+The new study issue corresponds to the newsletter issue.
+They are only synchronized if the newsletter is in status `Published` and at least one paper is associated with it.
+
+New Study Topic::
+As opposed to the generic Newsletter Topic list, the new study topic synchronizes the specific topics assigned to individual papers in every newsletter.
+
+Keywords::
+The keywords used for searching papers with prepared keywords that are present in the studies in the main language.
+All keywords with translations are synchronized.
