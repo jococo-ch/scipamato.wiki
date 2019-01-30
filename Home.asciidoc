@@ -40,7 +40,7 @@ The {pagelink}QuickStart[Quick-Start Guide] provides minimal instructions to get
 
 * Filter Papers with simple and extended search
 {pagelink}Filtering-Papers-Public[Filtering Papers]
-
+* The {pagelink}New-Studies[New Studies] Page
 
 [[developers]]
 == Developer Information
