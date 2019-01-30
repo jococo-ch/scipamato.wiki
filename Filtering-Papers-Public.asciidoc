@@ -111,3 +111,17 @@ Replace `${servername}`, `${port}` with the respective values of your instance o
 Example: To enter the detail screen of paper 5678 on a SciPaMaTo-instance running on localhost:8443, the URL would be:
 
 https://localhost:8443/paper/number/5678
+
+
+[[ludok-implementation]]
+== LUDOK implementation of SciPaMaTo
+
+You can access SciPaMaTo-Public on the https://www.swisstph.ch/en/projects/ludok/[LUDOK] web page:
+
+The public LUDOK search page (embedded in the Swiss TPH homepage):
+
+https://www.swisstph.ch/en/projects/ludok/datenbanksuche/
+
+Direct access to a particular paper by number:
+
+https://ludok-public.swisstph.ch/paper/number/7521
