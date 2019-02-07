@@ -41,7 +41,7 @@ In order to work with the project, execute the following steps:
 
 Ensure that the following preconditions are met:
 
-- Java 10 is installed
+- Java 11 is installed
 - Apache Maven is installed
 - git is installed
 - PostgreSQL-Database is installed and running
