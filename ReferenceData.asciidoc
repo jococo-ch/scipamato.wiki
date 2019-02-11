@@ -101,6 +101,62 @@ Don't forget to save any changes using the `save` button.
 [[ref-data-synchronization]]
 == Reference Data Synchronization
 
-Click the button `synchronize` to publish data from SciPaMaTo-Core to Public.
+The main users of SciPaMaTo-Core maintain the data in SciPaMaTo-Core, which is only accessible through VPN or in the internal network. A separate application SciPaMaTo-Public exposes parts of papers eligible for public access over the internet. SciPaMaTo-Public maintains its data in a dedicated database. Potentially both the application and the database may be running on a dedicated server, e.g. in a DMZ. SciPaMaTo-Public has know access or knowledge of SciPaMaTo-Core at all, thus limiting potential damage in case of a security breach.
 
-Read the feedback messages carefully to see if there the process has finished without problems.
+SciPaMaTo-Core on the other hand offers the functionality of pushing (parts of) papers eligible for public access into the public database. The synchronization is implemented as a spring-batch module.
+
+It is planned that Papers maintained in SciPaMaTo-Core go through a workflow with different states. The synchronization will only pick up papers in a particular state and push them into SciPaMaTo-Public. Currently the workflow is not implemented yet, so all papers are eligible for being sent to SciPaMaTo-Public. However, only a selected subset of fields is synchronized into SciPaMaTo-Public.
+
+
+
+[[synchronizing]]
+=== Synchronizing the data
+
+Click on the menu entry `Synchronization`
+
+image::core_synchronization_menu.png[Menu Synchronization]
+
+SciPaMaTo opens a new page with a single button `Synchronize`. If you click it, the synchronization starts (you'll see a spinner during the synchronization). SciPaMaTo will provide some information about the synchronization steps in the end.
+
+=== The synchronized items
+
+The following data is synchronized from SciPaMaTo-Core to SciPaMaTo-Public:
+
+Languages::
+The maintained languages in the database (used for Code, Code Class, Keyword translations).
+This includes the information about which is the main language, e.g. which Keyword translation is used for actually searching the database.
+All languages in the core database are synchronized to SciPaMaTo-Public.
+
+New Study Page Links::
+The additional links that are displayed on the New Study Page.
+All links in the core database are synchronized to SciPaMaTo-Public.
+
+Code Classes::
+The Code Classes in all translations.
+All Code Classes in the core database are synchronized to SciPaMaTo-Public, as long as they have Codes assigned to them.
+
+Codes::
+The Codes in all translations -- except for internal codes that are not synchronized.
+All non-internal Codes in the core database are synchronized to SciPaMaTo-Public.
+
+Papers::
+The studies/papers in the database.
+Papers are only synchronized, if they have at least one Code assigned.
+Certain Codes are aggregated.
+
+Newsletters::
+The Newsletter Issues for newsletters with status `Published`.
+
+Newsletter Topics::
+The generic list of Newsletter Topics.
+
+New Studies::
+The new study issue corresponds to the newsletter issue.
+They are only synchronized if the newsletter is in status `Published` and at least one paper is associated with it.
+
+New Study Topic::
+As opposed to the generic Newsletter Topic list, the new study topic synchronizes the specific topics assigned to individual papers in every newsletter.
+
+Keywords::
+The keywords used for searching papers with prepared keywords that are present in the studies in the main language.
+All keywords with translations are synchronized.

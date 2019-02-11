@@ -33,7 +33,7 @@ The {pagelink}QuickStart[Quick-Start Guide] provides minimal instructions to get
 {pagelink}Filtering-Papers[Filtering Papers]
 * Searching for papers is described in {pagelink}Searches[Searches]
 * All about {pagelink}Newsletters[Newsletters]
-* Synchronizing/Pushing data from core to public: {pagelink}Synchronizing[Synchronizing]
+* Reference data maintenance and Synchronizing/Pushing data from core to public: {pagelink}ReferenceData[Reference Data]
 
 [[scipamato-public-user-guides]]
 === Guides to SciPaMaTo-Public
