@@ -302,20 +302,22 @@ mvn spring-boot:run -Drun.profiles=development
 ----
 
 
-[[running-the-project-in-eclipse]]
-=== Running the project in Eclipse
+[[running-the-project-in-idea]]
+=== Running the project in IntelliJ-Idea
 
-I use STS (with the Spring Boot Dashboard). Configured with the following parameters for core:
+In the Spring Dashboard, configure SciPaMato-Core and -Public with the respective profiles `development` and the module.
 
-Main Type:: `ch.difty.scipamato.core.ScipamatoApplication`
-Profile:: `development`
+For SciPaMaTo Core:
 
-image:sts.png[alt=STS spring boot configuration]
+Main Class:: `ch.difty.scipamato.core.ScipamatoCoreApplication`
+Profile:: `development,core`
 
-and for SciPaMaTo Public:
+image:idea_core.png[alt=IntelliJ run configuration for SciPaMaTo-Core]
 
-Main Type:: `ch.difty.scipamato.public_.ScipamatoPublicApplication`
-Profile:: `development`
+and likewise for SciPaMaTo Public:
+
+Main Class:: `ch.difty.scipamato.publ.ScipamatoPublicApplication`
+Profile:: `development,public`
 
 
 [[running-tests]]
