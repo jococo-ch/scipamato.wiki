@@ -19,22 +19,34 @@ endif::[]
 
 SciPaMaTo comprises two dedicated applications, each with its own database:
 
-SciPaMaTo-Core:: The main users of SciPaMaTo work with the core module. It serves to enter scientific papers, import from PubMed, and to attach PDFs to papers. It further offers refined searching and filtering capabilities and offers some PDF exports. There will be a basic workflow for papers to differentiate between
+SciPaMaTo-Core:: The main users of SciPaMaTo work with the core module.
+It serves to enter scientific papers, import from PubMed, and to attach PDFs to papers.
+It further offers refined searching and filtering capabilities and offers some PDF exports.
+There will be a basic workflow for papers to differentiate between papers that
 +
-* papers that have only been imported/entered with a minimal set of fields
-* papers that were entered in full detail, including PDFs, keywords, codes etc.
-* papers that were selected to be included in newsletters.
+* have only been imported/entered with a minimal set of fields
+* were entered in full detail, including PDFs, keywords, codes etc.
+* were selected to be included in newsletters.
 +
-SciPaMaTo-Core will not be publicly accessible.
+SciPaMaTo-Core is typically not publicly accessible.
 
-SciPaMaTo-Public:: This application is the public face of SciPaMaTo. It will allow anonymous users from the internet to search the SciPaMaTo database. But not all information that is stored in the scope of SciPaMaTo-Core will be accessible in SciPaMaTo-Public.
+SciPaMaTo-Public:: This application is the public face of SciPaMaTo.
+It allows anonymous users to search the SciPaMaTo database from the public internet.
+But not all information that is stored in SciPaMaTo-Core is accessible via SciPaMaTo-Public.
++
+SciPaMaTo-Public was designed to be integrated into a CMS and displayed in an iframe.
+In order to have a certain degree of responsiveness, the application communicates with its parent
+via http://blog.apps.npr.org/pym.js/[pym.js].
 
 [[Languages]]
 == Languages
 
-The application currently has no explicit language switch but interprets the language settings of your browser.
+SciPaMaTo-Core currently has no explicit language switch but interprets the language settings of your browser.
 
-The user interface is currently implemented in English and in German. It is planned to also support french, but the user interface is not translated yet.
+The user interface is currently implemented in English and in German.
+It is planned to also support french, but the user interface is not translated yet.
+
+SciPaMaTo-Public has an explicit language switch that allows the CMS that contains the application specify the language.
 
 [[SciPaMaTo-Core]]
 == SciPaMaTo-Core
@@ -46,11 +58,10 @@ image:scipamato_menu.png[The menu structure]
 
 You need to log into the application with a username and password in order to view or modify data.
 
-The users and passwords are stored in the database. In a clean installation, you can use the preconfigured 
-username / password: _admin_ / _admin_
+The users and passwords are stored in the database.
+In a clean installation, you can use the preconfigured username / password: _admin_ / _admin_
 
-A proper user management page has not yet been implemented and is subject to further iterations.
-
+You can change passwords, create new users or manage existing users in the User Management.
 
 [[Menu]]
 === Menu
@@ -58,7 +69,8 @@ A proper user management page has not yet been implemented and is subject to fur
 The menu entries on the left hand side offer the core functionality of SciPaMaTo:
 
 Papers:: Paper related topics -- with two submenu items:
- - `Papers`: Listing papers (including simple filtering capabilities); entering or importing new papers; providing PDF reports.
+ - `Papers`: Listing papers (including simple filtering capabilities);
+    entering or importing new papers; providing PDF reports.
  - `Search`: Complex search capabilities
 
 Newsletters:: Newsletter relatd topics -- with two submenu items:
@@ -72,7 +84,8 @@ Reference Data:: Any sort of reference data -- with a number of submenu items:
  - `Sync: Core -> Public`: Synchronize data from SciPaMaTo-Core into SciPaMaTo-Public
 
 Preferences:: Profile and User Management -- with a number of submenu items:
- - `User Management`: (only for users with Admin rights) List existing users, allow to modify or delete them, offer to create new uses. Change passwords for users.
+ - `User Management`: (only for users with Admin rights) List existing users, allow to modify or delete them, offer to create new uses.
+    Change passwords for users.
  - `Profile`: List your own profile and offer to change some of the aspects.
  - `Change Password`: List your profile but only offer to change your own password.
 
@@ -80,7 +93,8 @@ The menu entries on the right hand side offer information and additional functio
 
 Help:: Points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
 
-Version number:: Tells you what version of the application you're actually running. The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the github project.
+Version number:: Tells you what version of the application you're actually running.
+The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the github project.
 
 Logout:: Invalidates your users session.
 
@@ -88,7 +102,8 @@ Logout:: Invalidates your users session.
 [[SciPaMaTo-Public]]
 == SciPaMaTo-Public
 
-SciPaMaTo-Public will be publicly accessible without authorization. It will make selected records from SciPaMaTo-Core available for public read-only access. Currently there are three sample records
-and a not yet complete filter mask. No login is required to access the page.
+SciPaMaTo-Public should be publicly accessible without authorization.
+It will make selected records from SciPaMaTo-Core available for public read-only access.
+No login is required to access the page.
 
 image:public_stub.png[First version of the public homepage]
