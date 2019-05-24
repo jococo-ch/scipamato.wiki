@@ -42,7 +42,6 @@ In order to work with the project, execute the following steps:
 Ensure that the following preconditions are met:
 
 - Java 11 is installed
-- Apache Maven is installed
 - git is installed
 - PostgreSQL-Database is installed and running
 - You have permissions to create databases, users or can switch to a user that has them.
@@ -56,7 +55,7 @@ Consult the internet on how to accomplish the installations for your operating s
 
 We need two databases, one for SciPaMaTo-Core and one for SciPaMaTo-Public.
 I run integration tests against two additional databases footnote:[The separate databases have the advantage that you do not break the integration tests if you start modifying data through the Web-UI.], but these are optional.
-Leave those out if you don't want to use them. footnote:[If you skip the creation of the integration test databases, you should not use the maven profile `testDb` as is instructed further down in the page.]
+Leave those out if you don't want to use them. footnote:[If you skip the creation of the integration test databases, you should not use the gradle tasks `integrationTest` or `check` as is instructed further down in the page.]
 
 With PostgreSQL running and with sufficient permissions (e.g as user `postgres` on Linux), run the following commands in your shell:
 
@@ -114,32 +113,32 @@ git clone https://github.com/ursjoss/scipamato.git
 == Build the project
 
 Building the project also applies the Flyway migrations.
-Change to the maven root directory `implementation/scipamato` and build the project.
+Change to the gradle root directory `implementation/scipamato` and build the project.
 
 [source,bash]
 .Build against the regular databases (`scipamato` and `scipamato_public`)
 ----
 cd implementation/scipamato
-mvn clean package
+./gradlew assemble
 ----
 
-Maven pulls down all dependencies, builds the project, runs the flyway migrations in both regular databases that set up the tables and provide necessary reference data.
+Gradle downloads all dependencies, builds the project, runs the flyway migrations in both regular databases that set up the tables and provide necessary reference data.
 
 [source,bash]
 .Optionally Build against the integration test databases (`scipamato_it` and `scipamato_public_it`)
 ----
-mvn clean package -Pall,allTests,testDb
+./gradlew checks
 ----
 
-Maven now uses the integration test databases and also executes the integration tests and user interface tests that were skipped in the previous maven command.
+Gradle now applies the database migrations against all four databases, compiles the project, runs the unit tests, and runs the integration tests against the integration test databases.
 
 
 [[quick-start-data-transfer]]
 == Data-Transfer (optional and not part of the open-source project)
 
-I have a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files exported from the application that is replaced by SciPaMaTo. The maven build compiles a jar file that will import the processed data into SciPaMaTo-Core.
+I have a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files exported from the application that was replaced by SciPaMaTo. The maven build compiles a jar file that will import the processed data into SciPaMaTo-Core.
 
-If you have this jar file, put it into a directory, together with an application.properties file that has the correct jdbc-url, user name and password etc. configured for SciPaMaTo-Core 
+Put this jar file into a directory, together with an application.properties file that has the correct jdbc-url, user name and password etc. configured for SciPaMaTo-Core
 
 [source,ini]
 .application.properties
@@ -174,7 +173,7 @@ spring.datasource.hikari.maximum-pool-size=7
 Run the jar:
 
 [source,bash]
-.Import the data from the former application
+.Import the data containing the data from the legacy application
 ----
 java -jar ./ludok-migration-0.0.1-SNAPSHOT.jar
 ----
@@ -187,7 +186,7 @@ If you want to import the data, be sure to do it *before* you start the applicat
 [[quick-start-run]]
 == Run the applications
 
-There are a few possibilities to run a spring boot project such as SciPaMaTo. This guide describes only one of them involving maven.
+There are a few possibilities to run a spring boot project such as SciPaMaTo. This guide describes only one of them involving gradle.
 
 [[quick-start-run-core]]
 === Run SciPaMaTo-Core
@@ -196,8 +195,8 @@ From the root directory in the git repository:
 
 [source,bash]
 ----
-cd implementation/scipamato/scipamato-core-web/
-mvn spring-boot:run
+cd implementation/scipamato/
+./gradlew :core-web:bootRun
 ----
 
 Open the web-browser and access https://localhost:8080/.
@@ -210,8 +209,8 @@ From the root directory in the git repository:
 
 [source,bash]
 ----
-cd implementation/scipamato/scipamato-public-web/
-mvn spring-boot:run
+cd implementation/scipamato/
+./gradlew :public-web:bootRun
 ----
 
 Open the web-browser and access https://localhost:8081/.
