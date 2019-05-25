@@ -222,7 +222,7 @@ endpoints].
 
 A simple dashboard providing good insight is
 https://github.com/codecentric/spring-boot-admin[spring boot admin]. SciPaMaTo
-already contains the maven dependency on `spring-boot-admin-starter-client` and
+already contains the dependency on `spring-boot-admin-starter-client` and
 only lacks the configuration to activate the registration in spring boot admin.
 
 You need to provide the respective configuration parameters to SciPaMaTo
