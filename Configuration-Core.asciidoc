@@ -14,7 +14,7 @@ ifdef::env-github[]
 endif::[]
 
 You can provide a configuration file `application.properties` and put it in the
-same directory where your `scipamato-core-web.jar` resides.
+same directory where your `core-web.jar` resides.
 
 The properties are of the following form:
 
