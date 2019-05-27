@@ -15,6 +15,17 @@ endif::[]
 
 The quick-start assists you in getting the project up and running as quick as possible.
 
+[IMPORTANT]
+====
+It is a common best practice that a project can successfully compile (i.e. `gradlew assemble`) with no special preconditions to be met.
+This is not possible with scipamato. You need (at least) two running PostgreSQL databases to be able to compile the project.
+
+The reason is my choice of using jOOQ to generate classes representing the database schema at build time (as opposed to committing the generated classes to the repository).
+This was a conscious trade-off, sacrificing unconditional compilation versus most up-to-date classes representing the database schema.
+
+So in short: Do set up the database before trying to compile the project.
+====
+
 [WARNING]
 ====
 This quickstart guide assumes you will strictly stick to the default settings,
@@ -52,6 +63,11 @@ Consult the internet on how to accomplish the installations for your operating s
 
 [[quick-start-database]]
 == Prepare the databases
+
+[IMPORTANT]
+====
+Setting up two databases is a hard requirement for a successful compilation of the project.
+====
 
 We need two databases, one for SciPaMaTo-Core and one for SciPaMaTo-Public.
 I run integration tests against two additional databases footnote:[The separate databases have the advantage that you do not break the integration tests if you start modifying data through the Web-UI.], but these are optional.
