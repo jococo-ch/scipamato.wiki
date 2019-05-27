@@ -143,7 +143,7 @@ Gradle downloads all dependencies, builds the project, runs the flyway migration
 [source,bash]
 .Optionally Build against the integration test databases (`scipamato_it` and `scipamato_public_it`)
 ----
-./gradlew checks
+./gradlew check
 ----
 
 Gradle now applies the database migrations against all four databases, compiles the project, runs the unit tests, and runs the integration tests against the integration test databases.
@@ -152,7 +152,8 @@ Gradle now applies the database migrations against all four databases, compiles 
 [[quick-start-data-transfer]]
 == Data-Transfer (optional and not part of the open-source project)
 
-I have a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files exported from the application that was replaced by SciPaMaTo. The maven build compiles a jar file that will import the processed data into SciPaMaTo-Core.
+I created a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files that were previously exported from the legacy application that was replaced by SciPaMaTo at SwissTPH.
+The maven build compiles a jar file that imports the exported and processed data into SciPaMaTo-Core.
 
 Put this jar file into a directory, together with an application.properties file that has the correct jdbc-url, user name and password etc. configured for SciPaMaTo-Core
 
@@ -186,7 +187,7 @@ spring.datasource.hikari.connection-timeout=60000
 spring.datasource.hikari.maximum-pool-size=7
 ----
 
-Run the jar:
+To run the jar:
 
 [source,bash]
 .Import the data containing the data from the legacy application
