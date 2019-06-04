@@ -413,32 +413,32 @@ gradlew flywayClean
 [[continuous-integration]]
 == Continuous integration
 
-TODO:: Need to read and adjust this wiki page.
-
 image:ci.png[alt=Jenkins Jobs]
+
+Both jobs are jenkins freestyle jobs configured to call the gradle tasks relevant to the purpose.
 
 One Jenkins job is running all the unit tests for continuous integration purposes:
 
 [[normal-ci-jobs]]
 === Normal CI Jobs
 
-[cols="30%,70%",options="header",]
+[cols="40%,60%",options="header",]
 |==================================================
 |Setting |Value
 |Project Name |SciPaMaTo-Master
 |Project URL |https://github.com/ursjoss/scipamato/
-|POM |implementation/scipamato/pom.xml
-|Goals and Options |-T1C clean install -Pall,pageTests
-|MAVEN_OPTS | -XX:+TieredCompilation -XX:TieredStopAtLevel=1
+|JDK | locally installed openjdk 11
+|Wrapper Location| implementation/scipamato
+|Tasks | Test
+|Switches | --no-daemon
+|Root build script | implementation/scipamato
 |==================================================
 
 NOTE: The integration tests are skipped in this job, only up to pageTest is executed.
 
-NOTE: The configuration `-T1C` and the MAVEN_OPTS are purely for performance purposes.
+TODO the release plugin is not configured yet with gradle
 
-I use this job also as release job, with the following release specific settings
-for the `Maven Release Build`:
-
+////
 [cols="30%,70%",options="header",]
 |===============================================================================
 |Setting |Value
@@ -469,25 +469,41 @@ The maven-release-plugin used as a transitive dependency from the spring-boot-pa
 The plugin goal `release:prepare` did not commit the changed poms (while still committing and pushing the tag).
 An upgrade to the currently newest version (2.5.3) resolved this issue.
 ====
-
+////
 
 [[sonar-job]]
 === Sonar Job
 
 A second job runs all tests (including integration tests against the test db for both applications (core and public)  and pushes the analysis into  https://sonarcloud.io/dashboard?id=ursjoss_scipamato[SonarCloud].
 
-[cols="20%,80%",options="header",]
-|===============================================================================
+[cols="40%,60%",options="header",]
+|==================================================
 |Setting |Value
 |Project Name |SciPaMaTo-Sonar
 |Project URL |https://github.com/ursjoss/scipamato/
-|POM |implementation/scipamato/pom.xml
-|Goals and Options |-Pall,testDb,allTests,sonar-coverage clean install sonar:sonar -Dsonar.projectKey=ursjoss_scipamato -Dsonar.organization=ursjoss-github -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=XXXX
-|MAVEN_OPTS | -XX:+TieredCompilation -XX:TieredStopAtLevel=1
-|===============================================================================
+|JDK | locally installed openjdk 11
+|Wrapper Location| implementation/scipamato
+|Tasks | sonarqube
+|Switches | --no-daemon
+|Root build script | implementation/scipamato
+|==================================================
 
-In the `Goals and Options` make sure to replace the XXXX in `-Dsonar.login=XXXX` with the relevant token from SonarCloud.
+In order to be able to push the jacoco-analysis to https://sonarcloud.io/dashboard?id=ursjoss_scipamato[sonarcloud],
+you need to define the following properties in the build users home directory within `.gradle/gradle.properties`
 
-NOTE: The profile `sonar-coverage` runs _all_ test and therefore needs to point to the test database `scipamato_it`.
+.gradle.properties
+====
+systemProp.sonar.host.url=https://sonarcloud.io
+systemProp.sonar.projectKey=ursjoss_scipamato
+systemProp.sonar.organization=ursjoss-github
+systemProp.sonar.login=XXXX
+====
+
+Make sure to replace the XXXX in `systemProp.sonar.login` with the relevant token from SonarCloud.
+
+NOTE: The task `sonar-coverage` runs _all_ test including integration tests (as configured in `gradlew check`) and therefore needs to point to the test database `scipamato_it`.
 Naturally that database needs to be set up and configured on the server hosting jenkins. See 
 https://github.com/ursjoss/scipamato/wiki/Developer-Information#211-preparing-the-database-required-once[instructions] on setting up the databases.
+
+TODO introduce docker for running the database, both for jooq code generation as well as to run integration tests against.
+See https://github.com/ursjoss/scipamato/issues/88[Issue 88].
