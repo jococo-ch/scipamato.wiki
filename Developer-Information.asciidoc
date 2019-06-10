@@ -3,7 +3,7 @@ Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
-:imagesdir: ./pics
+:imagesdir: ./Developer-Information
 :icons: font
 ifdef::env-github[]
 :tip-caption: :bulb:
