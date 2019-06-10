@@ -3,7 +3,7 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
-:imagesdir: ./pics
+:imagesdir: ./New-Studies
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
 :icons: font
 ifdef::env-github[]
@@ -32,7 +32,7 @@ image::newstudy_page.png[New Studies]
 
 Clicking the link in the new study page brings you to the detail page.
 
-image::paper_detali_page_public.png[Paper Detail Page]
+image::paper_detail_page_public.png[Paper Detail Page]
 
 You can
 
