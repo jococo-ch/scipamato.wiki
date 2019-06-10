@@ -2,7 +2,7 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
-:imagesdir: ./pics
+:imagesdir: ./Entering-Papers
 :icons: font
 ifdef::env-github[]
 :tip-caption: :bulb:
