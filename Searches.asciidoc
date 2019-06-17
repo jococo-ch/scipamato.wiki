@@ -97,6 +97,23 @@ with the same icon.
 
 image:excluding_search_results_showing_exclusions2.png[Show exclusions]
 
+[IMPORTANT]
+====
+Typically, searching in one field only searches that field exclusively.
+There is one important exception though:
+Searching the field `methods` searches in all the following fields:
+
+* Methods
+* Study Design
+* Place/Country (study name)
+* Outcome
+* Pollutant
+* Exposure Assessment
+* Statistical Method
+* Confounders
+====
+
+
 [[options-how-to-specify-the-different-search-terms-within-one-search-condition]]
 === Options how to specify the different search terms within one search condition
 
