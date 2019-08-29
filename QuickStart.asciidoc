@@ -17,32 +17,16 @@ The quick-start assists you in getting the project up and running as quick as po
 
 [IMPORTANT]
 ====
-It is a common best practice that a project can successfully compile (i.e. `gradlew assemble`) with no special preconditions to be met.
-This is not possible with scipamato. You need (at least) two running PostgreSQL databases to be able to compile the project.
-
-The reason is my choice of using jOOQ to generate classes representing the database schema at build time (as opposed to committing the generated classes to the repository).
-This was a conscious trade-off, sacrificing unconditional compilation versus most up-to-date classes representing the database schema.
-
-So in short: Do set up the database before trying to compile the project.
-====
-
-[WARNING]
-====
-This quickstart guide assumes you will strictly stick to the default settings,
-i.e. use the exact usernames/passwords as indicated.
-Also PostgreSQL is expected to run on the default port 5432.
-
-It is easy to change all those settings (and you should for productive systems),
-but that will require additional configuration which is not within the scope of this quickstart guide.
-You can find more information on this further down on the page.
+You need a running docker daemon not only to run integration tests but even to _compile_ the project.
+jOOQ is building type-safe classes based on the database schema (migrated via Flyway beforehand).
 ====
 
 [[quick-start-summary]]
 == Summary
+
 In order to work with the project, execute the following steps:
 
 . Ensure the preconditions on your operating system are met
-. Create the databases and users
 . Clone the project from Github
 . Build the project
 . Run the applications
@@ -54,67 +38,10 @@ Ensure that the following preconditions are met:
 
 - Java 11 is installed
 - git is installed
-- PostgreSQL-Database is installed and running
-- You have permissions to create databases, users or can switch to a user that has them.
 - Your computer has internet access
+- docker is installed and the docker daemon is running
 
 Consult the internet on how to accomplish the installations for your operating system.
-
-
-[[quick-start-database]]
-== Prepare the databases
-
-[IMPORTANT]
-====
-Setting up two databases is a hard requirement for a successful compilation of the project.
-====
-
-We need two databases, one for SciPaMaTo-Core and one for SciPaMaTo-Public.
-I run integration tests against two additional databases footnote:[The separate databases have the advantage that you do not break the integration tests if you start modifying data through the Web-UI.], but these are optional.
-Leave those out if you don't want to use them. footnote:[If you skip the creation of the integration test databases, you should not use the gradle tasks `integrationTest` or `check` as is instructed further down in the page.]
-
-With PostgreSQL running and with sufficient permissions (e.g as user `postgres` on Linux), run the following commands in your shell:
-
-[source,bash]
-.Create the regular databases for SciPaMaTo-Core and SciPaMaTo-Public
-----
-createdb -E utf8 scipamato
-createdb -E utf8 scipamato_public
-----
-
-and -- optionally -- for the integration tests:
-
-[source,bash]
-.Consider creating the databases for integration tests
-----
-createdb -E utf8 scipamato_it
-createdb -E utf8 scipamato_public_it
-----
-
-Connect to PostgreSQL (using `pgsql`, PGAdmin, DBeaver or whatever tool of your choice).
-Issue the following commands to create users and grant privileges as needed:
-
-[source,sql]
-.For database scipamato (SciPaMaTo-Core)
-----
-CREATE USER scipamadmin WITH CREATEROLE PASSWORD 'scipamadmin';
-GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;
-----
-
-[source,sql]
-.For database scipamato-public (SiPaMaTo-Public)
-----
-CREATE USER scipamadminpub WITH CREATEROLE PASSWORD 'scipamadminpub';
-GRANT ALL PRIVILEGES ON DATABASE scipamato_public to scipamadminpub WITH GRANT OPTION;
-----
-
-[source,sql]
-.Optionally: For database scipamato_it and scipamato_public_it (for integration tests)
-----
-GRANT ALL PRIVILEGES ON DATABASE scipamato_it to scipamadmin WITH GRANT OPTION;
-GRANT ALL PRIVILEGES ON DATABASE scipamato_public_it to scipamadminpub WITH GRANT OPTION;
-----
-
 
 [[quick-start-clone]]
 == Clone the project
@@ -124,30 +51,29 @@ GRANT ALL PRIVILEGES ON DATABASE scipamato_public_it to scipamadminpub WITH GRAN
 git clone https://github.com/ursjoss/scipamato.git
 ----
 
-
 [[quick-start-build]]
 == Build the project
 
-Building the project also applies the Flyway migrations.
+Building the project applies the Flyway migrations to the database started in docker.
+jOOQ then generates type safe classes representing the database.
+Make sure the docker daemon is running on your system!
+
 Change to the gradle root directory `implementation/scipamato` and build the project.
 
 [source,bash]
-.Build against the regular databases (`scipamato` and `scipamato_public`)
+.Build the project
 ----
 cd implementation/scipamato
 ./gradlew assemble
 ----
 
-Gradle downloads all dependencies, builds the project, runs the flyway migrations in both regular databases that set up the tables and provide necessary reference data.
+Gradle downloads all dependencies, builds the project, runs the flyway migrations on the postgresql database started in a docker container.
 
 [source,bash]
-.Optionally Build against the integration test databases (`scipamato_it` and `scipamato_public_it`)
+.Optionally run all tests including integration tests
 ----
 ./gradlew check
 ----
-
-Gradle now applies the database migrations against all four databases, compiles the project, runs the unit tests, and runs the integration tests against the integration test databases.
-
 
 [[quick-start-data-transfer]]
 == Data-Transfer (optional and not part of the open-source project)
@@ -197,13 +123,25 @@ java -jar ./ludok-migration-0.0.1-SNAPSHOT.jar
 
 [WARNING]
 ====
-If you want to import the data, be sure to do it *before* you start the application. Currently a bug creates the spring batch meta tables with the wrong permissions. Those ared both used for data import and for exporting data from core to public. If you start the application first, the data import will fail.
+If you want to import the data, be sure to do it *before* you start the application.
+Currently a bug creates the spring batch meta tables with the wrong permissions.
+Those are both used for data import and for exporting data from core to public.
+If you start the application first, the data import will fail.
 ====
 
 [[quick-start-run]]
 == Run the applications
 
-There are a few possibilities to run a spring boot project such as SciPaMaTo. This guide describes only one of them involving gradle.
+[IMPORTANT]
+====
+In order to run the application, you must point the application to a database.
+You can install and run a physically installed postgresql database or do so in a docker container.
+Make sure your application.properties file points to the correct database.
+There is no out-of-the-box mechanism starting docker (as it is taken care of for generating classes from the database or for integration tests).
+
+====
+There are a few possibilities to run a spring boot project such as SciPaMaTo.
+This guide describes only one of them involving gradle.
 
 [[quick-start-run-core]]
 === Run SciPaMaTo-Core
