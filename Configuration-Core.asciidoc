@@ -41,6 +41,13 @@ number. Or to prevent SciPaMaTo from filling gaps in a lower range and only
 recycle free numbers in the high ranges.
 scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries in a multiselect box above which the actionBox (buttons for 'select all/none') is presented (if configured). Default: 4.
 scipamato.pubmed-api-key:: The api_key used for accessing pubmed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
+scipamato.ris-exporter::
+Specifies the flavour for the RIS file export for exporting studies into a RIS file format to be imported into other citation managers
+(see https://en.wikipedia.org/wiki/RIS_(file_format)[WikiPedia])
+Currently supports values `DEFAULT` and `DISTILLERSR` (defaults to, well, `DEFAULT`)
+scipamato.cms-url-search-page::
+The first part of the URL to access the paper summary when adding `paper/number/1234`.
+Will be added in RIS files as tag `L1`.
 wicket.external.agilecoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
@@ -125,6 +132,12 @@ scipamato.paper-number-minimum-to-be-recycled=30
 scipamato.multi-select-box-action-box-with-more-entries-than=4
 # The PubMed api_key
 scipamato.pubmed-api-key=xxx
+
+# Information required for RIS file export
+# RIS file flavour [DEFAULT, DISTILLERSR - defaults to DEFAULT]
+scipamato.ris-exporter=DEFAULT
+# base part of the URL that will be added into the RIS file as tag L1 (exclusive numbers/XXXX)
+scipamato.cms-url-search-page=https://...
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilecoders.bootstrap.theme=cerulean
