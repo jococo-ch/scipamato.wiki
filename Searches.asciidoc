@@ -18,19 +18,19 @@ endif::[]
 == The Search Order
 
 A _search order_ allows you to define a more complex search definition. You can
-review the retrieved results, optionally exclude some of the results and store
+review the retrieved results, optionally exclude some of the results, and store
 the entire search definition for later usage. It has a few basic properties:
 
 * an optional name, allowing you to label the search result.
 * the global flag. Any search with the global flag will be visible to other
 users as well. A search lacking the global flag is visible to you only.
 
-NOTE: You can view, edit and save your own global searches. You can also view
+NOTE: You can view, edit, and save your own global searches. You can also view
 and even edit global searches of other users, but you cannot save them. Thus
 your changes are not permanent in case of global searches of other users.
 
-The _search order_ is made up of one or more _search conditions_. Every search
-condition consists of one or more _search terms_.
+The _search order_ is made up of one or more _search conditions_.
+Every search condition consists of one or more _search terms_.
 
 image:search_order.png[The Search Order]
 
@@ -61,7 +61,7 @@ add a name for the search order.
 SciPaMaTo opens an empty page, very similar to the paper entry page. If you
 enter a text into one of the paper fields, the text will later be used for
 filtering/searching amongst all papers available in SciPaMaTo. E.g. if you enter
-`turner` into the authors field, you declare that you want to restrict the
+`turner` into the authors' field, you declare that you want to restrict the
 search results to papers that have an author called 'turner'.
 
 .  Clicking the `Search` button will confirm your search condition and bring
@@ -74,7 +74,7 @@ search condition consists of one `search term` responsible to filter the papers
 for author fields containing the string 'turner'.
 
 In step 2, you could also add additional _search terms_ to the search condition.
-E.g. if you want limit the search to papers with author 'turner' but only if the
+E.g. if you want to limit the search to papers with author 'turner' but only if the
 publication year is 2014 or later. You would add `>=2014` to the field
 publication year. In this case, your search condition contained two search terms
 (`author contains 'turner' and publicationYear >= 2014`).
@@ -82,7 +82,7 @@ publication year. In this case, your search condition contained two search terms
 [start=4]
 .  Optionally, you can exclude certain papers from the list of search results --
 despite the fact that your search conditions/search terms do match the criteria.
-Exclude any of the papers by clicking the remove icon (the crossed out circle)
+Exclude any of the papers by clicking the remove icon (the crossed-out circle)
 on the particular row in the search result table.
 +
 image:excluding_search_results.png[Excluding papers]
@@ -166,10 +166,10 @@ created the paper entry or who modified it last) or _when_ that happened.
 * To filter papers by _who_ created it, simply enter part or the full user name
 into the search field. (Note that depending on your setup, the user name may
 consist of initials only)
-* To filter papers by the timestamp of a creation or modification, you can use
+* To filter papers by the timestamp of creation or modification, you can use
 the syntax as indicated below.
 
-The screen shot illustrates a search by creator and also a search by
+The screenshot illustrates a search by creator and also a search by
 modification time:
 
 image:created_lastmod_search_1.png[Search by creator and by modification time stamp]
@@ -178,7 +178,7 @@ The date has to be entered as follows:
 
 Date only:: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be
 quoted or not. Depending on the search operation, it will be complemented with
-the time "00:00:00" or "23:59:59". See details below.
+the time "00:00:00" or "23:59:59". See the details below.
 Date and time:: `"yyyy-MM-dd hh:mm:ss"`, e.g. `"2017-02-01 13:45:02"`. Quotes
 are compulsory if you add the time.
 
@@ -237,31 +237,31 @@ Does not equal:: `-"turner mc."` will list any paper that is not written by turn
 Starting with some string:: `turner*` (or `"turner*"`). The field has to start
 with the string 'turner' and may continue with anything (or nothing) beyond it.
 
-** matches 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA 3rd,
+** Matches 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA 3rd,
 Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
-** does not match 'Cohen A, Turner MC.'
-** does not match 'Turn'
+** Does not match 'Cohen A, Turner MC.'
+** Does not match 'Turn'
 
 Not starting with some string:: `-turner*` (or `-"turner*"`) -- cannot start
 with 'turner'
 Ending with some string:: `*turner` (or `"*turner"`): The field has to end with
 the specified string 'turner' and can (but must not) have something before.
-** matches 'Turner' or 'Cohen, Turner'
-** does not match 'Cohen A, Turner MC.'
-** does not match 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA
+** Matches 'Turner' or 'Cohen, Turner'
+** Does not match 'Cohen A, Turner MC.'
+** Does not match 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA
 3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
 
 Not ending with some string:: `-*turner` (or `-"*turner"`) -- cannot end with
 'turner'
 Has content:: `>""` -- the field cannot be empty, i.e. must have some content.
 Is empty:: `=""` -- field has no content (null or empty) (aka. "has no")
-Regex:: `s/regex/` -- returns papers matching the regex. Very powerful way of
+Regex:: `s/regex/` -- returns papers matching the regex. A very powerful way of
 specifying complex search conditions. TODO To be explained in more detail.
 Negative regex:: `-s/regex/` -- excludes papers matching the regex. TODO explain
 later
 
-If you combine several search terms in the _same field_ (without quotes), the
-search term is split into separate tokens, all of which have to match
+If you combine several search terms in the _same field_ (without quotes),
+the search term is split into separate tokens, all of which have to match
 simultaneously.
 
 E.g. if you add the search term `turner -cohen` to the author fields, you would
@@ -276,8 +276,8 @@ You can select one or more of the codes per code class. Simply click the entry
 with your mouse once to select it or again to deselect it.
 
 Instead of using the mouse, you can also press `space` to open the dropdown
-list, navigate to the entry to select/deselect (using your arrow keys) and hit
-enter to select/deselect. Alternatively you can also restrict the list of
+list, navigate to the entry to select/deselect (using your arrow keys), and hit
+enter to select/deselect. Alternatively, you can also restrict the list of
 entries by typing part of the name/codes and then hit enter to select/deselect.
 
 image:search_codes.png[]
@@ -358,8 +358,8 @@ image:navigation_02_enter.png[Paper 37]
 [[next-paper-and-previous-paper]]
 === Next paper and previous paper
 
-NOTE: the icons displayed for `previous` and `next` are borrowed from the
-metaphor of a CD player, jumping to the previous or next song.
+NOTE: the icons displayed for `previous` and `next` are borrowed from
+the metaphor of a CD player, jumping to the previous or next song.
 
 If you click on the button `previous`, SciPaMaTo will leave the current paper
 and navigate back to the previous item in the result list: author Strak with Id
@@ -398,7 +398,7 @@ In the column on the right in the result table, you can see icons indicating new
 A closed envelope indicates a paper has been associated with a newsletter issue.
 Hovering over the icon reveals the actual issue number.
 
-The next screen shot illustrates the situation where we do not have a newsletter in status `In Progress`.
+The next screenshot illustrates the situation where we do not have a newsletter in status `In Progress`.
 You cannot add or remove associations but only view existing ones.
 
 image::newsletter_association_filter_notinprogress.png[Newsletter icons with not newsletter in progress]
