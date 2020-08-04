@@ -13,7 +13,7 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-Welcome to the scipamato wiki!
+Welcome to the SciPaMaTo wiki!
 
 [[introduction]]
 == Introduction
