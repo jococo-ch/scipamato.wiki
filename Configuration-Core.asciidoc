@@ -30,7 +30,7 @@ full sample `application.properties` at the end of the page.
 == Application specific settings
 
 scipamato.brand:: The brand name of the application. (default: SciPaMaTo)
-scipamato.page-title:: The page title that is used in the browser tab. If not present, `scipamato.brand` will be used instead.
+scipamato.page-title:: The page title used in the browser tab. If not present, `scipamato.brand` will be used instead.
 scipamato.default-localization:: The default localization for the user
 interface (default: `de` (German), currently also supported `en` (English))
 scipamato.paper-number-minimum-to-be-recycled:: The lowest number SciPaMaTo
@@ -39,10 +39,10 @@ defined value would not be recycled in case of gaps. Set this in order to either
 create a gap by using a higher number than the currently highest assigned
 number. Or to prevent SciPaMaTo from filling gaps in a lower range and only
 recycle free numbers in the high ranges.
-scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries in a multiselect box above which the actionBox (buttons for 'select all/none') is presented (if configured). Default: 4.
-scipamato.pubmed-api-key:: The api_key used for accessing pubmed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
+scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries in a multi-select box above which the action box (buttons for 'select all/none') is presented (if configured). Default: 4.
+scipamato.pubmed-api-key:: The api_key used for accessing PubMed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
 scipamato.ris-exporter::
-Specifies the flavour for the RIS file export for exporting studies into a RIS file format to be imported into other citation managers
+Specifies the flavor for the RIS file export for exporting studies into a RIS file format to be imported into other citation managers
 (see https://en.wikipedia.org/wiki/RIS_(file_format)[WikiPedia])
 Currently supports values `DEFAULT` and `DISTILLERSR` (defaults to, well, `DEFAULT`)
 scipamato.cms-url-search-page::
@@ -79,11 +79,11 @@ ch.difty.*)
 
 The core application needs both the connection information for the core database and the public database. The latter is required for pushing data from the core to the public database (synchronization).
 
-The application uses user/password and jdbc connection string starting with `sync.source` both for working purely within SciPaMaTo-Core, but also for reading core data during the synchronization.
+The application uses user/password and JDBC connection string starting with `sync.source` both for working purely within SciPaMaTo-Core, but also for reading core data during the synchronization.
 
-Spring-batch uses user/password and jdbc connection string starting with  `sync.target` for writing into the public application (the user needs permissions select, insert, update and delete in the respective public tables).
+Spring-batch uses user/password and JDBC connection string starting with  `sync.target` for writing into the public application (the user needs permissions select, insert, update and delete in the respective public tables).
 
-Spring-batch further uses user/password and jdbc connection string starting with `sync.batch` to store the meta information about the synchronization steps and jobs in the SciPaMaTo-Core table.
+Spring-batch further uses user/password and JDBC connection string starting with `sync.batch` to store the meta-information about the synchronization steps and jobs in the SciPaMaTo-Core table.
 
 db.schema:: the database schema (default: public)
 
@@ -95,14 +95,14 @@ sync.target.datasource.jdbc-url:: the jdbc connection string for the pulibc data
 sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub). Needs write access to the synchronized tables in the public database.
 sync.target.datasource.password:: the password for the core application for pushing the data into the public database (default: scipamadminpub)
 
-sync.batch.datasource.jdbc-url:: the jdbc connection string for the application for the administration of the data synchronization process from core to public (spring-batch meta-tables) (default:  inherits the setting from sync.source.datasource.jdbc-url)
-sync.batch.datasource.username:: user to maintain the spring batch meta tables (default: scipamadmin). Needs write access to the batch meta data tables. Initially needs rights to create the batch meta data tables.
-sync.batch.datasource.password:: password for above user (default: scipamadmin)
+sync.batch.datasource.jdbc-url:: the JDBC connection string for the application for the administration of the data synchronization process from core to public (spring-batch meta-tables) (default:  inherits the setting from sync.source.datasource.jdbc-url)
+sync.batch.datasource.username:: user to maintain the spring batch metatables (default: 'scipamadmin'). Needs write-access to the batch metadata tables. Initially needs rights to create the batch metadata tables.
+sync.batch.datasource.password:: password for above user (default: 'scipamadmin')
 
 [[database-migration]]
 == Database Migration
 
-spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadmin').
+spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadmin').
 spring.flyway.password:: Password for above user (default: 'scipamadmin')
 spring.flyway.clean-disabled:: If this setting is set to true, Flyway refuses to
 clear the database, even if called to do so. Definitely should be set to `true`
@@ -118,7 +118,7 @@ template to change specific values to configure your preferred choices.
 [source,properties]
 ----
 #
-# Application specific settings
+# Application-specific settings
 #
 ##################################
 
