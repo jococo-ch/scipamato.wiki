@@ -44,7 +44,7 @@ The field searched numerically is the following:
 
 image:paper_list_filter_number.png[Field searched with number search]
 
-NOTE: You can only enter a single number, no wildcards, no ranges etc.
+NOTE: You can only enter a single number, no wildcards, no ranges, etc.
 
 [[method-search]]
 === Method Search
@@ -107,7 +107,7 @@ applied to all other fields, i.e.
 * Internal
 * Original Abstract
 
-NOTE: ID and PMID is currently not searched from this page.
+NOTE: ID and PMID are currently not searched from this page.
 
 [[sorting-the-results]]
 == Sorting the results
@@ -117,7 +117,7 @@ a little confusing if the column is very wide.
 
 image:sort_indicator.png[The sort indicator in the result list]
 
-The fourth sort indicator in the screen shot above belongs to _Year_ while the
+The fourth sort indicator in the screenshot above belongs to _Year_ while the
 sort indicator for Title is on the very far right.
 
 [[newsletter-association]]
@@ -127,7 +127,7 @@ In the column on the right, you can see icons indicating newsletter associations
 A closed envelope indicates a paper has been associated with a newsletter issue.
 Hovering over the icon reveals the actual issue number.
 
-The next screen shot illustrates the situation where we do not have a newsletter in status `In Progress`.
+The next screenshot illustrates the situation where we do not have a newsletter in status `In Progress`.
 You cannot add or remove associations but only view existing ones.
 
 image::newsletter_association_filter_notinprogress.png[Newsletter icons with not newsletter in progress]
