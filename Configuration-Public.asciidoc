@@ -30,15 +30,15 @@ full sample `application.properties` at the end of the page.
 == Application specific settings
 
 scipamato.brand:: The brand name of the application. (default: SciPaMaTo)
-scipamato.page-title:: The page title that is used in the browser tab. If not present, `scipamato.brand` will be used instead.
+scipamato.page-title:: The page title used in the browser tab. If not present, `scipamato.brand` will be used instead.
 scipamato.default-localization:: The default localization for the user
 interface (default: `de` (German), `en` (English), or `fr` (French)
 scipamato.authors-abbreviated-max-length:: Maximum number of characters the
-authors string will be truncated to in the result view. If you filter by
+authors' string will be truncated to in the result view. If you filter by
 author, the entire author string will be used in the filter, but the view
 showing the result displays the truncated author string.
 scipamato.number-of-previous-newsletters-in-archive:: Number of previous newsletters are to be listed in the archive section of the new study page (default: 14)
-scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries above which a multiselectbox may present the action box (providing select all/none buttons) - if configured so (default: 4).
+scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries above which a multi-select box may present the action box (providing select all/none buttons) - if configured so (default: 4).
 
 scipamato.responsive-iframe-support-enabled:: If set to true, SciPaMaTo-Public
 utilizes http://blog.apps.npr.org/pym.js/[pym.js] to be included in a
@@ -52,11 +52,11 @@ sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
 [[implementation-specific-settings]]
 == Implementation specific/customized settings
 
-Certain properties are implementation specific, i.e. specific to the customer site where SciPaMaTo runs.
+Certain properties are implementation-specific, i.e. specific to the customer site where SciPaMaTo runs.
 
-scipamato.cms-url-search-page:: The URL of the page of the customer CMS that has the SciPaMaTo-Public search page in an iframe.
-scipamato.cms-url-new-study-page:: The URL of the page of the customer CMS that has the SciPaMaTo-Public new-studies page in an iframe.
-scipamato.commercial-font-present:: If this property is set to true, SciPaMaTo-Public expectes the commercial font MetaOT to be on the classpath. The respective CSS classes are included. If set to false, the CSS for the fonts will be ignored.
+scipamato.cms-url-search-page:: The URL of the page of the customer's CMS that has the SciPaMaTo-Public search page in an iframe.
+scipamato.cms-url-new-study-page:: The URL of the page of the customer's CMS that has the SciPaMaTo-Public new-studies page in an iframe.
+scipamato.commercial-font-present:: If this property is set to true, SciPaMaTo-Public expects the commercial font MetaOT to be on the classpath. The respective CSS classes are included. If set to false, the CSS for the fonts will be ignored.
 scipamato.navbar-visible-by-default:: In case of a customer CMS showing SciPaMaTo-Public in an iframe, we do not show the Navbar by default (can be overridden with the page parameter `showNavbar=true` in the URL).
 
 [[web-server-settings]]
@@ -95,7 +95,7 @@ the password for the application to connect to the core database (default: scipa
 [[database-migration]]
 == Database Migration
 
-spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences and alter the data. (default 'scipamadminpub').
+spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadminpub').
 spring.flyway.password:: Password for above user (default: 'scipamadminpub')
 spring.flyway.clean-disabled:: If this setting is set to true, Flyway refuses to
 clear the database, even if called to do so. Definitely should be set to `true`
@@ -104,7 +104,7 @@ in production environments.
 [[development-properties]]
 == Development properties
 
-scipamato.less-used-over-css:: Development option that dynamically works with the less classes instead of the precompiled CSS classes if set to true.
+scipamato.less-used-over-css:: Development option that dynamically works with the `less` classes instead of the precompiled CSS classes if set to true.
 
 
 [[example-application-properties]]
@@ -117,7 +117,7 @@ template to change specific values to configure your preferred choices.
 [source,properties]
 ----
 #
-# Application specific settings
+# Application-specific settings
 #
 ##################################
 
@@ -133,7 +133,7 @@ scipamato.responsive-iframe-support-enabled=true
 wicket.external.agilecoders.bootstrap.theme=cerulean
 
 #
-# Site specific settings
+# Site-specific settings
 #
 ##################################
 
@@ -210,7 +210,7 @@ If the property file contains passwords, it makes sense to protect the file from
 [[secure-connection-https]]
 === Secure Connection over https
 
-As I do not yet have an official certifcate,
+As I do not yet have an official certificate,
 I generated a self-signed certificate, see e.g.
 https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores[here]:
 
@@ -228,10 +228,10 @@ storetype:: the type of keystore - here `PKCS12`
 alias:: an alias to the keystore file - here `undertow`.
 
 
-In order to enable a `https` as a secure connection protocol,
+In order to enable `https` as a secure connection protocol,
 you can configure the following properties in the `application.properties` file:
 
-server.port:: Port on which the secure connection can be established (e.g. `8443`).
+server.port:: The port on which the secure connection can be established (e.g. `8443`).
 
 server.ssl.key-store:: The name of the keystore file that contains the certificate.
 Corresponds to the parameter `keystore` when running `keytool`.
@@ -247,11 +247,11 @@ Corresponds with the parameter `alias` for `keytool`.
 
 security.require-ssl:: Set to `true`.
 
-Make sure the keystore file is on the class path,
+Make sure the keystore file is on the classpath,
 e.g. in the same directory as the jar file.
 
 You should now be able to access the application via https: on port 8443.
-If you try to access it from http instead of https,
+If you try to access it via http instead of https,
 you should be redirected to https on port 8443.
 
 [[behind-proxy]]
