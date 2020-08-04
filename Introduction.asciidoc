@@ -25,7 +25,7 @@ It further offers refined searching and filtering capabilities and offers some P
 There will be a basic workflow for papers to differentiate between papers that
 +
 * have only been imported/entered with a minimal set of fields
-* were entered in full detail, including PDFs, keywords, codes etc.
+* were entered in full detail, including PDFs, keywords, codes, etc.
 * were selected to be included in newsletters.
 +
 SciPaMaTo-Core is typically not publicly accessible.
@@ -46,7 +46,7 @@ SciPaMaTo-Core currently has no explicit language switch but interprets the lang
 The user interface is currently implemented in English and in German.
 It is planned to also support french, but the user interface is not translated yet.
 
-SciPaMaTo-Public has an explicit language switch that allows the CMS that contains the application specify the language.
+SciPaMaTo-Public has an explicit language switch that allows the CMS that contains the application to specify the language.
 
 [[SciPaMaTo-Core]]
 == SciPaMaTo-Core
@@ -59,26 +59,26 @@ image:scipamato_menu.png[The menu structure]
 You need to log into the application with a username and password in order to view or modify data.
 
 The users and passwords are stored in the database.
-In a clean installation, you can use the preconfigured username / password: _admin_ / _admin_
+In a clean installation, you can use the preconfigured username/password: _admin_ / _admin_
 
-You can change passwords, create new users or manage existing users in the User Management.
+You can change passwords, create new users, or manage existing users in the User Management.
 
 [[Menu]]
 === Menu
 
-The menu entries on the left hand side offer the core functionality of SciPaMaTo:
+The menu entries on the left-hand side offer the core functionality of SciPaMaTo:
 
 Papers:: Paper related topics -- with two submenu items:
  - `Papers`: Listing papers (including simple filtering capabilities);
     entering or importing new papers; providing PDF reports.
  - `Search`: Complex search capabilities
 
-Newsletters:: Newsletter relatd topics -- with two submenu items:
- - `Newsletter`: Lists existing newsletter issues, allows to view or modify them and to create new ones.
+Newsletters:: Newsletter related topics -- with two submenu items:
+ - `Newsletter`: Lists existing newsletter issues, allowing you to view or modify them and to create new ones.
  - `Newsletter Topics`: List and maintain the newsletter topics in all relevant languages.
 
 Reference Data:: Any sort of reference data -- with a number of submenu items:
- - `Keywords`: List and maintain the Keywords in all relevant languages.
+ - `Keywords`: List and maintain Keywords in all relevant languages.
  - `Codes`: List and maintain the Codes in all relevant languages.
  - `Code Classes`: List and maintain the Code Classes in all relevant languages.
  - `Sync: Core -> Public`: Synchronize data from SciPaMaTo-Core into SciPaMaTo-Public
@@ -89,14 +89,14 @@ Preferences:: Profile and User Management -- with a number of submenu items:
  - `Profile`: List your own profile and offer to change some of the aspects.
  - `Change Password`: List your profile but only offer to change your own password.
 
-The menu entries on the right hand side offer information and additional functionality:
+The menu entries on the right-hand side offer information and additional functionality:
 
 Help:: Points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
 
 Version number:: Tells you what version of the application you're actually running.
-The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the github project.
+The link points to the https://github.com/ursjoss/scipamato/blob/master/CHANGELOG.asciidoc[Changelog] document in the Github project.
 
-Logout:: Invalidates your users session.
+Logout:: Invalidates your user's session.
 
 
 [[SciPaMaTo-Public]]
