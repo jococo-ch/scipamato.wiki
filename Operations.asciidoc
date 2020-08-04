@@ -26,11 +26,11 @@ https://gist.github.com/ffmike/877447[here]).
 * Define your choice for the following core-specific properties (I'll stick with the defaults
 further down - adjust if you use different ones - and you should at least
 specify a different password!):
- db_name:: name for the database in your postgres instance (default
+ db_name:: name for the database in your Postgres instance (default
 `scipamato`)
- flyway.user:: administrative user name for Flyway migration (default
+ flyway.user:: the administrative user name for Flyway migration (default
 `scipamadmin`)
- flyway.password:: password for above database user (default `scipamadmin`).
+ flyway.password:: password for the above database user (default `scipamadmin`).
  db_host_core::
  db_port_core:: Also keep the hostname and the port ready your PostgreSQL serving the core database listens on (default 5432 for PostgreSQL)
 * Create the database `scipamato` and the administrative user for the Flyway
@@ -63,11 +63,11 @@ later too.
 * Define your choice for the following public-specific properties (I'll stick with the defaults
 further down - adjust if you use different ones - and you should at least
 specify a different password!):
- db_name:: name for the database in your postgres instance (default
+ db_name:: name for the database in your Postgres instance (default
 `scipamato_public`)
- flyway.user:: administrative user name for Flyway migration (default
+ flyway.user:: the administrative user name for Flyway migration (default
 `scipamadminpub`)
- flyway.password:: password for above database user (default `scipamadminpub`).
+ flyway.password:: password for the above database user (default `scipamadminpub`).
  db_host_public::
  db_port_public:: Also keep the hostname and the port ready your PostgreSQL serving the public database listens on (default 5432 for PostgreSQL)
 * Create the database `scipamato_public` and the administrative user for the Flyway migrations.
@@ -205,9 +205,9 @@ Access the application through the web browser, e.g. on `http://localhost:8081/`
 * configuration management (e.g. ansible)
 * ...
 
-It is a simple step to install a spring boot app like SciPaMaTo as a linux service (systemd or the older sysvinit). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
+It is a simple step to install a spring boot app like SciPaMaTo as a Linux service (systemd or the older sysvinit). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
 
-For more generic information on how to run a spring-boot application, refer to
+For more general information on how to run a spring-boot application, refer to
 https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html[Spring
 Boot Documentation].
 
@@ -250,7 +250,7 @@ spring.boot.admin.password=${sba_password} # <1>
 with the real values used in your environment.
 
 [[primer-for-config-with-actuator-security-in-place]]
-=== Primer for config with actuator security in place
+=== Primer for a config with actuator security in place
 
 It is advised to enable actuator security. However, this requires that SciPaMaTo
 is accessible through `https` instead of `http`, so spring boot admin can
@@ -272,7 +272,7 @@ spring.boot.admin.client.metadata.user.password=${pw_for_sba} # <1>
 
 <1> In addition to the placeholders already described in the previous section, you
 need to specify `${username_for_sba}` and `${pw_for_sba}`, credentials that are
-part of the admin role that may access the actuator end points. Those will be
+part of the admin role that may access the actuator endpoints. Those will be
 passed on to spring batch admin. The latter will use those credentials to
 retrieve the relevant information from SciPaMaTo.
 
@@ -287,6 +287,6 @@ Resources for enabling https:
 
 With a new release of SciPaMaTo, you will receive a new jar file for SciPaMaTo-Core and/or Public.
 
-Stop the currently running services, replace the jars and restart the service.
+Stop the currently running services, replace the jars, and restart the service.
 
 If necessary, database-migrations are performed by Flyway during the startup of the application.
