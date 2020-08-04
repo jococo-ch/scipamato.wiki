@@ -106,7 +106,7 @@ You can change the sort order by dragging and dropping the topics as needed.
 Don't forget to save after reordering.
 
 The sort-order of already published newsletter issues is not protected.
-That means that you do not need to reset a published newsletter back into status 'In Progress' in order to (re-) sort the topics.s
+That means that you do not need to reset a published newsletter back into status 'In Progress' to (re-) sort the topics.s
 
 
 [[adding-removing-papers]]
@@ -130,7 +130,7 @@ The same is possible from the Paper Filter Page (Menu `Papers` -> `Papers`).
 === Maintaining Newsletter Topic and Headline
 
 The Newsletter Topic and Headline are individual to each association between paper and newsletter.
-In order to maintain it, open the paper entry page (click the title of a paper identified in either:
+To maintain it, open the paper entry page (click the title of a paper identified in either:
 
 - the Newsletter List page
 - The result list of the paper filter page
