@@ -30,7 +30,7 @@ First, a new newsletter issue is created in SciPaMaTo. The rough workflow is as 
 - The newsletter -- including the topics used and the headlines assigned -- are synchronized into SciPaMaTo-Public during the next Synchronization run.
 
 Only one newsletter issue can be in status 'In Progress' at any time.
-Any studies that is added to a newsletter, is added to the issue that has the status 'In Progress' at that moment.
+Any studies that are added to a newsletter, is added to the issue that has the status 'In Progress' at that moment.
 There is a third status 'Cancelled' which is not open for modification and is also not synchronized to SciPaMaTo-Public.
 It should only be used for parking a newsletter if necessary.
 
@@ -39,8 +39,8 @@ It should only be used for parking a newsletter if necessary.
 
 Menu `Newsletters` -> `Newsletters`
 
-This screen shows a list of existing newsletter issues. You cc`issue` and/or `Publication Status`.
-You can sort by columns `Issue`, `Issue Date` or `Publication Status`.
+This screen shows a list of existing newsletter issues. You filter by `issue` and/or `Publication Status`.
+You can sort by columns `Issue`, `Issue Date`, or `Publication Status`.
 
 image::newsletter_list.png[Newsletter issue list]
 
@@ -50,7 +50,7 @@ image::newsletter_list.png[Newsletter issue list]
 - The newsletter `Issue` is clickable. Doing so will display the respective newsletter issue.
   You may change its status and edit it if it is in status 'In Progress'.
 - Click on Icon in Column `Sort Topics` to sort the topics
-- Click on waste bin icon in column `Delete` to delete the newsletter.
+- Click on the waste bin icon in column `Delete` to delete the newsletter.
   This is only possible for the newsletter in status 'In Progress'.
 - SciPaMaTo-Public offers links to both the newsletter issue (either the latest or a particular issue) as well
   as to the summary page of a cited study/paper.
@@ -59,7 +59,7 @@ NOTE: The process of writing the newsletter text or distributing it to all recip
 that is incorporated into SciPaMaTo.
 [[adding-new-newsletter]]
 
-In case of LUDOK, the various links are:
+In the case of LUDOK, the various links are:
 
 - https://www.swisstph.ch/en/projects/ludok/neue-studien/[Latest Newsletter Issue]
 - https://www.swisstph.ch/en/projects/ludok/neue-studien?issue=2018/08[Newsletter Issue 2018/08]
@@ -73,7 +73,7 @@ To do that, click the button `New Newsletter`.
 
 NOTE: You can only create a new newsletter if there is no other newsletter issue in status 'In Progress'.
 
-Add an issue -- e.g. `2019/01` and an issue date and save the newsletter.
+Add an issue -- e.g. `2019/01` and issue date and save the newsletter.
 
 Use the normal filtering and searching functionality from SciPaMaTo-Core to identify studies that shall be associated with the newsletter.
 Use the Newsletter Icon to trigger or cancel the association.
@@ -114,8 +114,8 @@ That means that you do not need to reset a published newsletter back into status
 
 Perform normal searching in SciPaMaTo (Menu `Papers` -> `Search`).
 
-If a newsletter has previously been associated with the current or an older newsletter issue, you will see a closed envelope icon on the right hand side.
-Hovering the mouse over the icon shows the newsletter issue as title text.
+If a newsletter has previously been associated with the current or an older newsletter issue, you will see a closed envelope icon on the right-hand side.
+Hovering the mouse over the icon shows the newsletter issue as the title text.
 
 If exactly one newsletter is in status 'In Progress', any newsletter that has not yet been associated with a newsletter, you can do so by clicking the `+` icon in the same column.
 
