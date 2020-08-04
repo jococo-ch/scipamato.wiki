@@ -63,13 +63,13 @@ overridden)
 
 SciPaMaTo assigns a free Number to the `number` field automatically.
 Feel free to change the value, but it must not be used on another paper,
-otherwise you'll get an error message.
+otherwise, you'll get an error message.
 
-In new papers SciPaMaTo fills the remaining required fields with dummy
+In new papers, SciPaMaTo fills the remaining required fields with dummy
 'n.a.' values matching the field format specification, i.e.
 
 * 'N A.' for the author field
-* 'n.a.' for Location, Title and Goals
+* 'n.a.' for Location, Title, and Goals
 * '1500' for the publication year.
 
 Make sure you replace those dummy values with the real data.
@@ -83,7 +83,7 @@ button `PubMed`.
 
 image:entering_paper_pmid_pubmed_sync_01.png[Supply PMID]
 
-SciPaMaTo will access PubMed through it's API (Application Programming
+SciPaMaTo will access PubMed through its API (Application Programming
 Interface, see https://www.ncbi.nlm.nih.gov/home/develop/api/[PubMed]),
 access the article with the specified PMID and walk through all relevant fields.
 If the respective field in SciPaMaTo is empty or contains the respective 'n.a.'
@@ -104,7 +104,7 @@ The fields that can be extracted from PubMed are:
 
 Please note the following:
 
-* You still need to click the button `save` to actually save the
+* You still need to click the button `Save` to actually save the
 imported values from PubMed
 * The field `Goals` remains the only required field with the 'n.a.' dummy value.
 It cannot be retrieved from PubMed.
@@ -148,7 +148,7 @@ SciPaMaTo will supply a yet unused number, but you're free to change it - as lon
 [[authors]]
 ==== Authors
 
-The authors field matches the authors from PubMed.
+The authors' field matches the authors from PubMed.
 
 * A single Author consists of the name plus the initials, separated by a
 space.
@@ -165,7 +165,7 @@ The publication year must be within the range between 1500 and 2100.
 [[digital-object-identifier-doi]]
 ==== Digital Object Identifier (DOI)
 
-Validation of DOI can become very complex. SciPaMaTo applies a
+The validation of DOI can become very complex. SciPaMaTo applies a
 reasonably balanced regex pattern that should match the relevant use cases. See for more details:
 
 https://www.crossref.org/blog/dois-and-matching-regular-expressions/
@@ -187,7 +187,7 @@ For further reference about DOI, see https://www.doi.org/
 SciPaMaTo tries to pick the first author from the `Authors` field dynamically
 and puts the name part into the `First Author` field (the initial is ignored).
 
-If you choose to override SciPaMaTos guess, you can check the `Override` checkbox.
+If you choose to override SciPaMaTo's guess, you can check the `Override` checkbox.
 It lets you manually enter any text into the `First Author` field.
 This can be useful if the parsing logic built into SciPaMaTo to extract the first author is not suitable.
 
@@ -201,7 +201,7 @@ categories providing different classes of codes. You can select one or
 more code within each code class.
 
 You can either use the mouse to select/unselect options (simply click to
-select, click again to unselect) or use your keyboard. The most
+select, click again to unselect), or use your keyboard. The most
 important keys for working with Codes:
 
 * `Tab`/`Shift+Tab` to move from one field to the next or vice versa
@@ -238,7 +238,7 @@ Hovering over it displays the newsletter issue the paper is associated with.
 If it is the current newsletter (with status 'In Progress'), you can cancel the association by clicking the button again.
 
 If the paper _is_ associated with the current newsletter, the tab `Newsletter` allows you to select a `topic` from
-the drop-down-list and enter a free-text `Headline`.
+the drop-down list and enter a free-text `Headline`.
 The topic is used to group papers in the newsletter. The Headline is displayed in the newsletter and in the new study
 page that can be linked from the newsletter.
 
@@ -247,7 +247,7 @@ page that can be linked from the newsletter.
 
 You can attach documents to a paper by uploading it in the `Attachments`
 tab. It is recommended to upload PDF documents, but you can upload any
-type of document (Word, Excel etc.). Once the files are uploaded, you
+type of document (Word, Excel, etc.). Once the files are uploaded, you
 can open them by clicking the file name. Click the trash icon to delete
 an attachment.
 
@@ -270,10 +270,10 @@ You need to click `Start upload` to trigger the actual upload(s).
 [[introduction]]
 === Introduction
 
-In addition to the possibility of importing or comparing some of a papers fields with PubMed
+In addition to the possibility of importing or comparing some of the papers fields with PubMed
 from within an existing paper using `PMID`, there's another way of importing one or even more papers
 via the PubMed web interface.
-You can export PubMed content as XML file from the PubMed web page.
+You can export PubMed content as an XML file from the PubMed web page.
 SciPaMaTo is able to process the XML file and create SciPaMaTo paper entries from the exported content.
 
 The SciPaMaTo paper fields that can be populated from the PubMed XML file are:
@@ -284,7 +284,7 @@ The SciPaMaTo paper fields that can be populated from the PubMed XML file are:
 * publication year
 * location
 * title
-* doi
+* DOI
 * original abstract
 
 NOTE: The imported papers are not yet consistent.
@@ -319,7 +319,7 @@ It will load the content into the text field.
 you can simply drag the file from your file explorer and drop it on the `Add file` button.
 It will also load the content, without you having to search for the file.
 *** If you have the XML file already open (in a text editor, e.g. Notepad++),
-you can simply use your copy paste functionality to paste the content into the text field directly.
+you can simply use your copy-paste functionality to paste the content into the text field directly.
 Warning: Do not copy from a browser window.
 The format will not be correct.
 image:pubmed_import_2.png[XML content loaded into popup]
