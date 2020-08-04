@@ -30,18 +30,18 @@ Author(s)::  Finds papers with the specified search term(s) in the `Authors` fie
 Publication Year (exact/range):: Limits the papers by `Publication Year`. If you specify `Pub. Year` but leave out `Pub. Year (until)`, only papers with the exact publication year as specified in the `Pub. Year` field will be shown.
 Specifying both fields finds papers in the entire range (including the two specified years), i.e. `Pub. Year = 2016`, `Pub. Year (until) = 2018` will provide papers published within the years 2016, 2017, and 2018. If you only specify `Pub. Year (until)`, you will get papers published in that year or before.
 
-Keywords:: As opposed to the free text keyword search just above, you can also select one or more predefined keyword(s) from the drop-down list.
+Keywords:: As opposed to the free-text keyword search just above, you can also select one or more predefined keyword(s) from the drop-down list.
 The keyword list is presented in the language as specified by your browser locale (if it is supported).
 The search will be conducted in SciPaMaTo's main language.
 
-Study Design:: Filters the papers based on the study design: `Experimental Studies`, `Epidemiological Studies` or `Overview/Methodology`.
+Study Design:: Filters the papers based on the study design: `Experimental Studies`, `Epidemiological Studies`, or `Overview/Methodology`.
 
 Population:: Filters the papers based on the study population: `Children` or `Adults`.
 
 Some additional information regarding searches in text fields (keywords, author(s), title):
 
 * Spaces are interpreted to separate individual words that are combined with AND (in any order).
-* If your search term contains spaces itself, you need to put the entire term into double quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
+* If your search term contains spaces itself, you need to put the entire term into double-quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
 * You cannot combine quoted and unquoted terms -- if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
 * Text searches are case-insensitive.
 * Search terms do not respect word boundaries, however. If you search for `Entzündung`, you will also find papers that contain the word `Lungenentzündung`.
@@ -96,8 +96,8 @@ Go to the next paper:: Unless you are already on the last paper in the result li
 
 Pubmed (Abstract):: If you click this button, SciPaMaTo-Public will open the Pubmed-Page displaying the abstract for the current paper in a new browser tab.
 
-NOTE: the icons displayed for `previous` and `next` are borrowed from the
-metaphor of a CD player, jumping to the previous or next song.      
+NOTE: the icons displayed for `previous` and `next` are borrowed from
+the metaphor of a CD player, jumping to the previous or next song.      
 
 [[direct-access-to-details-via-number]]
 == Direct Access to Detail Screen via Number
