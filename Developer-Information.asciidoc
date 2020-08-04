@@ -45,7 +45,7 @@ The project is a multi-module project consisting of the three basic groups of mo
 
 * SciPaMaTo-Core modules comprising the core system that is used internally by the main users feeding the system with data.
 The Java part of the core application is processed into an executable spring boot jar.
-* SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users in the web to query the application for papers.
+* SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users on the web to query the application for papers.
 SciPaMaTo-Public is also processed into an executable spring boot jar.
 * SciPaMaTo-Common modules with common code used in both the core and the public applications.
 
@@ -72,7 +72,7 @@ pubmed-api:: Classes generated from the PubMed API dtd.
 Also contains the facade classes for pubmed articles used within SciPaMaTo.
 sync:: Module with the responsibility to push data from the core to the public database.
 At a later stage, there will be a workflow in SciPaMaTo-Core defining which papers are eligible for being pushed to public.
-Currently all papers are pushed to public.
+Currently, all papers are pushed to SciPaMaTo public.
 web:: Web application. Currently also ties all modules together.
 This latter function could later be externalized into an integration module, so that core-web does not know the persistence implementation (only the API).
 
@@ -80,7 +80,7 @@ image:architecture-LSM-Public.png[Levelized Structure Map of SciPaMaTo-Public]
 
 The public modules are:
 
-entity:: Currently a stub, will contain entities, DTOs, filters etc.
+entity:: Currently a stub; will contain entities, DTOs, filters etc.
 persistence-api:: Purely provides the service interfaces.
 persistence-jooq:: jOOQ-specific implementation of the service interfaces.
 web:: Web application. Currently also ties all modules together.
@@ -126,13 +126,13 @@ gradlew: assemble
 [[supported-databases]]
 ==== Supported Databases
 
-While scipamato before version 0.5.0 has supported two databases (H2 and
+While SciPaMaTo before version 0.5.0 has supported two databases (H2 and
 PostgreSQL), scipamato-0.5.0 and later only supports PostgreSQL.
 
 [[preparing-the-core-database]]
 ==== Preparing the database for the core application (required once)
 
-Note: Follow the instructions below if you have a postgresql database installed directly on your operating system (i.e. not running it in a docker container)
+Note: Follow the instructions below if you have a PostgreSQL database installed directly on your operating system (i.e. not running it in a docker container)
 
 * Install PostgreSQL and configure (I currently develop with version 11.3)
 * Create the database `scipamato`, the administrative user `scipamadmin` for the
@@ -154,16 +154,16 @@ GRANT ALL PRIVILEGES ON DATABASE scipamato to scipamadmin WITH GRANT OPTION;
 ----
 
 If you use a different username and/or password (and maybe you should!), you'll need
-to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunately it's redundant for developers):
+to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunately, it's redundant for developers):
 
 * `core/web/src/main/resources/application.properties` (used at runtime).
 You could also create your own `application.properties` in the same directory as the jar for that.
 * `core/persistence-jooq/src/main/resources/application.properties` (used for the gradle build)
 
 The Flyway scripts will create the operational user `scipamato` with a default password.
-Of course you can change that afterwards too and provide the changed password in your local `application.properties`
+Of course, you can change that later too and provide the changed password in your local `application.properties`
 
-NOTE: On the server, there's only one single `application.properties` file that overrides the two definitions in the core-web and core-persistence-jooq modules.
+NOTE: On the server, there is only one single file (`application.properties`) overriding the two definitions in the core-web and core-persistence-jooq modules.
 
 [[preparing-the-public-database]]
 ==== Preparing the database for the public application (required once)
@@ -185,14 +185,14 @@ CREATE USER scipamadminpub WITH CREATEROLE PASSWORD 'scipamadminpub';
 GRANT ALL PRIVILEGES ON DATABASE scipamato_public to scipamadminpub WITH GRANT OPTION;
 ----
 
-If you use a different username and/or password (and maybe you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunately it's redundant):
+If you use a different username and/or password (and maybe you should!), you'll need to override the property `flyway.user` and/or `flyway.password` defined in two places (unfortunately, it's redundant):
 
 * `public/web/src/main/resources/application.properties` (used at runtime).
 You could also create your own `application.properties` in the same directory as the jar for that.
 * `public/persistence-jooq/src/main/resources/application.properties` (used for the gradle build)
 
 The Flyway scripts will create the operational user `scipamatopub` with a default password.
-Of course you can change that afterwards too and provide the changed password in your local `application.properties`.
+Of course, you can change that later too, and provide the changed password in your local `application.properties`.
 
 [[building-the-jar]]
 === Building the jar
@@ -281,7 +281,7 @@ gradlew test
 ==== Running database tests via gradle
 
 The database test requires some stable sample data to run the test against.
-We therefore need a dedicated database which is pre-filled with some test specific reference data.
+We, therefore, need a dedicated database that is pre-filled with some test specific reference data.
 
 [source,bash]
 ----
@@ -323,9 +323,9 @@ To run all tests for both core and public (including wicket page/panel tests and
 gradlew check
 ----
 
-This will only succeed if you have created all four databases (core and public, each normal database and for integration tests).
+This will only succeed if you have created all four databases (core and public, each normal database, and for integration tests).
 
-If you want to stick with unit tests (requiring only one database for core and public for jOOQ to generate the type safe classes),
+If you want to stick with unit tests (requiring only one database for core and public for jOOQ to generate the type-safe classes),
 you can run:
 
 [source,bash]
