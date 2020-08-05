@@ -56,8 +56,10 @@ Certain properties are implementation-specific, i.e. specific to the customer si
 
 scipamato.cms-url-search-page:: The URL of the page of the customer's CMS that has the SciPaMaTo-Public search page in an iframe.
 scipamato.cms-url-new-study-page:: The URL of the page of the customer's CMS that has the SciPaMaTo-Public new-studies page in an iframe.
-scipamato.commercial-font-present:: If this property is set to true, SciPaMaTo-Public expects the commercial font MetaOT to be on the classpath. The respective CSS classes are included. If set to false, the CSS for the fonts will be ignored.
-scipamato.navbar-visible-by-default:: In case of a customer CMS showing SciPaMaTo-Public in an iframe, we do not show the Navbar by default (can be overridden with the page parameter `showNavbar=true` in the URL).
+scipamato.commercial-font-present:: If this property `true`, SciPaMaTo-Public expects the commercial font MetaOT to be on the classpath.
+The git repository includes the respective CSS classes but not the fonts. If set to false, the CSS for the fonts will be ignored.
+scipamato.navbar-visible-by-default:: In case of a customer CMS showing SciPaMaTo-Public in an iframe,
+we do not show the Navbar by default (can be overridden with the page parameter `showNavbar=true` in the URL).
 
 [[web-server-settings]]
 == Web Server Settings
@@ -97,9 +99,8 @@ the password for the application to connect to the core database (default: scipa
 
 spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadminpub').
 spring.flyway.password:: Password for above user (default: 'scipamadminpub')
-spring.flyway.clean-disabled:: If this setting is set to true, Flyway refuses to
-clear the database, even if called to do so. Definitely should be set to `true`
-in production environments.
+spring.flyway.clean-disabled:: If this setting is `true`, Flyway refuses to
+clear the database, even if called to do so. Definitely should be set to `true` in production environments.
 
 [[development-properties]]
 == Development properties
@@ -110,9 +111,9 @@ scipamato.less-used-over-css:: Development option that dynamically works with th
 [[example-application-properties]]
 == Example application properties
 
-The following example provides the default values (except the database
-profile!). There's no need to use this specific version. But you can use it as a
-template to change specific values to configure your preferred choices.
+The following example provides the default values (except the database profile!).
+There's no need to use this specific version.
+You can use it as a template to change specific values to configure your preferred choices.
 
 [source,properties]
 ----
@@ -155,7 +156,7 @@ scipamato.cms-url-new-study-page=https://customer-cms:8443/scipamato-new-studies
 # Port exposing the application, i.e. 8081 -> http://localhost:8081/
 server.port=8081
 # Session Timeout
-server.servlet.session.timeout:1800s
+server.servlet.session.timeout=1800s
 
 #
 # Actuator settings - see http://www.baeldung.com/spring-boot-actuators

@@ -29,9 +29,9 @@ The {pagelink}QuickStart[Quick-Start Guide] provides minimal instructions to get
 === Guides to SciPaMaTo-Core
 
 * Entering new papers in {pagelink}Entering-Papers[Entering Papers]
-* Listing Papers with simple filtering capability is described in
+* Find information on listing Papers with simple filtering capability in
 {pagelink}Filtering-Papers[Filtering Papers]
-* Searching for papers is described in {pagelink}Searches[Searches]
+* Find information on searching for papers in {pagelink}Searches[Searches]
 * All about {pagelink}Newsletters[Newsletters]
 * Reference data maintenance and Synchronizing/Pushing data from core to public: {pagelink}ReferenceData[Reference Data]
 

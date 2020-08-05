@@ -77,10 +77,12 @@ Gradle downloads all dependencies, builds the project, runs the flyway migration
 [[quick-start-data-transfer]]
 == Data-Transfer (optional and not part of the open-source project)
 
-I created a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files that were previously exported from the legacy application that was replaced by SciPaMaTo at SwissTPH.
+I created a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files
+that were previously exported from the legacy application that was replaced by SciPaMaTo at SwissTPH.
 The maven build compiles a jar file that imports the exported and processed data into SciPaMaTo-Core.
 
-Put this jar file into a directory, together with an application.properties file that has the correct JDBC-url, user name, and password, etc. configured for SciPaMaTo-Core
+Put this jar file into a directory, together with an application.properties file
+that has the correct JDBC-url, user name, and password, etc. configured for SciPaMaTo-Core.
 
 [source,ini]
 .application.properties

@@ -44,7 +44,7 @@ SciPaMaTo-Core is the main application, SciPaMaTo-Public the public facade of da
 The project is a multi-module project consisting of the three basic groups of modules (or projects, as they are called in the gradle world):
 
 * SciPaMaTo-Core modules comprising the core system that is used internally by the main users feeding the system with data.
-The Java part of the core application is processed into an executable spring boot jar.
+The build process processes the Java/Kotlin part of the core application into an executable spring boot jar.
 * SciPaMaTo-Public modules comprising the public face of the application which is used from anonymous users on the web to query the application for papers.
 SciPaMaTo-Public is also processed into an executable spring boot jar.
 * SciPaMaTo-Common modules with common code used in both the core and the public applications.
@@ -89,7 +89,7 @@ web:: Web application. Currently also ties all modules together.
 == Build and run
 
 Run `gradlew assemble` in the `implementation/scipamato` directory.
-It will traverse through all modules and build the executable artifacts within
+It will traverse through all modules and build the executable artifacts within:
 
 * `implementation/scipamato/core/web/build/libs/core-web-${version}.jar` and
 * `implementation/scipamato/public/web/build/libs/public-web-${version}.jar`
@@ -312,7 +312,7 @@ GRANT ALL PRIVILEGES ON DATABASE scipamato_it to scipamadmin WITH GRANT OPTION;
 GRANT ALL PRIVILEGES ON DATABASE scipamato_public_it to scipamadminpub WITH GRANT OPTION;
 ----
 
-The project is configured to always run the Flyway migrations and the jOOQ model generation.
+The project is configured to always run the Flyway migrations, and the jOOQ model generation.
 
 ===== Running the tests
 
@@ -366,4 +366,4 @@ gradlew flywayClean
 
 SciPaMaTo is running on https://travis-ci.com/ursjoss/scipamato[Travis-CI].
 
-Static Code Analysis is done in https://sonarcloud.io/projects[SonarCloud].
+Static Code Analysis is offered in https://sonarcloud.io/projects[SonarCloud].

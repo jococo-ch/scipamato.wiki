@@ -23,7 +23,8 @@ The Menu `Reference Data` offers the infrastructure for maintaining three differ
 * Codes
 * Code Classes
 
-In addition, it lets you access the Synchronization tool, that lets you synchronize core and reference data from SciPaMaTo-Core into Public.
+In addition, it offers you access to the Synchronization tool,
+that lets you synchronize core and reference data from SciPaMaTo-Core into SciPaMaTo-Public.
 
 
 [[keywords]]
@@ -32,7 +33,7 @@ In addition, it lets you access the Synchronization tool, that lets you synchron
 `keywords` help the users of SciPaMaTo-Public search the papers.
 Each paper contains the relevant keywords in the `Methods` field -- in the _main_ language.
 
-The list of keywords is maintained in SciPaMaTo-Core and synchronized into SciPaMaTo-Public.
+You can maintain the list of keywords in SciPaMaTo-Core and synchronize them into SciPaMaTo-Public upon request.
 SciPaMaTo-Public offers those keywords in a drop-down-list, translated into the language of the browser locale (if supported).
 SciPaMaTo-Public will search the `methods` fields for the selected keywords.
 
@@ -49,7 +50,7 @@ Clicking the translations will open the editor:
 
 image::refdata_keyword_editor.png[Keyword Editor]
 
-You can add or remove translations but you should always maintain translations in all supported languages.
+You can add or remove translations, but you should always maintain translations in all supported languages.
 
 You can leave the override blank if the translation in the main language is matching the words in the methods field.
 
@@ -59,11 +60,11 @@ You can leave the override blank if the translation in the main language is matc
 
 image::refdata_code_list.png[Code List]
 
-Codes are organized in code classes.
-The code list always shows you codes of only one code class.
+Codes are grouped into code classes.
+The code list always shows you codes of one single code class.
 You can select the code class to show from the select box.
 
-Search all translations from the translation filter or the comments from the comments filter.
+Search all translations from the translation filter -- or comments from the comments filter.
 
 You can create new codes using the `New Code` button.
 
@@ -74,7 +75,7 @@ image::refdata_code_editor.png[Code List]
 Enter the code and select the code class.
 Note that the numeric first part of the code must match the id of the code class -- e.g. you cannot assign code 2F to code class 3.
 Add a sort index. It must be unique per code class.
-`Internal` codes are _not_ synchronized to SciPaMaTo-Public.
+SciPaMaTo-Core ignores `internal` codes when synchronizing to SciPaMaTo-Public.
 
 Enter a translation for each supported language.
 Comments are optional and can be left blank.
@@ -103,9 +104,13 @@ Don't forget to save any changes using the `save` button.
 
 The main users of SciPaMaTo-Core maintain the data in SciPaMaTo-Core, which is only accessible through a VPN or in the internal network. A separate application SciPaMaTo-Public exposes parts of papers eligible for public access over the internet. SciPaMaTo-Public maintains its data in a dedicated database. Potentially both the application and the database may be running on a dedicated server, e.g. in a DMZ. SciPaMaTo-Public has no access or knowledge of SciPaMaTo-Core at all, thus limiting potential damage in case of a security breach.
 
-SciPaMaTo-Core, on the other hand, offers the functionality of pushing (parts of) papers eligible for public access into the public database. The synchronization is implemented as a spring-batch module.
+SciPaMaTo-Core, on the other hand, offers the functionality of pushing (parts of) papers eligible for public access into the public database.
+The synchronization is implemented as a spring-batch module.
 
-It is planned that Papers maintained in SciPaMaTo-Core go through a workflow with different states. The synchronization will only pick up papers in a particular state and push them into SciPaMaTo-Public. Currently, the workflow is not implemented yet, so all papers are eligible for being sent to SciPaMaTo-Public. However, only a selected subset of fields is synchronized into SciPaMaTo-Public.
+In a future user story, we may implement a workflow for Papers with different states a paper transitions through.
+The synchronization would only pick up papers in a particular state and push only those into SciPaMaTo-Public.
+We have not yet implemented this workflow, so all papers are eligible for being sent to SciPaMaTo-Public.
+However, only a selected subset of fields synchronizes into SciPaMaTo-Public.
 
 
 
@@ -120,11 +125,12 @@ SciPaMaTo opens a new page with a single button `Synchronize`. If you click it, 
 
 === The synchronized items
 
-The following data is synchronized from SciPaMaTo-Core to SciPaMaTo-Public:
+The synchronization process considers the following fields when pushing from SciPaMaTo-Core to SciPaMaTo-Public:
 
 Languages::
 The maintained languages in the database (used for Code, Code Class, Keyword translations).
-This includes the information about which is the main language, e.g. which Keyword translation is used for actually searching the database.
+This includes the information about which is the main language,
+e.g. which Keyword translation is used for actually searching the database.
 All languages in the core database are synchronized to SciPaMaTo-Public.
 
 New Study Page Links::
@@ -142,7 +148,7 @@ All non-internal Codes in the core database are synchronized to SciPaMaTo-Public
 Papers::
 The studies/papers in the database.
 Papers are only synchronized if they have at least one Code assigned.
-Certain Codes are aggregated.
+SciPaMaTo aggregates certain codes before transferring them into SciPaMaTo-Public.
 
 Newsletters::
 The Newsletter Issues for newsletters with status `Published`.

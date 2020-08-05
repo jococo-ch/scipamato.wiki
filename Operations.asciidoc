@@ -124,7 +124,7 @@ sync.target.datasource.password=scipamadminpub
 sync.batch.datasource.username=scipamadmin
 sync.batch.datasource.password=scipamadmin
 ----
-Other configuration options are described in the {pagelink}Configuration-Core[Configuration-Core] Page 
+You can find other configuration options in the {pagelink}Configuration-Core[Configuration-Core] Page
 +
 * run the application in order to kick off the DB Flyway migration:
 

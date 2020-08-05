@@ -18,7 +18,7 @@ endif::[]
 == The Search Order
 
 A _search order_ allows you to define a more complex search definition. You can
-review the retrieved results, optionally exclude some of the results, and store
+review the retrieved results, optionally exclude papers from the result list, and store
 the entire search definition for later usage. It has a few basic properties:
 
 * an optional name, allowing you to label the search result.
@@ -26,24 +26,24 @@ the entire search definition for later usage. It has a few basic properties:
 users as well. A search lacking the global flag is visible to you only.
 
 NOTE: You can view, edit, and save your own global searches. You can also view
-and even edit global searches of other users, but you cannot save them. Thus
-your changes are not permanent in case of global searches of other users.
+and even edit global searches of other users, but you cannot save them.
+Thus, your changes are not permanent in case of global searches of other users.
 
-The _search order_ is made up of one or more _search conditions_.
+The _search order_ can contain several _search conditions_.
 Every search condition consists of one or more _search terms_.
 
 image:search_order.png[The Search Order]
 
-The search order is saved automatically -- first when you create a new search
+SciPaMaTo saves the search order automatically -- first when you create a new search
 order with the `New Search` button, later when you change individual parts. You
 can reload it at any later time. You can also delete saved search orders, which
 will remove them from the database permanently.
 
 If a paper is to be included in the search results, it must match at least one
 of the search conditions. In order to match the search condition, it must match
-_all_ search terms of the search condition. In other words, all search terms are
-applied with a logical _AND_ while the different search conditions are applied
-with a logical _OR_. An example further down illustrates this in a more
+_all_ search terms of the search condition. In other words, the search combines all
+search _terms_ with a logical _AND_. On the other hand, it combines different search
+_conditions_ with a logical _OR_. An example further down illustrates this in a more
 practical context.
 
 [[add-a-new-search-order]]
@@ -88,7 +88,7 @@ on the particular row in the search result table.
 image:excluding_search_results.png[Excluding papers]
 
 If you want to see the papers you have excluded from a search -- or want to
-re-include one or more, you can check the checkbox `Show exclusions`
+re-include one or more, you can check the checkbox `Show exclusions`.
 
 image:excluding_search_results_showing_exclusions.png[Change to showing exclusions]
 
@@ -155,7 +155,7 @@ Is empty:: `=""` or `""` -- field has no content (null or empty) (aka. "has no")
 ==== Audit fields (fields `Created` and `Last Modified`)
 
 The two fields indicate who initially created the paper and who did the last
-change. The screen displaying a paper both lists the username and also the
+change. The screen displaying a paper both lists the username and the
 time-stamp in each field:
 
 image:created_lastmod.png[Created/Last Modified fields]
@@ -163,13 +163,13 @@ image:created_lastmod.png[Created/Last Modified fields]
 For either field, you can search _who_ was responsible for the action (i.e. who
 created the paper entry or who modified it last) or _when_ that happened.
 
-* To filter papers by _who_ created it, simply enter part or the full user name
+* To filter papers by _who_ created it, simply enter a fragment of or the full user name
 into the search field. (Note that depending on your setup, the user name may
 consist of initials only)
 * To filter papers by the timestamp of creation or modification, you can use
 the syntax as indicated below.
 
-The screenshot illustrates a search by creator and also a search by
+The screenshot illustrates a search by creator combined with a search by
 modification time:
 
 image:created_lastmod_search_1.png[Search by creator and by modification time stamp]
@@ -195,12 +195,12 @@ LESS THAN OR EQUAL match:: `<="2017-02-01 10:00:52"` or `<=2017-02-01`
 LESS THAN match:: `<"2017-02-01 10:00:52"` or `<2017-02-01` (equivalent to
 `<"2017-02-01 00:00:00"`)
 RANGE match:: `="2017-12-01 01:02:03"-"2017-12-02 14:15:16"` (you can omit
-the equals sign `=` and also the quotes). If you leave out the time part, the
-begin date will be the start of the day, the end date the end of the day, i.e.
+the equals sign `=` and/or the quotes). If you leave out the time part,
+the begin date will be the start of the day, the end date the end of the day, i.e.
 `"2017-12-01"-"2017-12-02"` is equivalent to
 `="2017-12-01 00:00:00"-"2017-12-02 23:59:59"`.
 
-You can also combine the search by the user and the time, e.g.
+You can also combine the search by user and time, e.g.
 
 image:created_lastmod_search_2.png[Combining searching by creator and created timestamp]
 
@@ -209,12 +209,12 @@ image:created_lastmod_search_2.png[Combining searching by creator and created ti
 
 Please note upfront:
 
-* All searches are case insensitive. This means you will find 'Turner' if you
+* All searches are case-insensitive. I.e. you will find 'Turner' if you
 search for `turner` or even `tUrNeR`.
 * You can invert a search by pre-pending a minus/dash in front of the search
 term. This will result in a _NOT_ condition, see explanations below.
 
-The different search modes are illustrated with a search in the field `author`:
+Let's illustrate the different search modes with a search in the field `author`:
 
 Equals:: `"turner mc."` (or `="turner mc."`) will
 return any paper where the author field entirely matches the string 'turner mc.',
@@ -229,10 +229,10 @@ Beckermann BS, Samet, JM.
 ** Cohen A, Turner MC.
 ** Footurnerbar M.
 
-Does not contain:: `-turner` will exclude any paper that contains
-turner, wherever the string appears in the field.
+Does not contain:: `-turner` will exclude any paper containing
+'turner', wherever the string appears in the field.
 
-Does not equal:: `-"turner mc."` will list any paper that is not written by turner _alone_.
+Does not equal:: `-"turner mc."` will list any paper not written by 'turner' _alone_.
 
 Starting with some string:: `turner*` (or `"turner*"`). The field has to start
 with the string 'turner' and may continue with anything (or nothing) beyond it.
@@ -251,18 +251,16 @@ the specified string 'turner' and can (but must not) have something before.
 ** Does not match 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA
 3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
 
-Not ending with some string:: `-*turner` (or `-"*turner"`) -- cannot end with
-'turner'
+Not ending with some string:: `-*turner` (or `-"*turner"`) -- cannot end with 'turner'
 Has content:: `>""` -- the field cannot be empty, i.e. must have some content.
 Is empty:: `=""` -- field has no content (null or empty) (aka. "has no")
 Regex:: `s/regex/` -- returns papers matching the regex. A very powerful way of
 specifying complex search conditions. TODO To be explained in more detail.
-Negative regex:: `-s/regex/` -- excludes papers matching the regex. TODO explain
-later
+Negative regex:: `-s/regex/` -- excludes papers matching the regex.
 
 If you combine several search terms in the _same field_ (without quotes),
-the search term is split into separate tokens, all of which have to match
-simultaneously.
+the search engine splits the search term into separate tokens,
+all of which have to match simultaneously.
 
 E.g. if you add the search term `turner -cohen` to the author fields, you would
 get all papers written by Turner _without_ Cohen (as a co-author). You could
@@ -285,14 +283,15 @@ image:search_codes.png[]
 [[adding-multiple-search-conditions]]
 === Adding multiple search conditions
 
-Multiple search conditions are combined into an OR condition. As an example:
+SciPaMaTo combines multiple search conditions using a logical _OR_ condition.
+As an example:
 
 * Search order Example with
 * search condition 1: publicationYear: `2014`
 * search condition 2: goals: `Landnutzungsmodell -CAC`
 
-The search will return any paper that was published in 2014 and in addition any
-paper with the term 'landnutzungsmodell' in the goals field, but only if the
+The search will return any paper published in 2014, and in addition any
+paper with the term 'landnutzungsmodell' in the goals field -- but only if the
 term 'CAC' is not present in the same field -- regardless of the publication
 year.
 
@@ -314,10 +313,10 @@ condition.
 condition. A new page opens that lets you place your search terms.
 +
 image:example_01_add_sc.png[]
-.  Add 'brain' into the methods field
+.  Add 'brain' into the methods field.
 +
 image:example_02_sc1a_brain.png[]
-.  Add 'significant' into the result field
+.  Add 'significant' into the result field.
 +
 image:example_02_sc1b_sign.png[]
 .  Hit the button 'Search' which will close the page and refer back to the
@@ -362,17 +361,16 @@ NOTE: the icons displayed for `previous` and `next` are borrowed from
 the metaphor of a CD player, jumping to the previous or next song.
 
 If you click on the button `previous`, SciPaMaTo will leave the current paper
-and navigate back to the previous item in the result list: author Strak with Id
-38.
+and navigate back to the previous item in the result list: author 'Strak' with Id 38.
 
 image:navigation_03_previous.png[Previous paper with id 38]
 
 If you reach the first item, the `previous` button will be rendered disabled, as
 is the `next` button once you reach the last item in the result list.
 
-NOTE: Currently there is a known issue with saving and also navigating between
-the result items: SciPaMaTo loses track of where (on which field) the focus was
-prior to saving or navigating to other papers. It will always be the first tab
+IMPORTANT: There is a known limitation with navigating between result items:
+SciPaMaTo loses track of where (on which field) the focus was
+prior navigating to other papers. It will always be the first tab
 (`Population, Goals, Methods`) which is shown after the save or navigation step.
 
 [[back-to-the-search]]
@@ -414,5 +412,5 @@ image::newsletter_association_filter.png[Newsletter icons with newsletter in pro
 - Clicking the `+` icon associates the paper with the current newsletter.
 - Clicking the open envelope removes the association of the paper with the current newsletter.
 
-Hence you can add and/or remove papers from the current newsletter from this view as it suits your purposes.
+Hence, you can add and/or remove papers from the current newsletter from this view as it suits your purposes.
 You can also do this from the Paper Edit Page or from the Paper filter page.

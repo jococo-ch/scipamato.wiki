@@ -19,7 +19,7 @@ endif::[]
 
 image:public_simple_search.png[Simple Search Tab of the Public Paper Search]
 
-The default search is a `Simple Search`, sitting on the first tab and allows to filter papers by:
+The default search is a `Simple Search`, sitting on the first tab and allows filtering papers by:
 
 Keyword:: Finds papers with the specified search term(s) in the `Methods` field.
 
@@ -27,27 +27,38 @@ Title:: Finds papers with the specified search term(s) in the `Title` field.
 
 Author(s)::  Finds papers with the specified search term(s) in the `Authors` field.
 
-Publication Year (exact/range):: Limits the papers by `Publication Year`. If you specify `Pub. Year` but leave out `Pub. Year (until)`, only papers with the exact publication year as specified in the `Pub. Year` field will be shown.
-Specifying both fields finds papers in the entire range (including the two specified years), i.e. `Pub. Year = 2016`, `Pub. Year (until) = 2018` will provide papers published within the years 2016, 2017, and 2018. If you only specify `Pub. Year (until)`, you will get papers published in that year or before.
+Publication Year (exact/range):: Limits the papers by `Publication Year`.
+If you specify `Pub. Year` but leave out `Pub. Year (until)`,
+only papers with the exact publication year as specified in the `Pub. Year` field will be shown.
+Specifying both fields finds papers in the entire range (including the two specified years),
+i.e. `Pub. Year = 2016`, `Pub. Year (until) = 2018` will provide papers published within the years 2016, 2017, and 2018.
+If you only specify `Pub. Year (until)`, you will get papers published in that year or before.
 
-Keywords:: As opposed to the free-text keyword search just above, you can also select one or more predefined keyword(s) from the drop-down list.
-The keyword list is presented in the language as specified by your browser locale (if it is supported).
+Keywords:: As opposed to the free-text keyword search just above,
+you can also select one or more predefined keyword(s) from the drop-down list.
+The application presents the keyword list in the language as specified by your browser locale (if it is supported).
 The search will be conducted in SciPaMaTo's main language.
 
-Study Design:: Filters the papers based on the study design: `Experimental Studies`, `Epidemiological Studies`, or `Overview/Methodology`.
+Study Design:: Filters the papers based on the study design:
+`Experimental Studies`, `Epidemiological Studies`, or `Overview/Methodology`.
 
 Population:: Filters the papers based on the study population: `Children` or `Adults`.
 
 Some additional information regarding searches in text fields (keywords, author(s), title):
 
-* Spaces are interpreted to separate individual words that are combined with AND (in any order).
-* If your search term contains spaces itself, you need to put the entire term into double-quotes. To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
-* You cannot combine quoted and unquoted terms -- if you use quotes in one field, use it for all search terms, even if they do not contain spaces.
+* Use spaces to separate individual words that are effectively combined with AND (in any order).
+* If your search term contains spaces itself, you need to put the entire term into double-quotes.
+  To search e.g. for Albert Einstein, in the author fields typically found as `Einstein A`, you have to use `"Einstein A"`.
+* You cannot combine quoted and unquoted terms -- if you use quotes in one field,
+  use it for all search terms, even if they do not contain spaces.
 * Text searches are case-insensitive.
-* Search terms do not respect word boundaries, however. If you search for `Entzündung`, you will also find papers that contain the word `Lungenentzündung`.
-* All search conditions are currently combined as `AND` conditions, i. e. all conditions must be met -- including the code selections.
+* Search terms do not respect word boundaries, however.
+  If you search for `Entzündung`, you will also find papers that contain the word `Lungenentzündung`.
+* All search conditions are currently combined as `AND` conditions,
+  i.e. all conditions must be met -- including the code selections.
 
-Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
+Clicking `Query` will find the papers matching your criteria.
+Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
 
 [[extended-search]]
 == Extended Search
@@ -56,17 +67,20 @@ On the second tab `Extended Search`, SciPaMaTo-Public presents additional filter
 
 image:public_extended_search.png[Additional Filter Options of the Extended Search]
 
-In addition to the filter capabilities of the simple search, there are additional eight Code Classes with a number of Codes in each class you can use for filtering the papers:
+In addition to the filter capabilities of the simple search,
+there are additional eight Code Classes with a number of Codes in each class you can use for filtering the papers:
 
 CodeClass 1: Exposure Agent:: Classification of the studies based on the various exposure agents. 
 
 CodeClass 2: Region:: Europe or Other Countries
 
-CodeClass 3: Study Population:: An extended categorization of the two categories in the `Population` filter field already described in the simple search.
+CodeClass 3: Study Population:: An extended categorization of the two categories
+in the `Population` filter field already described in the simple search.
 
 CodeClass 4: Health Outcome:: Offers filtering by health impact.
 
-CodeClass 5: Study Design:: An extended categorization of the three categories in the `Study Design` field already described in the simple search.
+CodeClass 5: Study Design:: An extended categorization of the three categories in the `Study Design` field
+already described in the simple search.
 
 CodeClass 6: Species:: Filtering by affected species.
 
@@ -76,13 +90,13 @@ CodeClass 8: Setting:: Limit the study by setting.
 
 If you specify more than one code within one CodeClass, all selected codes must be present in the same study (`AND` condition).
 
-Clicking `Query` will find the papers matching your criteria. Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
+Clicking `Query` will find the papers matching your criteria.
+Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
 
 [[details-screen]]
 == Details Screen
 
-If you click on the study title of a paper in the result list, the paper is opened in a detail view panel.
-
+If you click on the study title of a paper in the result list, the tool opens the  paper in a detail view panel.
 
 image:public_details.png[Paper Detail View]
 
@@ -90,11 +104,14 @@ You have four navigation options:
 
 Back:: Return to the search overview page to refine your search.
 
-Go to the previous paper:: Unless you are already on the first paper in the result list, you can jump to the previous paper in the list (without having to go back to the result list first).
+Go to the previous paper:: Unless you are already on the first paper in the result list,
+you can jump to the previous paper in the list (without having to go back to the result list first).
 
-Go to the next paper:: Unless you are already on the last paper in the result list, you can jump to the next paper in the list (without having to go back to the result list).
+Go to the next paper:: Unless you are already on the last paper in the result list,
+you can jump to the next paper in the list (without having to go back to the result list).
 
-Pubmed (Abstract):: If you click this button, SciPaMaTo-Public will open the Pubmed-Page displaying the abstract for the current paper in a new browser tab.
+Pubmed (Abstract):: If you click this button,
+SciPaMaTo-Public will open the Pubmed-Page displaying the abstract for the current paper in a new browser tab.
 
 NOTE: the icons displayed for `previous` and `next` are borrowed from
 the metaphor of a CD player, jumping to the previous or next song.      
@@ -102,11 +119,13 @@ the metaphor of a CD player, jumping to the previous or next song.
 [[direct-access-to-details-via-number]]
 == Direct Access to Detail Screen via Number
 
-There is no filter option to filter a paper by its unique number. However, you can directly access a particular paper's detail page using the following URL in your browser:
+There is no filter option to filter a paper by its unique number.
+However, you can directly access a particular paper's detail page using the following URL in your browser:
 
 https://${servername}:${port}/paper/number/${number}
 
-Replace `${servername}`, `${port}` with the respective values of your instance of SciPaMaTo. Replace `${number}` with the particular unique number of the paper.
+Replace `${servername}`, `${port}` with the respective values of your instance of SciPaMaTo.
+Replace `${number}` with the particular unique number of the paper.
 
 Example: To enter the detail screen of paper 5678 on a SciPaMaTo-instance running on localhost:8443, the URL would be:
 

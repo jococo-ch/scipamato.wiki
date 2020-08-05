@@ -123,7 +123,7 @@ sort indicator for Title is on the very far right.
 [[newsletter-association]]
 == Newsletter Association
 
-In the column on the right, you can see icons indicating newsletter associations.
+In the column on the right in the result table, you can see icons indicating newsletter associations.
 A closed envelope indicates a paper has been associated with a newsletter issue.
 Hovering over the icon reveals the actual issue number.
 

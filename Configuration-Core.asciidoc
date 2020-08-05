@@ -36,8 +36,8 @@ interface (default: `de` (German), currently also supported `en` (English))
 scipamato.paper-number-minimum-to-be-recycled:: The lowest number SciPaMaTo
 will consider for new papers (in case of gaps). I.e. any number below the
 defined value would not be recycled in case of gaps. Set this in order to either
-create a gap by using a higher number than the currently highest assigned
-number. Or to prevent SciPaMaTo from filling gaps in a lower range and only
+create a gap by using a higher number than the highest currently assigned number.
+Or to prevent SciPaMaTo from filling gaps in a lower range and only
 recycle free numbers in the high ranges.
 scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries in a multi-select box above which the action box (buttons for 'select all/none') is presented (if configured). Default: 4.
 scipamato.pubmed-api-key:: The api_key used for accessing PubMed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
@@ -53,7 +53,7 @@ application. SciPaMaTo can use the themes provided by
 http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
 options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
 sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
-purge_grace_time_in_minutes:: Setting for the data synchronization from SciPaMaTo-Core to SciPaMaTo-Public. The synchronization process will touch a timestamp (column `last_synched` in the synchronized tables) of any record that is synchronized from core to public. Any record that has not been touched within X minutes (default: 30) will be deleted in SciPaMaTo-Public after the synchronization.
+purge_grace_time_in_minutes:: Setting for the data synchronization from SciPaMaTo-Core to SciPaMaTo-Public. The synchronization process will touch a timestamp (column `last_synched` in the synchronized tables) of any record synchronized from core to public. Any record not touched within X minutes (default: 30) will be deleted in SciPaMaTo-Public after the synchronization.
 
 [[web-server-settings]]
 == Web Server Settings
@@ -62,9 +62,9 @@ server.port:: defines the port the application server listens on (default:
 8080)
 server.servlet.session.timeout:: The session timeout for the web server (default: 3600s)
 spring.servlet.multipart.max-file-size:: The maximum file size for a single
-attachment (default: 10MB)
+attachment (default: 10 MB)
 spring.servlet.multipart.max-request-size:: Max request size (for all files
-combined) (default: 10MB)
+combined) (default: 10 MB)
 
 [[logging]]
 == Logging
@@ -77,42 +77,54 @@ ch.difty.*)
 [[database]]
 == Database
 
-The core application needs both the connection information for the core database and the public database. The latter is required for pushing data from the core to the public database (synchronization).
+The core application needs both the connection information for the core database and the public database.
+It requires the latter for pushing data from the core to the public database (synchronization).
 
-The application uses user/password and JDBC connection string starting with `sync.source` both for working purely within SciPaMaTo-Core, but also for reading core data during the synchronization.
+The application uses user/password and JDBC connection string
+starting with `sync.source` both for working purely within SciPaMaTo-Core,
+but also for reading core data during the synchronization.
 
-Spring-batch uses user/password and JDBC connection string starting with  `sync.target` for writing into the public application (the user needs permissions select, insert, update and delete in the respective public tables).
+Spring-batch uses user/password and JDBC connection string
+starting with `sync.target` for writing into the public application
+(the user needs permissions select, insert, update and delete in the respective public tables).
 
-Spring-batch further uses user/password and JDBC connection string starting with `sync.batch` to store the meta-information about the synchronization steps and jobs in the SciPaMaTo-Core table.
+Spring-batch further uses user/password and JDBC connection string
+starting with `sync.batch` to store the meta-information about the synchronization steps
+and jobs in the SciPaMaTo-Core table.
 
 db.schema:: the database schema (default: public)
 
 sync.source.datasource.jdbc-url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato)
-sync.source.datasource.username:: the user name for the application to connect to the core database (default: scipamato). Needs read writes for the synchronized tables in the core database.
+sync.source.datasource.username:: the user name for the application to connect to the core database (default: scipamato).
+Needs read-only permissions for the synchronized tables in the core database.
 sync.source.datasource.password:: the password for the application to connect to the core database (default: scipamato)
 
 sync.target.datasource.jdbc-url:: the jdbc connection string for the pulibc database (default: jdbc:postgresql://localhost:5432/scipamato_public)
-sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub). Needs write access to the synchronized tables in the public database.
+sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub).
+Needs write access to the synchronized tables in the public database.
 sync.target.datasource.password:: the password for the core application for pushing the data into the public database (default: scipamadminpub)
 
-sync.batch.datasource.jdbc-url:: the JDBC connection string for the application for the administration of the data synchronization process from core to public (spring-batch meta-tables) (default:  inherits the setting from sync.source.datasource.jdbc-url)
-sync.batch.datasource.username:: user to maintain the spring batch metatables (default: 'scipamadmin'). Needs write-access to the batch metadata tables. Initially needs rights to create the batch metadata tables.
+sync.batch.datasource.jdbc-url:: the JDBC connection string for the application for the administration of the data synchronization process
+from core to public (spring-batch meta-tables) (default: inherits the setting from sync.source.datasource.jdbc-url)
+sync.batch.datasource.username:: user to maintain the spring batch metatables (default: 'scipamadmin').
+Needs write-access to the batch metadata tables. Initially needs rights to create the batch metadata tables.
 sync.batch.datasource.password:: password for above user (default: 'scipamadmin')
 
 [[database-migration]]
 == Database Migration
 
-spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadmin').
+spring.flyway.user:: The user name used by Flyway to perform the migrations.
+Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadmin').
 spring.flyway.password:: Password for above user (default: 'scipamadmin')
-spring.flyway.clean-disabled:: If this setting is set to true, Flyway refuses to
-clear the database, even if called to do so. Definitely should be set to `true`
-in production environments.
+spring.flyway.clean-disabled:: If this setting is `true`, Flyway refuses to
+clear the database, even if called to do so.
+Definitely should be set to `true` in production environments.
 
 [[example-application-properties]]
 == Example application properties
 
 The following example provides the default values (except the database
-profile!). There's no need to use this specific version. But you can use it as a
+profile!). There's no need to use this specific version. You can use it as a
 template to change specific values to configure your preferred choices.
 
 [source,properties]
