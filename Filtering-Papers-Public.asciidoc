@@ -23,9 +23,9 @@ The default search is a `Simple Search`, sitting on the first tab and allows fil
 
 Keyword:: Finds papers with the specified search term(s) in the `Methods` field.
 
-Title:: Finds papers with the specified search term(s) in the `Title` field.
-
 Author(s)::  Finds papers with the specified search term(s) in the `Authors` field.
+
+Title:: Finds papers with the specified search term(s) in the `Title` field.
 
 Publication Year (exact/range):: Limits the papers by `Publication Year`.
 If you specify `Pub. Year` but leave out `Pub. Year (until)`,
