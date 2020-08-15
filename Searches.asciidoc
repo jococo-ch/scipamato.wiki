@@ -371,7 +371,7 @@ is the `next` button once you reach the last item in the result list.
 IMPORTANT: There is a known limitation with navigating between result items:
 SciPaMaTo loses track of where (on which field) the focus was
 prior navigating to other papers. It will always be the first tab
-(`Goals, Population, Methods`) which is shown after the save or navigation step.
+(`Goals, Population, and Methods`) which is shown after the save or navigation step.
 
 [[back-to-the-search]]
 === Back to the search
