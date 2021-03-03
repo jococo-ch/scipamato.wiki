@@ -154,7 +154,8 @@ Note that here, you can only select topics that have existed before.
 Hence, you cannot define new topics from within the paper entry page.
 To do that, see the next section.
 
-[[Maintaing the Newsletter Topic list]]
+[[maintaining-newsletter-topic-list]]
+=== Maintaining the Newsletter Topic list
 
 Menu `Newsletters` -> Newsletter Topics.
 
@@ -170,3 +171,17 @@ image::newsletter_topic_edit_page.png[Newsletter Topic Edit Page]
 
 NOTE: You can only delete a topic, if no newsletter issue still references it.
 If so, you first need to un-associate the topic from the affected newsletter issues before you can delete the topic.
+
+[[publishing-a-newsletter]]
+=== Publishing a Newsletter
+
+If your current newsletter in status `In Progress` is finished and ready for publishing,
+you first need to set its status to `Published`.
+
+Then you need to synchronize the data from SciPaMaTo-Core to SciPaMaTo-Public
+(see {pagelink}ReferenceData#ref-data-synchronization[Reference Data Synchronization]).
+
+After successful synchronization, the New Study list page displays the newest newsletter
+on its main page - and moves the previous one into the archive list.
+
+As en example, see https://www.swisstph.ch/de/projects/ludok/neue-studien/[New Studies in LUDOK].
