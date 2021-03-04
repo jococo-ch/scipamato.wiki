@@ -26,6 +26,7 @@ image::newstudy_page.png[New Studies]
   older newsletter issue instead.
 * Clicking the link in the author reference of a particular study opens that study in the detail view.
 
+TIP:: The maximum number of archived newsletters that are visible on this page is configurable. It defaults to 14 newsletters.
 
 [[detail-page]]
 == The paper detail page
