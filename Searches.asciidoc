@@ -280,6 +280,17 @@ entries by typing part of the name/codes and then hit enter to select/deselect.
 
 image:search_codes.png[]
 
+[[special-search-options-attachments]]
+==== Special Search Options: Attachments
+
+The Attachment tab gives you the option to search for papers that _have_ an attachment
+ - or have none - or limits the results to papers that have an attachment with the name
+partially matching the string you enter. If you specify a name, it is implied that
+we want to search for papers that do have an attachment).
+
+image::search_attachments.png[]
+
+
 [[adding-multiple-search-conditions]]
 === Adding multiple search conditions
 
