@@ -2,6 +2,7 @@
 = Searches
 Urs Joss <urs.joss@gmx.ch>
 :toc:
+:toclevels: 4
 :sectnums:
 :imagesdir: ./Searches
 :pagelink: link:https://github.com/ursjoss/scipamato/wiki/
