@@ -101,7 +101,8 @@ image:excluding_search_results_showing_exclusions2.png[Show exclusions]
 [IMPORTANT]
 ====
 Typically, searching in one field only searches that field exclusively.
-There is one important exception though:
+There are two important exceptions though:
+
 Searching the field `methods` searches in all the following fields:
 
 * Methods
@@ -112,6 +113,13 @@ Searching the field `methods` searches in all the following fields:
 * Exposure Assessment
 * Statistical Method
 * Confounders
+
+Searching the field `population` searches in all the following fields:
+
+* Population
+* Place/Country
+* Participants
+* Study Duration
 ====
 
 
