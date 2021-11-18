@@ -106,7 +106,7 @@ Searching the field `methods` searches in all the following fields:
 
 * Methods
 * Study Design
-* Place/Country (study name)
+* Place/Country
 * Outcome
 * Pollutant
 * Exposure Assessment

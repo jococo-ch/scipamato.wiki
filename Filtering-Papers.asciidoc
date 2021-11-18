@@ -53,7 +53,7 @@ The fields searched are the following:
 
 * Methods
 * Study Design
-* Place/Country (study name)
+* Place/Country
 * Outcome
 * Pollutant
 * Exposure Assessment
