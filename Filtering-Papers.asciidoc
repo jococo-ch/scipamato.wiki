@@ -53,7 +53,7 @@ The fields searched are the following:
 
 * Methods
 * Study Design
-* Place/Country
+* Place/Country (also searched in <<population-search>>)
 * Outcome
 * Pollutant
 * Exposure Assessment
@@ -61,6 +61,18 @@ The fields searched are the following:
 * Confounders
 
 image:paper_list_filter_method.png[Fields searched with method search]
+
+[[population-search]]
+=== Population Search
+
+The fields searched are the following:
+
+* Population
+* Place/Country (also searched in <<method-search>>)
+* Participants
+* Study Duration
+
+image:paper_list_filter_population.png[Fields searched with population search]
 
 [[authors-search]]
 === Authors Search
@@ -95,9 +107,6 @@ applied to all other fields, i.e.
 * Location
 * Title
 * Goals
-* Population
-* Participants
-* Study Duration
 * Results
 * Exposure (Range)
 * Effect Estimate/Results
