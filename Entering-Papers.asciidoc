@@ -299,6 +299,11 @@ There are some fields that should be present which cannot be populated from the 
 The next time you open the paper, you should explicitly save the paper to have SciPaMaTo validate your paper
 and highlight mandatory fields that have not yet been provided.
 
+IMPORTANT: The author string is slightly processed.
+If the import finds greek capital letters, it will replace them with the regular latin letters with the same visual experience.
+E.g. the greek capital letter "Alpha" (see https://www.codetable.net/decimal/913[here]) is replaced
+with a regular "A" (see https://www.codetable.net/decimal/65[here]).
+
 [[the-procedure]]
 === The Procedure
 
