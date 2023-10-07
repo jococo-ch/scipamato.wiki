@@ -36,7 +36,7 @@ In order to work with the project, execute the following steps:
 
 Ensure that the following preconditions are met:
 
-- Java 11 is installed
+- Java 17 is installed
 - git is installed
 - Your computer has internet access
 - docker is installed and the docker daemon is running
