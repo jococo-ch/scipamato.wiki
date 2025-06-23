@@ -405,9 +405,18 @@ image:navigation_04_back.png[Jumping back to the search]
 === Excluding a paper from the search
 
 If you want to exclude the current paper from the current search, click the
-`exclude` button:
+`exclude` button, either in the paper detail panel:
 
-image:navigation_05_exclude.png[Excluding the current paper from the search]
+image:navigation_05_exclude.png[Excluding the current paper from the search in the paper panel]
+
+or alternatively in the search result page:
+
+image:navigation_06_exclude.png[Excluding the current paper from the search in the result panel]
+
+[NOTE]
+---
+The name of a search order that has excluded papers contains an exclamation mark as an indicator.
+---
 
 [[newsletter-association]]
 == Newsletter Association
