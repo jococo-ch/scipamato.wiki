@@ -413,10 +413,7 @@ or alternatively in the search result page:
 
 image:navigation_06_exclude.png[Excluding the current paper from the search in the result panel]
 
-[NOTE]
----
-The name of a search order that has excluded papers contains an exclamation mark as an indicator.
----
+NOTE: The name of a search order that has excluded papers contains an exclamation mark as an indicator.
 
 [[newsletter-association]]
 == Newsletter Association
