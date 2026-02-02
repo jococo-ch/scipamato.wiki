@@ -66,7 +66,7 @@ Build the project.
 ./gradlew assemble
 ----
 
-Gradle downloads all dependencies, builds the project, runs the flyway migrations on the PostgreSQL database started in a docker container.
+Gradle downloads all dependencies, builds the project, runs the Flyway migrations on the PostgreSQL database started in a docker container.
 
 [source,bash]
 .Optionally run all tests including integration tests

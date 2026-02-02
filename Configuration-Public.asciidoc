@@ -268,7 +268,7 @@ server.use-forward-headers:: set to `true`.
 
 Set the following property:
 
-scipamato.ridirect-from-port:: If you set this property to e.g. `8081`, you will be redirected from http://...:8081 to https://...:8443.
+scipamato.redirect-from-port:: If you set this property to e.g. `8081`, you will be redirected from http://...:8081 to https://...:8443.
 
 [[example]]
 ==== Example

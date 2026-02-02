@@ -97,7 +97,7 @@ later too.
 [[initialize-the-application]]
 == Initialize the application
 
-[[initializte-the-core-application]]
+[[initialize-the-core-application]]
 === Initialize the core application
 
 * Create a target directory for the application (e.g. `/opt/scipamato_core`)
@@ -131,7 +131,7 @@ You can find other configuration options in the {pagelink}Configuration-Core[Con
 `./core-web.jar`
 
 
-[[initializte-the-public-application]]
+[[initialize-the-public-application]]
 === Initialize the public application
 
 * Create a target directory for the application (e.g. `/opt/scipamato_public`)
@@ -159,7 +159,7 @@ spring.flyway.user=scipamadminpub
 spring.flyway.password=scipamadminpub
 ----
 +
-Other configuration options are described in the {pagelink}Configuration-Public[Configuration Public] Page 
+Other configuration options are described in the {pagelink}Configuration-Public[Configuration-Public] Page 
 +
 * run the application in order to kick off the DB Flyway migration:
 
@@ -205,25 +205,25 @@ Access the application through the web browser, e.g. on `http://localhost:8081/`
 * configuration management (e.g. ansible)
 * ...
 
-It is a simple step to install a spring boot app like SciPaMaTo as a Linux service (systemd or the older sysvinit). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
+It is a simple step to install a Spring Boot app like SciPaMaTo as a Linux service (systemd or the older sysvinit). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
 
-For more general information on how to run a spring-boot application, refer to
+For more general information on how to run a Spring Boot application, refer to
 https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html[Spring
 Boot Documentation].
 
 [[monitoring]]
 === Monitoring
 
-The spring boot project offers out of the box a number of
+The Spring Boot project offers out of the box a number of
 https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready[features]
-for operative purposes, it e.g. exports valuable information through it's
+for operative purposes, it e.g. exports valuable information through its
 https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#production-ready-endpoints[actuator
 endpoints].
 
 A simple dashboard providing good insight is
-https://github.com/codecentric/spring-boot-admin[spring boot admin]. SciPaMaTo
+https://github.com/codecentric/spring-boot-admin[Spring Boot Admin]. SciPaMaTo
 already contains the dependency on `spring-boot-admin-starter-client` and
-only lacks the configuration to activate the registration in spring boot admin.
+only lacks the configuration to activate the registration in Spring Boot Admin.
 
 You need to provide the respective configuration parameters to SciPaMaTo
 (through start parameters, environment variables or a local
@@ -256,8 +256,8 @@ It is advised to enable actuator security. However, this requires that SciPaMaTo
 is accessible through `https` instead of `http`, so spring boot admin can
 securely access the end-points through https.
 
-I have tried this setup with a self signed certificate but did not quite manage
-to get it running. I suspect it's because of the certificate, but did not follow
+I have tried this setup with a self-signed certificate but did not quite manage
+to get it running. I suspect it's because of the certificate but did not follow
 up yet. Configuration so far:
 
 [source,properties]
@@ -273,7 +273,7 @@ spring.boot.admin.client.metadata.user.password=${pw_for_sba} # <1>
 <1> In addition to the placeholders already described in the previous section, you
 need to specify `${username_for_sba}` and `${pw_for_sba}`, credentials that are
 part of the admin role that may access the actuator endpoints. Those will be
-passed on to spring batch admin. The latter will use those credentials to
+passed on to Spring Batch Admin. The latter will use those credentials to
 retrieve the relevant information from SciPaMaTo.
 
 Resources for enabling https:

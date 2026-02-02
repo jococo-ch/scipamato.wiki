@@ -80,7 +80,7 @@ Use the normal filtering and searching functionality from SciPaMaTo-Core to iden
 Use the Newsletter Icon to trigger or cancel the association.
 
 
-[[vieweing-editing-newsletters]]
+[[viewing-editing-newsletters]]
 === Viewing or Editing Newsletters
 
 The Newsletter List Page (Menu `Newsletters` -> `Newsletters`), you can click on the `Issue` (e.g. '2018/10')
@@ -148,7 +148,7 @@ image::newsletter_topic_headline.png[Paper Entry Page -> Newsletter Topic and He
 Selecting a newsletter topic that has not yet been associated with a particular newsletter issue will add it, also in the sort panel.
 Removing (the last instance) of a topic from a newsletter will remove it from the sort panel too.
 
-NOTE: A paper-to-newsletter association will not be synchronized to SciPaMaTo-Public if the topic has not been selected (even if the status of the newsletter issue is 'Published⁾.
+NOTE: A paper-to-newsletter association will not be synchronized to SciPaMaTo-Public if the topic has not been selected (even if the status of the newsletter issue is 'Published').
 
 Note that here, you can only select topics that have existed before.
 Hence, you cannot define new topics from within the paper entry page.
@@ -169,7 +169,7 @@ You can modify the translations (don't forget to save) or delete the topic with 
 
 image::newsletter_topic_edit_page.png[Newsletter Topic Edit Page]
 
-NOTE: You can only delete a topic, if no newsletter issue still references it.
+NOTE: You can only delete a topic if no newsletter issue still references it.
 If so, you first need to un-associate the topic from the affected newsletter issues before you can delete the topic.
 
 [[publishing-a-newsletter]]
@@ -184,4 +184,4 @@ Then you need to synchronize the data from SciPaMaTo-Core to SciPaMaTo-Public
 After successful synchronization, the New Study list page displays the newest newsletter
 on its main page - and moves the previous one into the archive list.
 
-As en example, see https://www.swisstph.ch/de/projects/ludok/neue-studien/[New Studies in LUDOK].
+As an example, see https://www.swisstph.ch/de/projects/ludok/neue-studien/[New Studies in LUDOK].

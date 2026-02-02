@@ -43,7 +43,7 @@ scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of 
 scipamato.pubmed-api-key:: The api_key used for accessing PubMed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
 scipamato.ris-exporter::
 Specifies the flavor for the RIS file export for exporting studies into a RIS file format to be imported into other citation managers
-(see https://en.wikipedia.org/wiki/RIS_(file_format)[WikiPedia])
+(see https://en.wikipedia.org/wiki/RIS_(file_format)[Wikipedia])
 Currently supports values `DEFAULT` and `DISTILLERSR` (defaults to, well, `DEFAULT`)
 scipamato.cms-url-search-page::
 The first part of the URL to access the paper summary when adding `paper/number/1234`.
@@ -99,7 +99,7 @@ sync.source.datasource.username:: the user name for the application to connect t
 Needs read-only permissions for the synchronized tables in the core database.
 sync.source.datasource.password:: the password for the application to connect to the core database (default: scipamato)
 
-sync.target.datasource.jdbc-url:: the jdbc connection string for the pulibc database (default: jdbc:postgresql://localhost:5432/scipamato_public)
+sync.target.datasource.jdbc-url:: the jdbc connection string for the public database (default: jdbc:postgresql://localhost:5432/scipamato_public)
 sync.target.datasource.username:: the username for the core application for pushing the data into the public database (default: scipamadminpub).
 Needs write access to the synchronized tables in the public database.
 sync.target.datasource.password:: the password for the core application for pushing the data into the public database (default: scipamadminpub)

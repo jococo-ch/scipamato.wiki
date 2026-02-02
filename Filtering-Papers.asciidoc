@@ -94,7 +94,7 @@ year or later.
 * Pub. Year (until) Limit the list of papers to those issued in the specified
 year or before
 
-If you enter a value in both fields, you are limiting the list of papers to
+If you enter a value in both fields, you limit the list of papers to
 those issued in or between the two specified years.
 
 [[all-other-fields]]
@@ -142,7 +142,7 @@ You cannot add or remove associations but only view existing ones.
 image::newsletter_association_filter_notinprogress.png[Newsletter icons with not newsletter in progress]
 
 If there is a newsletter in status `In Progress`, the view changes.
-In addition to the closed envelope -- now indicating an association with an older newsletter` -- we now also have two more icons:
+In addition to the closed envelope -- now indicating an association with an older newsletter -- we now also have two more icons:
 
 - a paper associated with the current (i.e. status `In progress`) newsletter shows an open envelope.
 - any paper with no association with any newsletter offers a `+` icon

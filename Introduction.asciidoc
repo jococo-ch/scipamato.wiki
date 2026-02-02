@@ -44,7 +44,7 @@ via http://blog.apps.npr.org/pym.js/[pym.js].
 SciPaMaTo-Core currently has no explicit language switch but interprets the language settings of your browser.
 
 The user interface currently implements the languages English and German.
-It is planned to also support french, but the user interface labels have not yet been translated.
+It is planned to also support French, but the user interface labels have not yet been translated.
 
 SciPaMaTo-Public has an explicit language switch allowing the CMS that contains the application to specify the language.
 

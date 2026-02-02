@@ -88,8 +88,7 @@ SciPaMaTo will access PubMed through its API (Application Programming
 Interface, see https://www.ncbi.nlm.nih.gov/home/develop/api/[PubMed]),
 access the article with the specified PMID and walk through all relevant fields.
 If the respective field in SciPaMaTo is empty or contains the respective 'n.a.'
-value, SciPaMaTo fills the Pubmed value into the corresponding SciPaMaTo
-field.
+value, SciPaMaTo fills the PubMed value into the corresponding SciPaMaTo field.
 
 image:entering_paper_pmid_pubmed_sync_02.png[Synchronized from PubMed]
 
@@ -111,7 +110,7 @@ imported values from PubMed
 It cannot be retrieved from PubMed.
 Please make sure to enter the relevant content manually.
 
-If one of the fields synchronized from PubMed already contains a value (different from it's 'n.a.' value),
+If one of the fields synchronized from PubMed already contains a value (different from its 'n.a.' value),
 SciPaMaTo will not update the field.
 It will only compare it against the respective PubMed value
 and report any differences -- except for the field `original abstract`,
@@ -300,8 +299,8 @@ The next time you open the paper, you should explicitly save the paper to have S
 and highlight mandatory fields that have not yet been provided.
 
 IMPORTANT: The author string is slightly processed.
-If the import finds greek capital letters, it will replace them with the regular latin letters with the same visual experience.
-E.g. the greek capital letter "Alpha" (see https://www.codetable.net/decimal/913[here]) is replaced
+If the import finds Greek capital letters, it will replace them with the regular Latin letters with the same visual experience.
+E.g. the Greek capital letter "Alpha" (see https://www.codetable.net/decimal/913[here]) is replaced
 with a regular "A" (see https://www.codetable.net/decimal/65[here]).
 
 [[the-procedure]]
@@ -352,18 +351,18 @@ image:pubmed_import_multiple.png[Importing multiple papers via XML import from P
 [[Ahead-of-print-papers]]
 === Ahead-of-print Papers
 
-Pubmed offers some papers before their official release.
+PubMed offers some papers before their official release.
 SciPaMaTo attaches the term `[Epub ahead of print]` to the end of the `Location` field upon the import.
 
 image:ahead_of_print_1.png[Ahead of print paper]
 
-If you later update the paper from the Paper Entry Page (clicking the Pubmed button) once the paper has been published,
+If you later update the paper from the Paper Entry Page (clicking the PubMed button) once the paper has been published,
 SciPaMaTo updates the relevant fields directly (i.e. without indicating differences) --
 but only if the paper meets all the following criteria:
 
 - The first author field is identical (checking case-insensitively)
 - The `title` field is identical (checking case-insensitively)
-- The `Location` field starts with the same journal (First characters up to the first period) and ends with ` [Epub ahead of print]` (both case-insensitively).
+- The `Location` field starts with the same journal (first characters up to the first period) and ends with ` [Epub ahead of print]` (both case-insensitively).
 
 image:ahead_of_print_2.png[Conditions for an update of a former ahead of print paper]
 
