@@ -5,7 +5,7 @@ Urs Joss <urs.joss@gmx.ch>
 :toclevels: 4
 :sectnums:
 :imagesdir: ./Searches
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
 :icons: font
 ifdef::env-github[]
 :tip-caption: :bulb:

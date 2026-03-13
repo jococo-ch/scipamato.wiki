@@ -2,7 +2,7 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
 :imagesdir: ./Developer-Information
 :icons: font
 ifdef::env-github[]
@@ -364,6 +364,6 @@ gradlew flywayClean
 [[continuous-integration]]
 == Continuous integration
 
-SciPaMaTo is running on https://travis-ci.com/ursjoss/scipamato[Travis-CI].
+SciPaMaTo is running on https://github.com/jococo-ch/scipamato/actions[Github Actions].
 
 Static Code Analysis is offered in https://sonarcloud.io/projects[SonarCloud].

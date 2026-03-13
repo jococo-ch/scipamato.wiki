@@ -1,6 +1,6 @@
 = SciPaMaTo Wiki
 Urs Joss <urs.joss@gmx.ch>
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
 :toc:
 :sectnums:
 :imagesdir: ./pics

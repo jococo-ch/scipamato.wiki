@@ -2,7 +2,7 @@
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
 :imagesdir: ./pics
 :icons: font
 ifdef::env-github[]
@@ -48,7 +48,7 @@ Consult the internet on how to accomplish the installations for your operating s
 
 [source,bash]
 ----
-git clone https://github.com/ursjoss/scipamato.git
+git clone https://github.com/jococo-ch/scipamato.git
 ----
 
 [[quick-start-build]]

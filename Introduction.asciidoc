@@ -4,7 +4,7 @@ Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
 :imagesdir: ./Introduction
-:pagelink: link:https://github.com/ursjoss/scipamato/wiki/
+:pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
 :icons: font
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -92,10 +92,10 @@ Preferences:: Profile and User Management -- with a number of sub-menu items:
 
 The menu entries on the right-hand side offer information and additional functionality:
 
-Help:: Points to the https://github.com/ursjoss/scipamato/wiki[Github Wiki Page]
+Help:: Points to the https://github.com/jococo-ch/scipamato/wiki[Github Wiki Page]
 
 Version number:: Tells you what version of the application you're actually running.
-The link points to the https://github.com/ursjoss/scipamato/blob/main/CHANGELOG.adoc[Changelog] document in the Github project.
+The link points to the https://github.com/jococo-ch/scipamato/blob/main/CHANGELOG.adoc[Changelog] document in the Github project.
 
 Logout:: Invalidates your user's session.
 
