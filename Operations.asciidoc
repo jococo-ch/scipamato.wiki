@@ -17,7 +17,7 @@ endif::[]
 [[initialize-the-database]]
 == Initialize the database
 
-* Make sure you have a running installation of PostgreSQL (I use 15.4) - make
+* Make sure you have a running installation of PostgreSQL (I use 17.4) - make
 sure it has UTF8 encoding (default on Linux, in case of windows, see
 https://gist.github.com/ffmike/877447[here]).
 
