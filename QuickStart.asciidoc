@@ -97,7 +97,7 @@ that has the correct JDBC-url, user name, and password, etc. configured for SciP
 #
 ###########################
 
-logging.file=log/migration.log
+logging.file.name=log/migration.log
 logging.level.root=INFO
 
 #

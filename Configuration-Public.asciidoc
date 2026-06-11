@@ -81,7 +81,7 @@ info.app.description:: Description exposed in the actuator (default: 'Scientific
 [[logging]]
 == Logging
 
-logging.file:: location of your log file (default: log/scipamato.log)
+logging.file.name:: location of your log file (default: log/scipamato.log)
 logging.level.root:: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 logging.level.ch.difty:: log level for specific package (here e.g.
 ch.difty.*)
@@ -177,7 +177,7 @@ info.app.description=Scientific Paper Management Tools - Public
 #
 ###########################
 
-logging.file=log/scipamato.log
+logging.file.name=log/scipamato.log
 logging.level.root=INFO
 
 
