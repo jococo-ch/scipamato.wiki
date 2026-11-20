@@ -260,7 +260,7 @@ you should be redirected to https on port 8443.
 
 Set the following property:
 
-server.use-forward-headers:: set to `true`.
+server.request.header.forwarded.strategy:: set to `web-server`.
 
 
 [[redirect-from-other-port]]
@@ -291,5 +291,5 @@ security.require-ssl=true
 scipamato.redirect-from-port=8081
 
 # Allow accessing through proxy
-server.use-forward-headers=true
+server.request.header.forwarded.strategy=web-server
 ----
