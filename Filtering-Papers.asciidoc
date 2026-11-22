@@ -129,6 +129,15 @@ image:sort_indicator.png[The sort indicator in the result list]
 The fourth sort indicator in the screenshot above belongs to _Year_ while the
 sort indicator for Title is on the very far right.
 
+[[jumping-to-a-page]]
+== Jumping to a page
+
+If the result spans more than one page, the navigation above the result table
+offers a field `Page` to the right of the page links. Enter a page number and
+hit `Enter` to show that page directly. A number below 1 shows the first page,
+a number beyond the last page shows the last page. The same applies to the
+result table on the `Search` page.
+
 [[newsletter-association]]
 == Newsletter Association
 
