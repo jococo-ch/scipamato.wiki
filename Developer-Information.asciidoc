@@ -280,85 +280,31 @@ gradlew test
 [[running-db-tests-via-gradle]]
 ==== Running database tests via gradle
 
-The database test requires some stable sample data to run the test against.
-We, therefore, need a dedicated database that is pre-filled with some test specific reference data.
+The integration tests run against PostgreSQL in a docker container started by https://www.testcontainers.org/[Testcontainers].
+No local database needs to be prepared or cleared.
+Flyway migrates the container with the regular migrations;
+the persistence modules add test specific sample data via the migrations in `src/integration-test/resources/db/migration`.
 
 [source,bash]
 ----
 gradlew integrationTest
 ----
 
-or
-
-[source,bash]
-----
-gradlew check
-----
-
-===== Preparation of the databases (once only)
-
-** Create the test database as user `postgres`:
-+
-----
-createdb -E utf8 scipamato_it
-createdb -E utf8 scipamato_public_it
-----
-
-** Start the PostgreSQL interactive terminal `psql`
-+
-[source,sql]
-----
-GRANT ALL PRIVILEGES ON DATABASE scipamato_it to scipamadmin WITH GRANT OPTION;
-GRANT ALL PRIVILEGES ON DATABASE scipamato_public_it to scipamadminpub WITH GRANT OPTION;
-----
-
-The project is configured to always run the Flyway migrations, and the jOOQ model generation.
-
 ===== Running the tests
 
-To run all tests for both core and public (including wicket page/panel tests and integrationTests):
+To run all tests for both core and public (including wicket page/panel tests and integration tests):
 
 [source,bash]
 ----
 gradlew check
 ----
 
-This will only succeed if you have created all four databases (core and public, each normal database, and for integration tests).
-
-If you want to stick with unit tests (requiring only one database for core and public for jOOQ to generate the type-safe classes),
-you can run:
+If you want to stick with unit tests, you can run:
 
 [source,bash]
 ----
 gradlew test
 ----
-
-[[clearing-the-test-database]]
-==== Clearing the test databases
-
-In order to clear the test databases, do the following:
-
-|===
-| Clearing SciPaMaTo-Core |Clearing SciPaMaTo-Public|Clearing both Core and Public
-
-a|
-[source,bash]
-----
-gradlew :core-web:flywayClean
-----
-
-a|
-[source,bash]
-----
-gradlew :public-web:flywayClean
-----
-
-a|
-[source,bash]
-----
-gradlew flywayClean
-----
-|===
 
 
 [[continuous-integration]]
