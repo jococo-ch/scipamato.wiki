@@ -270,6 +270,61 @@ There are two ways how to upload documents:
 In either case, the upload will _not_ start automatically.
 You need to click `Start upload` to trigger the actual upload(s).
 
+[[importing-papers-from-a-ris-file]]
+== Importing Papers from a RIS File
+
+Users with the role `User` or `Admin` find the import in the menu `Papers` under `Import RIS`.
+
+* Choose the RIS file.
+The file must be UTF-8 encoded.
+* Choose where SciPaMaTo takes the PubMed ID (`PMID`) from:
+** `nowhere`: the papers are imported without PMID.
+** `AN`: the accession number, used by some reference managers for the PMID.
+** `ID`: the reference ID, where the RIS export of SciPaMaTo writes the PMID.
+* Click `Analyse` to check the file without saving anything.
+* Click `Import` to save the importable records as new papers.
+The chosen file stays selected after `Analyse`, so you can import it right away.
+
+A message counts the records of the file and how many of them are importable (`Analyse`)
+or were imported (`Import`) and how many were skipped.
+
+SciPaMaTo lists every record of the file with
+
+* the lines of the record in the file,
+* the title,
+* the status: `importable`, `saved as` with the number of the new paper (a link to the paper),
+or skipped because the record has no title, no authors or is a duplicate (see below),
+* the findings, e.g. an unknown tag, a value that was truncated or dropped as invalid (DOI, PMID),
+or a missing or invalid publication year or periodical that is replaced by the placeholder (`1500`, `n.a.`).
+
+Each imported paper gets the next free number, the goals `n.a.`
+and in the field `intern` a first line naming the time of the import, the file and the lines of the record,
+e.g. `RIS import 2026-12-16 10:15, file export.ris, lines 22–58`.
+Searching `intern` for `RIS import` finds the imported papers.
+RIS tags SciPaMaTo cannot assign to a field follow on the next lines of `intern`.
+
+SciPaMaTo skips a record as duplicate, on `Analyse` and on `Import` alike, if
+
+* an earlier importable record of the same file has the same PMID, DOI or exported number (see last point);
+the status names the lines of that record,
+* its PMID or DOI is already assigned to papers;
+the status names the numbers of these papers, each a link to the paper,
+* it comes from the RIS export of this SciPaMaTo (the tag `DB` equals the brand of the installation, property `scipamato.brand`)
+and a paper with the number in the tag `M1` exists.
+
+If a record is a duplicate in several ways, the status names the first one in the order above.
+
+A record with the same first author, publication year and title as an existing paper or an earlier record of the file
+is not skipped, but gets the finding `possible duplicate of` with the number of the paper (a link)
+or the lines of the earlier record.
+Titles are compared in lower case and by their letters and digits only.
+Check such a record before importing it.
+
+WARNING: A record without PMID, DOI and SciPaMaTo number is not skipped as duplicate:
+importing the same file again creates such papers again, marked only as possible duplicates.
+Papers cannot be deleted in SciPaMaTo.
+Use `Analyse` first.
+
 [[importing-papers-from-pubmed]]
 == Importing Papers from PubMed
 
