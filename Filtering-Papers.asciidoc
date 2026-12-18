@@ -135,8 +135,9 @@ sort indicator for Title is on the very far right.
 If the result spans more than one page, the navigation above the result table
 offers a field `Page` to the right of the page links. Enter a page number and
 hit `Enter` to show that page directly. A number below 1 shows the first page,
-a number beyond the last page shows the last page. The same applies to the
-result table on the `Search` page.
+a number beyond the last page shows the last page. The field is cleared after
+the jump; the highlighted page link shows the current page. The same applies
+to the result table on the `Search` page.
 
 [[newsletter-association]]
 == Newsletter Association
