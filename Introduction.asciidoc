@@ -22,11 +22,6 @@ SciPaMaTo comprises two dedicated applications, each with its own database:
 SciPaMaTo-Core:: The main users of SciPaMaTo work with the core module.
 It serves to enter scientific papers, import from PubMed, and to attach PDFs to papers.
 It further offers refined searching and filtering capabilities and offers some PDF exports.
-There will be a basic workflow for papers to differentiate between papers that:
-+
-* have only been imported/entered with a minimal set of fields
-* were entered in full detail, including PDFs, keywords, codes, etc.
-* were selected for inclusion in newsletters.
 +
 SciPaMaTo-Core is typically not publicly accessible.
 
@@ -68,10 +63,12 @@ You can change passwords, create new users, or manage existing users in the User
 
 The menu entries on the left-hand side offer the core functionality of SciPaMaTo:
 
-Papers:: Paper related topics -- with two sub-menu items:
+Papers:: Paper related topics -- with three sub-menu items:
  - `Papers`: Listing papers (including simple filtering capabilities);
-    entering or importing new papers; providing PDF reports.
+    entering new papers; providing PDF reports.
  - `Search`: Complex search capabilities
+ - `Import RIS`: (only for users with the role User or Admin)
+    Importing papers from a RIS file.
 
 Newsletters:: Newsletter related topics -- with two sub-menu items:
  - `Newsletter`: Lists existing newsletter issues, allowing you to view or modify them and to create new ones.
@@ -90,9 +87,12 @@ Preferences:: Profile and User Management -- with a number of sub-menu items:
  - `Profile`: List and maintain your own profile.
  - `Change Password`: List your profile but only allow changing your own password.
 
+The menus `Newsletters`, `Reference Data` and `Preferences` are only shown to users with the role User or Admin.
+Users with the role Viewer only see `Papers` -> `Papers` and `Search`.
+
 The menu entries on the right-hand side offer information and additional functionality:
 
-Help:: Points to the https://github.com/jococo-ch/scipamato/wiki[Github Wiki Page]
+Help:: Points to the https://github.com/jococo-ch/scipamato/wiki[GitHub Wiki Page]
 
 Version number:: Tells you what version of the application you're actually running.
 The link points to the https://github.com/jococo-ch/scipamato/blob/main/CHANGELOG.adoc[Changelog] document in the Github project.
@@ -104,7 +104,7 @@ Logout:: Invalidates your user's session.
 == SciPaMaTo-Public
 
 SciPaMaTo-Public should be publicly accessible without authorization.
-It will make selected records from SciPaMaTo-Core available for public read-only access.
+It makes selected records from SciPaMaTo-Core available for public read-only access.
 You don't need to login simply to access the page.
 
 image:public_stub.png[First version of the public homepage]

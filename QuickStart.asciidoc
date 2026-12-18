@@ -3,7 +3,6 @@ Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
 :pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
-:imagesdir: ./pics
 :icons: font
 ifdef::env-github[]
 :tip-caption: :bulb:
@@ -78,7 +77,7 @@ Gradle downloads all dependencies, builds the project, runs the Flyway migration
 == Data-Transfer (optional and not part of the open-source project)
 
 I created a separate spring-boot/spring-batch project (not open-sourced) that processes CSV files
-that were previously exported from the legacy application that was replaced by SciPaMaTo at SwissTPH.
+that were previously exported from the legacy application that was replaced by SciPaMaTo at Swiss TPH.
 The maven build compiles a jar file that imports the exported and processed data into SciPaMaTo-Core.
 
 Put this jar file into a directory, together with an application.properties file
@@ -139,8 +138,8 @@ In order to run the application, you must point the application to a database.
 You can install and run a physically installed PostgreSQL database or do so in a docker container.
 Make sure your application.properties file points to the correct database.
 There is no out-of-the-box mechanism starting docker (as it is taken care of for generating classes from the database or for integration tests).
-
 ====
+
 There are a few possibilities to run a spring boot project such as SciPaMaTo.
 This guide describes only one of them involving gradle.
 
@@ -151,11 +150,10 @@ From the root directory in the git repository:
 
 [source,bash]
 ----
-cd implementation/scipamato/
 ./gradlew :core-web:bootRun
 ----
 
-Open the web browser and access https://localhost:8080/.
+Open the web browser and access http://localhost:8080/.
 You can log in with username/password `admin`/`admin`.
 
 [[quick-start-run-public]]
@@ -165,9 +163,8 @@ From the root directory in the git repository:
 
 [source,bash]
 ----
-cd implementation/scipamato/
 ./gradlew :public-web:bootRun
 ----
 
-Open the web browser and access https://localhost:8081/.
+Open the web browser and access http://localhost:8081/.
 No login is required for regular usage.

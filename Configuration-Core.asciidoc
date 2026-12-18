@@ -9,7 +9,7 @@ ifdef::env-github[]
 :tip-caption: :bulb:
 :note-caption: :information_source:
 :important-caption: :heavy_exclamation_mark:
-:caution-caption: :+1: fire:
+:caution-caption: :fire:
 :warning-caption: :warning:
 endif::[]
 
@@ -35,24 +35,34 @@ scipamato.default-localization:: The default localization for the user
 interface (default: `de` (German), currently also supported `en` (English))
 scipamato.paper-number-minimum-to-be-recycled:: The lowest number SciPaMaTo
 will consider for new papers (in case of gaps). I.e. any number below the
-defined value would not be recycled in case of gaps. Set this in order to either
-create a gap by using a higher number than the highest currently assigned number.
-Or to prevent SciPaMaTo from filling gaps in a lower range and only
-recycle free numbers in the high ranges.
+defined value would not be recycled in case of gaps. Set this either to create
+a gap, by using a number higher than the highest one currently assigned, or to
+prevent SciPaMaTo from filling gaps in a lower range so that it only recycles
+free numbers in the higher range (default: 8).
 scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries in a multi-select box above which the action box (buttons for 'select all/none') is presented (if configured). Default: 4.
 scipamato.pubmed-api-key:: The api_key used for accessing PubMed. See https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/
 scipamato.ris-exporter::
 Specifies the flavor for the RIS file export for exporting studies into a RIS file format to be imported into other citation managers
 (see https://en.wikipedia.org/wiki/RIS_(file_format)[Wikipedia])
-Currently supports values `DEFAULT` and `DISTILLERSR` (defaults to, well, `DEFAULT`)
+Currently supports values `DEFAULT` and `DISTILLERSR` (default: `DISTILLERSR`)
 scipamato.cms-url-search-page::
 The first part of the URL to access the paper summary when adding `paper/number/1234`.
 Will be added in RIS files as tag `L1`.
+scipamato.author-parser::
+The parser used to interpret the authors string of a paper.
+Currently only supports the value `PUBMED` (default: `PUBMED`)
+scipamato.pubmed-base-url::
+The base URL of PubMed; the PMID of a paper is appended to it to link to the paper in PubMed,
+e.g. in the PDF reports and in the RIS export (default: `https://www.ncbi.nlm.nih.gov/pubmed/`)
+scipamato.redirect-from-port::
+If set (e.g. to `8080`), an additional http connector on this port redirects to the port `server.port`,
+which is then expected to serve https (not set by default).
 wicket.external.agilecoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
-http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
-options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
-sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
+https://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
+options, e.g. brite, cosmo, cyborg, darkly, flatly, journal, litera, lumen, lux,
+materia, minty, morph, pulse, quartz, sandstone, simplex, sketchy, slate, solar,
+spacelab, superhero, united, vapor, yeti, zephyr.
 purge_grace_time_in_minutes:: Setting for the data synchronization from SciPaMaTo-Core to SciPaMaTo-Public. The synchronization process will touch a timestamp (column `last_synched` in the synchronized tables) of any record synchronized from core to public. Any record not touched within X minutes (default: 30) will be deleted in SciPaMaTo-Public after the synchronization.
 
 [[web-server-settings]]
@@ -90,13 +100,13 @@ starting with `sync.target` for writing into the public application
 
 Spring-batch further uses user/password and JDBC connection string
 starting with `sync.batch` to store the meta-information about the synchronization steps
-and jobs in the SciPaMaTo-Core table.
+and jobs in the SciPaMaTo-Core database.
 
 db.schema:: the database schema (default: public)
 
 sync.source.datasource.jdbc-url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato)
 sync.source.datasource.username:: the user name for the application to connect to the core database (default: scipamato).
-Needs read-only permissions for the synchronized tables in the core database.
+Needs read/write (CRUD) permissions on the tables and sequences of the core database.
 sync.source.datasource.password:: the password for the application to connect to the core database (default: scipamato)
 
 sync.target.datasource.jdbc-url:: the jdbc connection string for the public database (default: jdbc:postgresql://localhost:5432/scipamato_public)
@@ -113,11 +123,13 @@ sync.batch.datasource.password:: password for above user (default: 'scipamadmin'
 [[database-migration]]
 == Database Migration
 
+spring.flyway.url:: The JDBC connection string used by Flyway (default: inherits the setting from sync.batch.datasource.jdbc-url)
 spring.flyway.user:: The user name used by Flyway to perform the migrations.
-Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadmin').
-spring.flyway.password:: Password for above user (default: 'scipamadmin')
+Must have the permissions to create, modify, update, drop tables, sequences, and alter the data.
+(default: inherits the setting from sync.batch.datasource.username, i.e. 'scipamadmin').
+spring.flyway.password:: Password for above user (default: inherits the setting from sync.batch.datasource.password, i.e. 'scipamadmin')
 spring.flyway.clean-disabled:: If this setting is `true`, Flyway refuses to
-clear the database, even if called to do so.
+clear the database, even if called to do so (default: `false`).
 Definitely should be set to `true` in production environments.
 
 [[example-application-properties]]
@@ -139,17 +151,21 @@ scipamato.brand=SciPaMaTo
 # Default Localization [en, de]
 scipamato.default-localization=de
 # Lowest paper number that can be recycled in case of gaps
-scipamato.paper-number-minimum-to-be-recycled=30
+scipamato.paper-number-minimum-to-be-recycled=8
 # Threshold above which a multi-select-box may show the action box
 scipamato.multi-select-box-action-box-with-more-entries-than=4
 # The PubMed api_key
 scipamato.pubmed-api-key=xxx
 
 # Information required for RIS file export
-# RIS file flavour [DEFAULT, DISTILLERSR - defaults to DEFAULT]
-scipamato.ris-exporter=DEFAULT
-# base part of the URL that will be added into the RIS file as tag L1 (exclusive numbers/XXXX)
+# RIS file flavour [DEFAULT, DISTILLERSR - defaults to DISTILLERSR]
+scipamato.ris-exporter=DISTILLERSR
+# base part of the URL that will be added into the RIS file as tag L1 (without paper/number/XXXX)
 scipamato.cms-url-search-page=https://...
+# Author Parser [PUBMED]
+scipamato.author-parser=PUBMED
+# base URL of PubMed, the PMID is appended to it
+scipamato.pubmed-base-url=https://www.ncbi.nlm.nih.gov/pubmed/
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilecoders.bootstrap.theme=cerulean

@@ -18,7 +18,7 @@ endif::[]
 [[overview]]
 === Overview
 
-.  Select menu `Paper`
+.  Select menu `Papers` -> `Papers`.
 .  Click the button `New Paper`.
 +
 image::entering_papers_01_new.png[Initiating a new Paper]
@@ -29,14 +29,14 @@ fields that are guarded by the database to not have missing values.
 +
 image::entering_papers_01a_na.png[N.a. values in new papers]
 
-SciPaMaTo at this moment did not yet save the paper to the database --
+SciPaMaTo at this moment has not yet saved the paper to the database --
 but you can actively save it (using the save button),
 as all required fields have _some_ value. Hence, you can either click the button
 `Save` to save the paper or modify any additional field. The paper will be
 saved automatically.
 
 You can tell if the paper has been saved by looking at the fields `ID`,
-`Created`, `Last modified`. If they have values, the paper has been
+`Created`, `Last Modified`. If they have values, the paper has been
 saved at least once.
 
 * An unsaved paper:
@@ -51,9 +51,9 @@ image:entering_papers_02b_saved.png[Saved paper]
 === Required Fields
 
 The following fields are mandatory - you cannot save the paper before
-they have some valid value to all of them:
+all of them have a valid value:
 
-* Number (No.)
+* Number (`SciPaMaTo-No.`, prefixed with the brand of the installation)
 * Authors
 * First Author (is usually filled in automatically, but can be
 overridden)
@@ -79,7 +79,7 @@ Make sure you replace those dummy values with the real data.
 === Entering the paper
 
 The easiest way to start entering the real values is by importing from
-PubMed. All you need to do is supplying the `PMID` and hitting the
+PubMed. All you need to do is supply the `PMID` and hit the
 button `PubMed`.
 
 image:entering_paper_pmid_pubmed_sync_01.png[Supply PMID]
@@ -110,11 +110,15 @@ imported values from PubMed
 It cannot be retrieved from PubMed.
 Please make sure to enter the relevant content manually.
 
+IMPORTANT: The author string is slightly processed.
+If SciPaMaTo finds Greek capital letters in the authors from PubMed, it will replace them with the regular Latin letters with the same visual experience.
+E.g. the Greek capital letter "Alpha" (see https://www.codetable.net/decimal/913[here]) is replaced
+with a regular "A" (see https://www.codetable.net/decimal/65[here]).
+
 If one of the fields synchronized from PubMed already contains a value (different from its 'n.a.' value),
 SciPaMaTo will not update the field.
 It will only compare it against the respective PubMed value
-and report any differences -- except for the field `original abstract`,
-which may have subtle differences between PubMed and SciPaMaTo that are difficult to control.
+and report any differences, showing the PubMed value.
 
 After the import from PubMed continue to add the content of fields relevant to that paper.
 SciPaMaTo will save the paper after each change.
@@ -132,6 +136,30 @@ image:entering_papers_pubmed_synch_allequal.png[All compared fields match]
 coming from PubMed, SciPaMaTo lets you know the PubMed content:
 image:entering_papers_pubmed_synch_issues.png[Two compared fields differ]
 
+[[Ahead-of-print-papers]]
+==== Ahead-of-print Papers
+
+PubMed offers some papers before their official release.
+SciPaMaTo attaches the term `[Epub ahead of print]` to the end of the `Location` field when it retrieves such a paper from PubMed.
+
+image:ahead_of_print_1.png[Ahead of print paper]
+
+If you later update the paper from the Paper Entry Page (clicking the PubMed button) once the paper has been published,
+SciPaMaTo updates the relevant fields directly (i.e. without indicating differences) --
+but only if the paper meets all the following criteria:
+
+* The first author field is identical (checking case-insensitively)
+* The `title` field is identical (checking case-insensitively)
+* The `Location` field starts with the same journal (first characters up to the first period) and ends with ` [Epub ahead of print]` (both case-insensitively).
+
+image:ahead_of_print_2.png[Conditions for an update of a former ahead of print paper]
+
+If the paper meets those conditions, SciPaMaTo updates the relevant fields
+and informs you about the update of the ahead-of-print-paper.
+
+image:ahead_of_print_3.png[Former ahead-of-print-paper updated]
+
+NOTE: You still need to save the paper actively by clicking the `Save` button.
 
 [[validated-fields]]
 === Validated Fields
@@ -143,7 +171,7 @@ The validation includes the following fields:
 [[number]]
 ==== Number
 
-The number must be a positive numeric value which has not yet been assigned to another paper.
+The number must be a non-negative whole number which has not yet been assigned to another paper.
 SciPaMaTo will supply a yet unused number, but you're free to change it - as long as it meets the validation criteria.
 
 [[authors]]
@@ -154,6 +182,7 @@ The authors' field matches the authors from PubMed.
 * A single Author consists of the name plus the initials, separated by a
 space.
 * Multiple authors are separated by commas. Each must match the previous criterion.
+* Optionally, one collective author may follow, separated by a semicolon (`;`).
 * The last author must be followed by a period (`.`).
 
 image:entering_papers_03a_authors.png[Example for the Authors field]
@@ -173,14 +202,21 @@ https://www.crossref.org/blog/dois-and-matching-regular-expressions/
 
 * The DOI must start with `10.`
 * It continues with 4 to 9 digits
+* It continues with a slash (`/`)
 * It further continues with at least one character out of `-._;()/:`,
-capital letters or digits
+letters (upper or lower case) or digits
 
 image:entering_papers_03b_doi1.png[Example for the DOI field]
 
 We'll have to extend the validation if we run into problems with it.
 
 For further reference about DOI, see https://www.doi.org/.
+
+[[pmid-and-doi-uniqueness]]
+==== PMID and DOI
+
+The `PMID` and the `DOI` must not already be assigned to another paper.
+Otherwise, SciPaMaTo names the number of the paper that already has the value.
 
 [[deriving-the-first-author-from-authors]]
 === Deriving the First Author from Authors
@@ -199,7 +235,7 @@ image:entering_papers_04_first_author.png[Manually overriding the first author]
 
 On the third tab of the paper entry page, there are eight code
 categories providing different classes of codes. You can select one or
-more code within each code class.
+more codes within each code class.
 
 You can either use the mouse to select/unselect options (simply click to
 select, click again to unselect), or use your keyboard. The most
@@ -215,7 +251,8 @@ has the focus, you can simply start typing to reduce the options that
 are shown. You can type part of the name of an option, including the
 code itself.
 
-There are also buttons to select or unselect all choices in the combobox.
+Code classes with more than four codes (configurable) also show the
+buttons `All` and `None` to select or unselect all choices in the combobox.
 
 [[main-exposure-agent]]
 === Main Exposure Agent
@@ -234,17 +271,17 @@ image:entering_papers_05_main_code_cc1.png[Main Code of CodeClass 1]
 
 If there is a newsletter in status 'In Progress', you can associate the paper with the newsletter by
 clicking the `+` icon left to the save button.
-If the paper has already been associated with the current or a previous newsletter, the button is inactive.
-Hovering over it displays the newsletter issue associated with the paper.
+If the paper is already associated with a newsletter, the button shows an envelope instead.
 
-If it is an already finalized newsletter, SciPaMaTo informs you which one but prevents any action:
+If it is an already finalized newsletter, the envelope is closed and the button inactive.
+Hovering over it displays the newsletter issue associated with the paper:
 image:newsletter_association_final.png[Association with a finalized newsletter issue]
 
 If it is the current newsletter (in status 'In Progress'),
 you can revoke the association of the paper with the current newsletter by clicking the button:
 image:newsletter_association_in_progress.png[Remove paper from current newsletter]
 
-If the paper _is_ associated with the current newsletter, the tab `Newsletter` allows you to select a `topic` from
+If the paper _is_ associated with the current newsletter, the tab `Newsletter` allows you to select a `Topic` from
 the drop-down list and enter a free-text `Headline`.
 The topic allows you to group papers in the newsletter.
 The newsletter and the new study page list the headline for each paper associated with it.
@@ -252,23 +289,24 @@ The newsletter and the new study page list the headline for each paper associate
 [[attached-documents]]
 === Attached Documents
 
-You can attach documents to a paper by uploading it in the `Attachments`
-tab. It is recommended to upload PDF documents, but you can upload any
+You can attach documents to a paper by uploading them in the `Attachments`
+tab, once the paper has been saved. It is recommended to upload PDF documents, but you can upload any
 type of document (Word, Excel, etc.). Once you have uploaded the files, you
 can open them by clicking the file name. Click the trash icon to delete
 an attachment.
 
 image:attachments.png[Attachment tab]
 
-There are two ways how to upload documents:
+There are two ways to upload documents:
 
-* Click the button `Add files...` and select one or more files from your file system.
+* Click the button `Browse …` and select one or more files from your file system.
 * Drag and drop: Open the folder containing the document(s) (e.g. using
-  Windows Explorer), then drag the document(s) and drop them onto the Upload
-  buttons.
+  Windows Explorer), then drag the document(s) and drop them onto the drop
+  zone `Drag & drop files here …`.
 
 In either case, the upload will _not_ start automatically.
-You need to click `Start upload` to trigger the actual upload(s).
+You need to click `Upload` to trigger the actual upload(s).
+You can upload up to 10 files at a time; the maximum file size is 10 MB by default.
 
 [[importing-papers-from-a-ris-file]]
 == Importing Papers from a RIS File
@@ -298,10 +336,10 @@ or skipped because the record has no title, no authors or is a duplicate (see be
 or a missing or invalid publication year or periodical that is replaced by the placeholder (`1500`, `n.a.`).
 
 Each imported paper gets the next free number, the goals `n.a.`
-and in the field `intern` a first line naming the time of the import, the file and the lines of the record,
+and in the field `Internal` a first line naming the time of the import, the file and the lines of the record,
 e.g. `RIS import 2026-12-16 10:15, file export.ris, lines 22–58`.
-Searching `intern` for `RIS import` finds the imported papers.
-RIS tags SciPaMaTo cannot assign to a field follow on the next lines of `intern`.
+Searching `Internal` for `RIS import` finds the imported papers.
+RIS tags SciPaMaTo cannot assign to a field follow on the next lines of `Internal`.
 
 SciPaMaTo skips a record as duplicate, on `Analyse` and on `Import` alike, if
 
@@ -324,106 +362,3 @@ WARNING: A record without PMID, DOI and SciPaMaTo number is not skipped as dupli
 importing the same file again creates such papers again, marked only as possible duplicates.
 Papers cannot be deleted in SciPaMaTo.
 Use `Analyse` first.
-
-[[importing-papers-from-pubmed]]
-== Importing Papers from PubMed
-
-[[introduction]]
-=== Introduction
-
-In addition to the possibility of importing or comparing certain papers fields with PubMed
-from within an existing paper using `PMID`, there's another way of importing one or even more papers
-via the PubMed web interface.
-You can export PubMed content as an XML file from the PubMed web page.
-SciPaMaTo is able to process the XML file and create SciPaMaTo paper entries from the exported content.
-
-The SciPaMaTo paper fields that can be populated from the PubMed XML file are:
-
-* PMID
-* authors
-* first author
-* publication year
-* location
-* title
-* DOI
-* original abstract
-
-NOTE: The imported papers are not yet consistent.
-There are some fields that should be present which cannot be populated from the PubMed export (`Goals`).
-The next time you open the paper, you should explicitly save the paper to have SciPaMaTo validate your paper
-and highlight mandatory fields that have not yet been provided.
-
-IMPORTANT: The author string is slightly processed.
-If the import finds Greek capital letters, it will replace them with the regular Latin letters with the same visual experience.
-E.g. the Greek capital letter "Alpha" (see https://www.codetable.net/decimal/913[here]) is replaced
-with a regular "A" (see https://www.codetable.net/decimal/65[here]).
-
-[[the-procedure]]
-=== The Procedure
-
-In order to import one or more articles into SciPaMaTo, you need to
-perform the following steps:
-
-* Export from PubMed
-** Use your browser to access https://www.ncbi.nlm.nih.gov/pubmed[PubMed]
-** Use the PubMed search capabilities to find the list of articles (or the article) you want to export
-** Export the article(s) to file using file format `XML`.
-Depending on the browser you're using and your configuration, it will save the downloaded file e.g.
-into the `Download` directory on your computer.
-image:pubmed_export.png[Exporting paper(s) as XML from PubMed]
-* Import the articles into SciPaMaTo
-** Access the PaperList page
-** Click the button`PubMed XML`
-image:pubmed_import_trigger.png[Request XML import]
-image:pubmed_import_1.png[Popup opens]
-** Load the content of the XML file into the text field of the pop-up.
-You have three ways of doing that:
-*** Click the button `Add files` and select the downloaded XML file from PubMed
-(probably waiting in your download folder).
-It will load the content into the text field.
-*** If you have a file explorer open with the downloaded file ready,
-you can simply drag the file from your file explorer and drop it on the button `Add file`.
-It will also load the content, without you having to search for the file.
-*** If you have the XML file already open (in a text editor, e.g. Notepad++),
-you can simply use your copy-paste functionality to paste the content into the text field directly.
-Warning: Do not copy from a browser window.
-The format will not be correct.
-image:pubmed_import_2.png[XML content loaded into popup]
-* Click the button `Process` (or `Cancel` to abort the import).
-
-SciPaMaTo now tries to parse the XML and extract the articles contained within.
-For each article, SciPaMaTo checks if there is already an article with the given PMID.
-
-* If the article exists within SciPaMaTo, it does not import the PubMedArticle and informs you about it.
-image:pubmed_import_exists.png[Import unsuccessful due to paper already existing]
-* If the article is new, SciPaMaTo saves the article with the information extracted from the XML.
-image:pubmed_import_imported.png[Successful import into SciPaMaTo]
-
-If your XML contains more than one PubMed article, SciPaMaTo informs you about the import status of every single article.
-
-image:pubmed_import_multiple.png[Importing multiple papers via XML import from PubMed]
-
-[[Ahead-of-print-papers]]
-=== Ahead-of-print Papers
-
-PubMed offers some papers before their official release.
-SciPaMaTo attaches the term `[Epub ahead of print]` to the end of the `Location` field upon the import.
-
-image:ahead_of_print_1.png[Ahead of print paper]
-
-If you later update the paper from the Paper Entry Page (clicking the PubMed button) once the paper has been published,
-SciPaMaTo updates the relevant fields directly (i.e. without indicating differences) --
-but only if the paper meets all the following criteria:
-
-- The first author field is identical (checking case-insensitively)
-- The `title` field is identical (checking case-insensitively)
-- The `Location` field starts with the same journal (first characters up to the first period) and ends with ` [Epub ahead of print]` (both case-insensitively).
-
-image:ahead_of_print_2.png[Conditions for an update of a former ahead of print paper]
-
-If the paper meets those conditions, SciPaMaTo updates the relevant fields
-and informs you about the update of the ahead-of-print-paper.
-
-image:ahead_of_print_3.png[Former ahead-of-print-paper updated]
-
-NOTE: You still need to save the paper actively by clicking the `Save` button.

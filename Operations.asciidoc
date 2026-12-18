@@ -1,9 +1,7 @@
-[[installation]]
-= Installation
+= Operations
 Urs Joss <urs.joss@gmx.ch>
 :toc:
 :sectnums:
-:imagesdir: ./pics
 :pagelink: link:https://github.com/jococo-ch/scipamato/wiki/
 :icons: font
 ifdef::env-github[]
@@ -28,9 +26,9 @@ further down - adjust if you use different ones - and you should at least
 specify a different password!):
  db_name:: name for the database in your Postgres instance (default
 `scipamato`)
- flyway.user:: the administrative user name for Flyway migration (default
+ sync.batch.datasource.username:: the administrative user name for Flyway migration (default
 `scipamadmin`)
- flyway.password:: password for the above database user (default `scipamadmin`).
+ sync.batch.datasource.password:: password for the above database user (default `scipamadmin`).
  db_host_core::
  db_port_core:: Also keep the hostname and the port ready your PostgreSQL serving the core database listens on (default 5432 for PostgreSQL)
 * Create the database `scipamato` and the administrative user for the Flyway
@@ -65,9 +63,9 @@ further down - adjust if you use different ones - and you should at least
 specify a different password!):
  db_name:: name for the database in your Postgres instance (default
 `scipamato_public`)
- flyway.user:: the administrative user name for Flyway migration (default
+ spring.flyway.user:: the administrative user name for Flyway migration (default
 `scipamadminpub`)
- flyway.password:: password for the above database user (default `scipamadminpub`).
+ spring.flyway.password:: password for the above database user (default `scipamadminpub`).
  db_host_public::
  db_port_public:: Also keep the hostname and the port ready your PostgreSQL serving the public database listens on (default 5432 for PostgreSQL)
 * Create the database `scipamato_public` and the administrative user for the Flyway migrations.
@@ -91,7 +89,7 @@ CREATE USER scipamadminpub WITH CREATEROLE PASSWORD 'scipamadminpub';
 GRANT ALL PRIVILEGES ON DATABASE scipamato_public to scipamadminpub WITH GRANT OPTION;
 ----
 
-NOTE: You'll be able to change the password for the operational user scipamato
+NOTE: You'll be able to change the password for the operational user scipamatopub
 later too.
 
 [[initialize-the-application]]
@@ -101,9 +99,7 @@ later too.
 === Initialize the core application
 
 * Create a target directory for the application (e.g. `/opt/scipamato_core`)
-* Copy the core-web-${version}.jar file into the target directory (I'm not showing the version here) and make it executable,
-e.g. on linux: +
-`chmod u+x core-web.jar`
+* Copy the core-web-${version}.jar file into the target directory (I'm not showing the version here)
 * Provide the following file `application.properties` in the target directory
 (make sure you adjust the user names/passwords according to your choices above):
 +
@@ -128,16 +124,14 @@ You can find other configuration options in the {pagelink}Configuration-Core[Con
 +
 * run the application in order to kick off the DB Flyway migration:
 
-`./core-web.jar`
+`java -jar core-web.jar`
 
 
 [[initialize-the-public-application]]
 === Initialize the public application
 
 * Create a target directory for the application (e.g. `/opt/scipamato_public`)
-* Copy the public-web-${version}.jar file into the target directory (I'm skipping the version here) and make it executable,
-e.g. on linux: +
-`chmod u+x public-web.jar`
+* Copy the public-web-${version}.jar file into the target directory (I'm skipping the version here)
 * Provide the following file `application.properties` in the target directory
 (make sure you adjust user names/passwords according to your changes above):
 +
@@ -163,7 +157,7 @@ Other configuration options are described in the {pagelink}Configuration-Public[
 +
 * run the application in order to kick off the DB Flyway migration:
 
-`./public-web.jar`
+`java -jar public-web.jar`
 
 [[test-drive-your-application]]
 == Test drive your application
@@ -175,7 +169,7 @@ Start the core application again and access through the browser:
 
 [source,bash]
 ----
-./core-web.jar
+java -jar core-web.jar
 ----
 
 Access the application through the web browser, e.g. on `http://localhost:8080/`
@@ -189,7 +183,7 @@ Start the public application again and access through the browser:
 
 [source,bash]
 ----
-./public-web.jar
+java -jar public-web.jar
 ----
 
 Access the application through the web browser, e.g. on `http://localhost:8081/`
@@ -205,7 +199,7 @@ Access the application through the web browser, e.g. on `http://localhost:8081/`
 * configuration management (e.g. ansible)
 * ...
 
-It is a simple step to install a Spring Boot app like SciPaMaTo as a Linux service (systemd or the older sysvinit). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
+It is a simple step to install a Spring Boot app like SciPaMaTo as a Linux service (e.g. with systemd). I manage the entire configuration and also the deployment process with https://www.ansible.com/[ansible].
 
 For more general information on how to run a Spring Boot application, refer to
 https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html[Spring
@@ -234,16 +228,12 @@ Configuration])
 [[simple-configuration]]
 ==== Simple Configuration
 
-NOTE: The following config was used for spring-boot-1.5. I guess it changed for spring-boot-2.0 but I have not had time yet to investigate this...
-
 [source,properties]
 ----
-management.security.enabled=false
-
-spring.boot.admin.client.name=${scipamato.brand} # <1>
-spring.boot.admin.url=${sba_url} # <1>
-spring.boot.admin.username=${sba_user} # <1>
-spring.boot.admin.password=${sba_password} # <1>
+spring.boot.admin.client.instance.name=${scipamato.brand} # <1>
+spring.boot.admin.client.url=${sba_url} # <1>
+spring.boot.admin.client.username=${sba_user} # <1>
+spring.boot.admin.client.password=${sba_password} # <1>
 ----
 
 <1> `${scipamato.brand}`, `${sba_url}`, `${sba_user}`, and `${sba_password}` need to be replaced
@@ -262,18 +252,18 @@ up yet. Configuration so far:
 
 [source,properties]
 ----
-spring.boot.admin.client.name=${scipamato.brand}
-spring.boot.admin.url=${sba_url}
-spring.boot.admin.username=${sba_user}
-spring.boot.admin.password=${sba_password}
-spring.boot.admin.client.metadata.user.name=${username_for_sba} # <1>
-spring.boot.admin.client.metadata.user.password=${pw_for_sba} # <1>
+spring.boot.admin.client.instance.name=${scipamato.brand}
+spring.boot.admin.client.url=${sba_url}
+spring.boot.admin.client.username=${sba_user}
+spring.boot.admin.client.password=${sba_password}
+spring.boot.admin.client.instance.metadata.user.name=${username_for_sba} # <1>
+spring.boot.admin.client.instance.metadata.user.password=${pw_for_sba} # <1>
 ----
 
 <1> In addition to the placeholders already described in the previous section, you
 need to specify `${username_for_sba}` and `${pw_for_sba}`, credentials that are
 part of the admin role that may access the actuator endpoints. Those will be
-passed on to Spring Batch Admin. The latter will use those credentials to
+passed on to Spring Boot Admin. The latter will use those credentials to
 retrieve the relevant information from SciPaMaTo.
 
 Resources for enabling https:

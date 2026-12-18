@@ -82,17 +82,17 @@ The fields searched are the following:
 * Authors
 * First Author
 
-image:paper_list_filter_authors.png[Fields search with authors search]
+image:paper_list_filter_authors.png[Fields searched with authors search]
 
 [[publication-year]]
 === Publication Year
 
 There are two filter fields:
 
-* Pub. Year (from) Limit the list of papers to those issued in the specified
-year or later.
-* Pub. Year (until) Limit the list of papers to those issued in the specified
-year or before
+* `Pub. Year (from)`: limits the list of papers to those issued in the
+specified year or later.
+* `Pub. Year (until)`: limits the list of papers to those issued in the
+specified year or before.
 
 If you enter a value in both fields, you limit the list of papers to
 those issued in or between the two specified years.
@@ -100,7 +100,7 @@ those issued in or between the two specified years.
 [[all-other-fields]]
 === All other fields
 
-Any search term entered into the `Search all other fields` filter field will be
+Any search term entered into the `Search in other fields` filter field will be
 applied to all other fields, i.e.
 
 * DOI
@@ -139,17 +139,57 @@ a number beyond the last page shows the last page. The field is cleared after
 the jump; the highlighted page link shows the current page. The same applies
 to the result table on the `Search` page.
 
+[[reports-and-exports]]
+== Reports and exports
+
+Below the result table, a row of buttons creates PDF reports and export files.
+The same buttons appear below the result table of the `Search` page.
+They are available to all users, including those with the role `Viewer`.
+
+Each report and export contains all papers of the current result, not only those of the page shown.
+The papers appear in the sort order of the result table; by default the paper with the highest ID comes first.
+The labels in the reports follow the language of the user interface.
+
+`Summary`::
+PDF file `paper_summaries.pdf` with one page per paper:
+authors, title, location, goals, population, methods, results and comment.
+If population, methods or results are empty, the report shows the corresponding short fields with their labels instead.
+`Summary (Short)`::
+PDF file `paper_summaries_short.pdf` with one page per paper:
+authors, title, location, goals, methods, every short field with its own label, and comment.
+`Review`::
+PDF file in landscape format with one table row per paper:
+number, first author and year, and the short fields from place/country to conclusion.
+`Review CSV`::
+File `review.csv`, separated by semicolons, with the columns of `Review` plus comment, internal, goals, population, methods and results.
+`Lit. References`::
+PDF file `paper_literature_review.pdf` with authors, title, location, PubMed link, number and DOI of each paper.
+`Lit. References+`::
+PDF file `paper_literature_review_plus.pdf`, like `Lit. References` with the goals of each paper in addition.
+`Lit. Ref_Abstract`::
+PDF file `paper_reference_abstract.pdf`, like `Lit. References` with the original abstract in addition.
+It is intended for internal use only.
+`Results`::
+PDF file `paper_summary_table.pdf` with number, first author, year, the codes of code classes 1, 4 and 7, goals, title and results of each paper.
+`Export RIS`::
+File `export.ris` in RIS format for import into citation managers.
+The RIS import of SciPaMaTo recognizes papers exported this way (see {pagelink}Entering-Papers[Entering Papers]).
+
+The RIS flavor, the PubMed link and the link added to RIS records depend on the configuration
+(see {pagelink}Configuration-Core[Configuration-Core]).
+
 [[newsletter-association]]
 == Newsletter Association
 
 In the column on the right in the result table, you can see icons indicating newsletter associations.
 A closed envelope indicates a paper has been associated with a newsletter issue.
 Hovering over the icon reveals the actual issue number.
+The column is only shown to users with the role `User` or `Admin`.
 
 The next screenshot illustrates the situation where we do not have a newsletter in status `In Progress`.
 You cannot add or remove associations but only view existing ones.
 
-image::newsletter_association_filter_notinprogress.png[Newsletter icons with not newsletter in progress]
+image::newsletter_association_filter_notinprogress.png[Newsletter icons with no newsletter in progress]
 
 If there is a newsletter in status `In Progress`, the view changes.
 In addition to the closed envelope -- now indicating an association with an older newsletter -- we now also have two more icons:

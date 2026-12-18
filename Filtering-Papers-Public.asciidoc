@@ -1,4 +1,4 @@
-[[introduction]]
+[[filtering-papers-public]]
 = SciPaMaTo-Public: Filtering papers
 Urs Joss <urs.joss@gmx.ch>
 :toc:
@@ -57,8 +57,8 @@ Some additional information regarding searches in text fields (keywords, author(
 * All search conditions are currently combined as `AND` conditions,
   i.e. all conditions must be met -- including the code selections.
 
-Clicking `Query` will find the papers matching your criteria.
-Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
+Clicking `Search` will find the papers matching your criteria.
+Clicking `Clear` will clear all search fields in both panels and lets you start a new search from scratch.
 
 [[extended-search]]
 == Extended Search
@@ -70,7 +70,7 @@ image:public_extended_search.png[Additional Filter Options of the Extended Searc
 In addition to the filter capabilities of the simple search,
 there are eight additional Code Classes with a number of Codes in each class you can use for filtering the papers:
 
-CodeClass 1: Exposure Agent:: Classification of the studies based on the various exposure agents. 
+CodeClass 1: Exposure Agent:: Classification of the studies based on the various exposure agents.
 
 CodeClass 2: Region:: Europe or Other Countries
 
@@ -90,8 +90,8 @@ CodeClass 8: Setting:: Limit the study by setting.
 
 If you specify more than one code within one CodeClass, all selected codes must be present in the same study (`AND` condition).
 
-Clicking `Query` will find the papers matching your criteria.
-Clicking `Clear Search` will clear all search fields in both panels and lets you start a new search from scratch.
+Clicking `Search` will find the papers matching your criteria.
+Clicking `Clear` will clear all search fields in both panels and lets you start a new search from scratch.
 
 [[details-screen]]
 == Details Screen
@@ -112,9 +112,10 @@ you can jump to the next paper in the list (without having to go back to the res
 
 PubMed (Abstract):: If you click this button,
 SciPaMaTo-Public will open the PubMed page displaying the abstract for the current paper in a new browser tab.
+The button is only shown if the paper has a PMID.
 
 NOTE: the icons displayed for `previous` and `next` are borrowed from
-the metaphor of a CD player, jumping to the previous or next song.      
+the metaphor of a CD player, jumping to the previous or next song.
 
 [[direct-access-to-details-via-number]]
 == Direct Access to Detail Screen via Number

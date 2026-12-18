@@ -53,7 +53,7 @@ practical context.
 .  In order to create a new search order, click the button `New Search`.
 +
 The list of saved search orders represents the new search order with a double
-dash `--`, followed by the id in parentheses (e.g. `-- (8)`. It will update this
+dash `--`, followed by the id in parentheses (e.g. `-- (8)`). It will update this
 representation as soon as you add some search condition or once you optionally
 add a name for the search order.
 
@@ -89,12 +89,13 @@ on the particular row in the search result table.
 image:excluding_search_results.png[Excluding papers]
 
 If you want to see the papers you have excluded from a search -- or want to
-re-include one or more, you can check the checkbox `Show exclusions`.
+re-include one or more, you can check the checkbox `Show Exclusions`. It is
+only shown if the search has excluded papers.
 
 image:excluding_search_results_showing_exclusions.png[Change to showing exclusions]
 
-The view will switch to showing the exclusion and allow you to re-include them
-with the same icon.
+The view will switch to showing the exclusions and allow you to re-include them
+by clicking the check-mark icon.
 
 image:excluding_search_results_showing_exclusions2.png[Show exclusions]
 
@@ -130,7 +131,7 @@ Depending on the field type you're applying a search term to, you can choose
 amongst different search options.
 
 [[boolean-fields-first-author-overridden-field-only]]
-==== Boolean fields (`first author overridden` field only)
+==== Boolean fields (`Override` of the first author only)
 
 Boolean fields can have three states in the search condition: set (active),
 unset (inactive) and neutral (neither set nor unset).
@@ -147,8 +148,9 @@ regardless of whether the first author has been overridden or not
 image:boolean_searchterm_neutral.png[boolean options: neutral]
 
 [[integer-fields-fields-number-idand-publicationyear---with-examples-illustrating-the-usage-for-publicationyear]]
-==== Integer fields (fields `number`, `id`, `pmId`, and `publicationYear`) -- with examples
-illustrating the usage for `publicationYear`:
+==== Integer fields (`No.`, `ID`, `PMID`, and `Pub. Year`)
+
+Examples illustrating the usage for `Pub. Year`:
 
 Exact match:: `2016` or `=2016` -- only papers that were published in 2016 are
 selected.
@@ -188,13 +190,15 @@ The date has to be entered as follows:
 Date only:: `yyyy-MM-dd`, e.g. `2017-02-01` (for Feb 1, 2017). This can be
 quoted or not. Depending on the search operation, it will be complemented with
 the time "00:00:00" or "23:59:59". See the details below.
-Date and time:: `"yyyy-MM-dd hh:mm:ss"`, e.g. `"2017-02-01 13:45:02"`. Quotes
-are compulsory if you add the time.
+Date and time:: `yyyy-MM-dd HH:mm:ss` (24-hour clock), e.g.
+`"2017-02-01 13:45:02"`. Quotes are optional.
 
 In order to filter by date according to your intent, you can use:
 
 EXACT match:: With _equals_: `="2017-02-01"`, without equals: `2017-02-01` or
-with time `"2017-02-01 10:53:00"`. Date only is complemented with "00:00:00".
+with time `"2017-02-01 10:53:00"`. Date only is complemented with "00:00:00",
+i.e. it only finds entries at exactly midnight. To find all entries of one
+day, use a range, e.g. `2017-02-01-2017-02-01`.
 GREATER THAN match:: `>"2017-02-01 10:53:00"` or `>2017-02-01` (equivalent to
 `>"2017-02-01 23:59:59"`)
 GREATER THAN OR EQUAL match:: `>="2017-02-01 10:00:52"` or `>=2017-02-01`
@@ -218,8 +222,8 @@ image:created_lastmod_search_2.png[Combining searching by creator and created ti
 
 Please note upfront:
 
-* All searches are case-insensitive. I.e. you will find 'Turner' if you
-search for `turner` or even `tUrNeR`.
+* All searches except regex searches are case-insensitive. I.e. you will find
+'Turner' if you search for `turner` or even `tUrNeR`.
 * You can invert a search by pre-pending a minus/dash in front of the search
 term. This will result in a _NOT_ condition, see explanations below.
 
@@ -254,17 +258,19 @@ Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
 Not starting with some string:: `-turner*` (or `-"turner*"`) -- cannot start
 with 'turner'
 Ending with some string:: `*turner` (or `"*turner"`): The field has to end with
-the specified string 'turner' and can (but must not) have something before.
+the specified string 'turner' and may (but need not) have something before.
 ** Matches 'Turner' or 'Cohen, Turner'
 ** Does not match 'Cohen A, Turner MC.'
 ** Does not match 'Turner MC, Cohen A, Jerret M, Gapstur SM, Driver WR, Pope CA
-3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.' or even just 'Turner'
+3rd, Krewski D, Beckermann BS, Samet, JM.' or 'Turner MC.'
 
 Not ending with some string:: `-*turner` (or `-"*turner"`) -- cannot end with 'turner'
 Has content:: `>""` -- the field cannot be empty, i.e. must have some content.
 Is empty:: `=""` -- field has no content (null or empty) (aka. "has no")
-Regex:: `s/regex/` -- returns papers matching the regex. A very powerful way of
-specifying complex search conditions. TODO To be explained in more detail.
+Regex:: `s/regex/` -- returns papers matching the PostgreSQL regular
+expression. A very powerful way of specifying complex search conditions. Regex
+searches are case-sensitive; in the fields `methods` and `population`, use
+lower case only.
 Negative regex:: `-s/regex/` -- excludes papers matching the regex.
 
 If you combine several search terms in the _same field_ (without quotes),
@@ -289,15 +295,33 @@ entries by typing part of the name/codes and then hit enter to select/deselect.
 
 image:search_codes.png[]
 
+If you select several codes (in one or more code classes), a paper must have
+_all_ of them to match.
+
+The field `Excluded Codes` on the same tab works the other way round: enter one
+or more codes separated by spaces (e.g. `1F 5H`). A paper matches only if it has
+_none_ of them. The comparison is case-insensitive.
+
 [[special-search-options-attachments]]
 ==== Special Search Options: Attachments
 
-The Attachment tab gives you the option to search for papers that _have_ an attachment
- - or have none - or limits the results to papers that have an attachment with the name
-partially matching the string you enter. If you specify a name, it is implied that
-we want to search for papers that do have an attachment).
+The `Attachments` tab gives you the option to search for papers that _have_ an
+attachment -- or have none (checkbox `W/ or w/o Attachments`) -- or limits the
+results to papers that have an attachment with a name matching the
+`Attachment Name Mask` (using the same syntax as the string fields above). If
+you specify a name mask, it is implied that you want to search for papers that
+do have an attachment.
 
 image::search_attachments.png[]
+
+[[special-search-options-newsletter]]
+==== Special Search Options: Newsletter
+
+The `Newsletter` tab limits the results to papers associated with a newsletter.
+You can select a `Topic`, and enter search terms for the `Issue` and the
+`Headline` (using the same syntax as the string fields above). If you fill in
+more than one of these fields, they must all match the same newsletter
+association of the paper.
 
 
 [[adding-multiple-search-conditions]]
@@ -328,8 +352,9 @@ In order to build this search order, you will need two search conditions (one
 for 'brain' and 'significant' in the respective fields) and one for the 'cancer'
 condition.
 
-.  Hit the button 'New Search', optionally enter a name and or the global flag.
-.  Hit the button 'Add search condition' to build up the first search
+.  Hit the button `New Search`, optionally enter a name and/or set the
+`Global` flag.
+.  Hit the button `Add Search Condition` to build up the first search
 condition. A new page opens that lets you place your search terms.
 +
 image:example_01_add_sc.png[]
@@ -339,15 +364,15 @@ image:example_02_sc1a_brain.png[]
 .  Add 'significant' into the result field.
 +
 image:example_02_sc1b_sign.png[]
-.  Hit the button 'Search' which will close the page and refer back to the
+.  Hit the button `Search` which will close the page and refer back to the
 search order page with the results. A new search condition has been added,
 abbreviated with the string 'brain AND significant'.
 +
 image:example_03_sc1_saved.png[]
-.  Hit the button 'Add search condition' once more to build up the second
+.  Hit the button `Add Search Condition` once more to build up the second
 search condition. A new page opens once more for your search terms.
 .  Add 'cancer' into the result field
-.  Hit the button 'Search' which will close the page and refer back to the
+.  Hit the button `Search` which will close the page and refer back to the
 search order page with the results. The second condition has been added,
 abbreviated with the string 'cancer'.
 +
@@ -388,10 +413,9 @@ image:navigation_03_previous.png[Previous paper with id 38]
 If you reach the first item, the `previous` button will be rendered disabled, as
 is the `next` button once you reach the last item in the result list.
 
-IMPORTANT: There is a known limitation with navigating between result items:
-SciPaMaTo loses track of where (on which field) the focus was
-prior navigating to other papers. It will always be the first tab
-(`Goals, Population, and Methods`) which is shown after the save or navigation step.
+NOTE: When navigating between result items, SciPaMaTo keeps the tab you had
+selected. Opening a paper by clicking its title in the result list always shows
+the first tab (`Goals, Population, and Methods`).
 
 [[back-to-the-search]]
 === Back to the search
@@ -415,6 +439,13 @@ image:navigation_06_exclude.png[Excluding the current paper from the search in t
 
 NOTE: The name of a search order that has excluded papers contains an exclamation mark as an indicator.
 
+[[reports-and-exports]]
+== Reports and exports
+
+The buttons below the result table create reports and exports of the papers in the result
+(see {pagelink}Filtering-Papers[Filtering Papers]).
+Excluded papers are left out; if you show the excluded papers, the buttons export those instead.
+
 [[newsletter-association]]
 == Newsletter Association
 
@@ -425,10 +456,10 @@ Hovering over the icon reveals the actual issue number.
 The next screenshot illustrates the situation where we do not have a newsletter in status `In Progress`.
 You cannot add or remove associations but only view existing ones.
 
-image::newsletter_association_filter_notinprogress.png[Newsletter icons with not newsletter in progress]
+image::newsletter_association_filter_notinprogress.png[Newsletter icons with no newsletter in progress]
 
 If there is a newsletter in status `In Progress`, the view changes.
-In addition to the closed envelope -- now indicating an association with an older newsletter` -- we now also have two more icons:
+In addition to the closed envelope -- now indicating an association with an older newsletter -- we now also have two more icons:
 
 - a paper associated with the current (i.e. status `In progress`) newsletter shows an open envelope.
 - any paper with no association with any newsletter offers a `+` icon
@@ -439,4 +470,4 @@ image::newsletter_association_filter.png[Newsletter icons with newsletter in pro
 - Clicking the open envelope removes the association of the paper with the current newsletter.
 
 Hence, you can add and/or remove papers from the current newsletter from this view as it suits your purposes.
-You can also do this from the Paper Edit Page or from the Paper filter page.
+You can also do this from the Paper Edit Page or from the `Papers` page.

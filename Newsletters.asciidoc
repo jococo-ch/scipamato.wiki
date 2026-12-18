@@ -1,4 +1,3 @@
-[[installation]]
 = Newsletters
 Urs Joss <urs.joss@gmx.ch>
 :toc:
@@ -24,23 +23,23 @@ The workflow is roughly as follows:
 - Then the team uses the filtering and searching functionality in SciPaMaTo to find candidate studies that shall be presented in the newsletter.
 - Every study that shall be in the newsletter receives two additional items of information:
   a free-text `headline` and a `topic` from a pre-compiled topic list (that can be extended on demand).
-  You can use the topic to group related studies in the newsletter. Each can have a few topics grouping related studies.
+  You can use the topic to group related studies in the newsletter. A newsletter usually has a few topics grouping related studies.
 - Studies can be included and excluded until the selection fits the purpose of the newsletter.
 - The topics can be sorted freely per newsletter.
 - Once the user finalizes the newsletter, its status progresses from 'In Progress' to 'Published'.
-- The newsletter -- including topics and headlines -- are synchronized into SciPaMaTo-Public during the next Synchronization run.
+- The newsletter -- including topics and headlines -- is synchronized into SciPaMaTo-Public during the next Synchronization run.
 
 Only one newsletter issue can be in status 'In Progress' at any time.
-Any studies that are added to a newsletter, is added to the issue that has the status 'In Progress' at that moment.
+Any study that is added to a newsletter is added to the issue that has the status 'In Progress' at that moment.
 There is a third status 'Cancelled' which is not open for modification and is also not synchronized to SciPaMaTo-Public.
 It should only be used for parking a newsletter if necessary.
 
 [[newsletters]]
 == Newsletters
 
-Menu `Newsletters` -> `Newsletters`
+Menu `Newsletters` -> `Newsletter`
 
-This screen shows a list of existing newsletter issues. You filter by `issue` and/or `Publication Status`.
+This screen shows a list of existing newsletter issues. You can filter by `Issue`, `Publication Status` and/or `Newsletter Topics`.
 You can sort by columns `Issue`, `Issue Date`, or `Publication Status`.
 
 image::newsletter_list.png[Newsletter issue list]
@@ -51,14 +50,13 @@ image::newsletter_list.png[Newsletter issue list]
 - The newsletter `Issue` is clickable. Doing so will display the respective newsletter issue.
   You may change its status and edit it if it is in status 'In Progress'.
 - Click on Icon in Column `Sort Topics` to sort the topics
-- Click on the waste bin icon in the column `Delete` to delete the newsletter from the database.
+- Click on the trash icon in the column `Delete` to delete the newsletter from the database.
   This is only possible for the newsletter in status 'In Progress'.
 - SciPaMaTo-Public offers links to both the newsletter issue (either the latest, or a particular issue),
   or also to the summary page of a cited study/paper.
 
 NOTE: The process of writing the newsletter text or distributing it to all recipients is not part of the workflow
 that is incorporated into SciPaMaTo.
-[[adding-new-newsletter]]
 
 In the case of LUDOK, the various links are:
 
@@ -69,7 +67,7 @@ In the case of LUDOK, the various links are:
 [[adding-a-newsletter]]
 === Adding a new newsletter
 
-The Newsletter List Page (Menu `Newsletters` -> `Newsletters`) lets you create a new newsletter issue in status 'In Progress'.
+The Newsletter List Page (Menu `Newsletters` -> `Newsletter`) lets you create a new newsletter issue in status 'In Progress'.
 To do that, click the button `New Newsletter`.
 
 NOTE: You can only create a new newsletter if there is no other newsletter issue in status 'In Progress'.
@@ -83,7 +81,7 @@ Use the Newsletter Icon to trigger or cancel the association.
 [[viewing-editing-newsletters]]
 === Viewing or Editing Newsletters
 
-The Newsletter List Page (Menu `Newsletters` -> `Newsletters`), you can click on the `Issue` (e.g. '2018/10')
+On the Newsletter List Page (Menu `Newsletters` -> `Newsletter`), you can click on the `Issue` (e.g. '2018/10')
 to display or edit the respective newsletter.
 
 The only fields of the newsletter are: `Issue`, `Issue Date` and `Publication Status`.
@@ -99,11 +97,11 @@ image::newsletter_display_published.png[Newsletter Edit Page]
 
 As you will see, newsletter topics (as well as headlines) are added to the paper/newsletter association
 from the Paper Entry page
-(create a {pagelink}/Entering-Papers#1-entering-a-new-paper[new paper]
-or {pagelink}/Searches#2-navigation-between-the-papers-in-the-result-set[click on the title]
+(create a {pagelink}Entering-Papers#1-entering-a-new-paper[new paper]
+or {pagelink}Searches#2-navigation-between-the-papers-in-the-result-set[click on the title]
 of an existing paper from the Result Panel of the Paper Filter or Search Page).
 
-The Newsletter List Page (Menu `Newsletters` -> `Newsletters`) provides access to sorting already assigned topics.
+The Newsletter List Page (Menu `Newsletters` -> `Newsletter`) provides access to sorting already assigned topics.
 To do so, click the sort icon of the respective newsletter.
 
 image::newsletter_topic_sort.png[Sorting Newsletter Topics]
@@ -120,11 +118,11 @@ Hence, you do not need to reset a published newsletter back into status 'In Prog
 
 Perform normal searching in SciPaMaTo (Menu `Papers` -> `Search`).
 
-If a newsletter has previously been associated with the current -- or an older -- newsletter issue,
+If a paper has been associated with a newsletter issue that is no longer in status 'In Progress',
 you will see a closed envelope icon on the right-hand side.
 Hovering the mouse over the icon shows the newsletter issue as the title text.
 
-If exactly one newsletter is in status 'In Progress', any newsletter that has not yet been associated with a newsletter, you can do so by clicking the `+` icon in the same column.
+If a newsletter is in status 'In Progress', a paper not yet associated with any newsletter shows a `+` icon in the same column; click it to add the paper.
 
 Any paper associated with the current newsletter (status 'In Progress') has an open envelope icon.
 Clicking that will remove the paper from the newsletter.
@@ -137,9 +135,9 @@ The same is possible from the Paper Filter Page (Menu `Papers` -> `Papers`).
 === Maintaining Newsletter Topic and Headline
 
 The Newsletter Topic and Headline are individual to each association between paper and newsletter.
-To maintain it, open the paper entry page (click the title of a paper identified in either:
+To maintain it, open the paper entry page (click the title of a paper) identified in either:
 
-- the Newsletter List page
+- the Newsletter edit page (click an `Issue` in the newsletter list)
 - The result list of the paper filter page
 - The result list of the paper search page
 
@@ -157,10 +155,11 @@ To do that, see the next section.
 [[maintaining-newsletter-topic-list]]
 === Maintaining the Newsletter Topic list
 
-Menu `Newsletters` -> Newsletter Topics.
+Menu `Newsletters` -> `Newsletter Topics`.
 
 The Newsletter Topic List page lists all defined topics.
 The table aggregates the translation of each relevant language into one line.
+Click `New Topic` to define a new topic.
 
 image::newsletter_topics.png[Newsletter Topic List Page]
 
@@ -175,8 +174,8 @@ If so, you first need to un-associate the topic from the affected newsletter iss
 [[publishing-a-newsletter]]
 === Publishing a Newsletter
 
-If your current newsletter in status `In Progress` is finished and ready for publishing,
-you first need to set its status to `Published`.
+If your current newsletter in status 'In Progress' is finished and ready for publishing,
+you first need to set its status to 'Published'.
 
 Then you need to synchronize the data from SciPaMaTo-Core to SciPaMaTo-Public
 (see {pagelink}ReferenceData#ref-data-synchronization[Reference Data Synchronization]).

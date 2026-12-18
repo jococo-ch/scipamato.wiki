@@ -32,22 +32,24 @@ full sample `application.properties` at the end of the page.
 scipamato.brand:: The brand name of the application. (default: SciPaMaTo)
 scipamato.page-title:: The page title used in the browser tab. If not present, `scipamato.brand` will be used instead.
 scipamato.default-localization:: The default localization for the user
-interface (default: `de` (German), `en` (English), or `fr` (French)
+interface (default: `de` (German); also supported: `en` (English), `fr` (French))
 scipamato.authors-abbreviated-max-length:: Maximum number of characters the
 authors' string will be truncated to in the result view. If you filter by
 author, the entire author string will be used in the filter, but the view
-showing the result displays the truncated author string.
-scipamato.number-of-previous-newsletters-in-archive:: Number of previous newsletters are to be listed in the archive section of the new study page (default: 14)
+showing the result displays the truncated author string (default: 60; 0
+disables abbreviation).
+scipamato.number-of-previous-newsletters-in-archive:: Number of previous newsletters listed in the archive section of the new-studies page (default: 14)
 scipamato.multi-select-box-action-box-with-more-entries-than:: The threshold of entries above which a multi-select box may present the action box (providing select all/none buttons) - if configured so (default: 4).
 
 scipamato.responsive-iframe-support-enabled:: If set to true, SciPaMaTo-Public
 utilizes http://blog.apps.npr.org/pym.js/[pym.js] to be included in a
-responsive iframe.
+responsive iframe (default: false).
 wicket.external.agilecoders.bootstrap.theme:: The look and feel of the
 application. SciPaMaTo can use the themes provided by
-http://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
-options, e.g. cosmo, cyborg, darkly, flatly, journal, lumen, paper, readable,
-sandstone, simplex, slate, solar, spacelab, superhero, united, yeti.
+https://bootswatch.com/[Bootswatch], the default theme is `cerulean`. Other
+options, e.g. brite, cosmo, cyborg, darkly, flatly, journal, litera, lumen, lux,
+materia, minty, morph, pulse, quartz, sandstone, simplex, sketchy, slate, solar,
+spacelab, superhero, united, vapor, yeti, zephyr.
 
 [[implementation-specific-settings]]
 == Implementation specific/customized settings
@@ -56,10 +58,11 @@ Certain properties are implementation-specific, i.e. specific to the customer si
 
 scipamato.cms-url-search-page:: The URL of the page of the customer's CMS that has the SciPaMaTo-Public search page in an iframe.
 scipamato.cms-url-new-study-page:: The URL of the page of the customer's CMS that has the SciPaMaTo-Public new-studies page in an iframe.
-scipamato.commercial-font-present:: If this property `true`, SciPaMaTo-Public expects the commercial font MetaOT to be on the classpath.
-The git repository includes the respective CSS classes but not the fonts. If set to false, the CSS for the fonts will be ignored.
-scipamato.navbar-visible-by-default:: In case of a customer CMS showing SciPaMaTo-Public in an iframe,
-we do not show the Navbar by default (can be overridden with the page parameter `showNavbar=true` in the URL).
+scipamato.commercial-font-present:: If this property is `true`, SciPaMaTo-Public expects the commercial font MetaOT to be on the classpath
+(in `ch/difty/scipamato/publ/web/resources/fonts/MetaOT/`).
+The git repository includes the respective CSS classes but not the fonts. If set to false, the CSS for the fonts will be ignored (default: false).
+scipamato.navbar-visible-by-default:: If `false` (default), the Navbar is hidden, e.g. when a customer CMS shows SciPaMaTo-Public in an iframe.
+Can be overridden with the page parameter `showNavbar=true` in the URL.
 
 [[web-server-settings]]
 == Web Server Settings
@@ -72,7 +75,7 @@ server.servlet.session.timeout:: the session timeout of the webserver (default: 
 == Actuator Settings
 
 scipamato.management-user-name:: User name for accessing the actuator (default 'admin')
-scipamato.management-user-password:: Password for accessing the actuator (default 'admin')
+scipamato.management-user-password:: Password for accessing the actuator (default 'admin'). Should be changed in production environments.
 
 info.app.name:: Application name exposed in the actuator (default: 'SciPaMaTo Public')
 info.app.description:: Description exposed in the actuator (default: 'Scientific Paper Management Tools - Public')
@@ -81,7 +84,7 @@ info.app.description:: Description exposed in the actuator (default: 'Scientific
 [[logging]]
 == Logging
 
-logging.file.name:: location of your log file (default: log/scipamato.log)
+logging.file.name:: location of your log file (default: log/scipamato-public.log)
 logging.level.root:: root log level, e.g. DEBUG, INFO, WARN (default: INFO)
 logging.level.ch.difty:: log level for specific package (here e.g.
 ch.difty.*)
@@ -89,23 +92,26 @@ ch.difty.*)
 [[database]]
 == Database
 
-spring.datasource.url:: the jdbc connection string for the core database (default: jdbc:postgresql://localhost:5432/scipamato_public)
-spring.datasource.hikari.username:: the user name for the application to connect to the core database (default: scipamatopub)
-spring.datasource.hikari.password:: 
-the password for the application to connect to the core database (default: scipamatopub)
+spring.datasource.url:: the jdbc connection string for the public database (default: jdbc:postgresql://localhost:5432/scipamato_public)
+spring.datasource.hikari.jdbc-url:: the jdbc connection string the connection pool uses (default: inherits the setting from spring.datasource.url)
+spring.datasource.hikari.username:: the user name for the application to connect to the public database (default: scipamatopub).
+Needs read-only access.
+spring.datasource.hikari.password::
+the password for the application to connect to the public database (default: scipamatopub)
 
 [[database-migration]]
 == Database Migration
 
+spring.flyway.url:: The JDBC connection string used by Flyway (default: inherits the setting from spring.datasource.hikari.jdbc-url)
 spring.flyway.user:: The user name used by Flyway to perform the migrations. Must have the permissions to create, modify, update, drop tables, sequences, and alter the data. (default 'scipamadminpub').
 spring.flyway.password:: Password for above user (default: 'scipamadminpub')
 spring.flyway.clean-disabled:: If this setting is `true`, Flyway refuses to
-clear the database, even if called to do so. Definitely should be set to `true` in production environments.
+clear the database, even if called to do so (default: `false`). Definitely should be set to `true` in production environments.
 
 [[development-properties]]
 == Development properties
 
-scipamato.less-used-over-css:: Development option that dynamically works with the `less` classes instead of the precompiled CSS classes if set to true.
+scipamato.sass-used-over-css:: Development option: if set to true, SciPaMaTo-Public compiles the SASS sources at runtime instead of using the precompiled CSS classes (default: false).
 
 
 [[example-application-properties]]
@@ -124,11 +130,11 @@ You can use it as a template to change specific values to configure your preferr
 
 # Brand name of  the application
 scipamato.brand=SciPaMaTo
-# Default Localization [en, de]
+# Default Localization [en, de, fr]
 scipamato.default-localization=de
 
 # if used in a responsive iframe with pym.js
-scipamato.responsive-iframe-support-enabled=true
+scipamato.responsive-iframe-support-enabled=false
 
 # Look and Feel: Bootstrap Theme - see http://bootswatch.com/
 wicket.external.agilecoders.bootstrap.theme=cerulean
@@ -139,7 +145,7 @@ wicket.external.agilecoders.bootstrap.theme=cerulean
 ##################################
 
 scipamato.navbar-visible-by-default=false
-scipamato.commercial-font-present=true
+scipamato.commercial-font-present=false
 scipamato.authors-abbreviated-max-length=60
 scipamato.number-of-previous-newsletters-in-archive=14
 scipamato.multi-select-box-action-box-with-more-entries-than=4
@@ -177,7 +183,7 @@ info.app.description=Scientific Paper Management Tools - Public
 #
 ###########################
 
-logging.file.name=log/scipamato.log
+logging.file.name=log/scipamato-public.log
 logging.level.root=INFO
 
 
@@ -188,7 +194,7 @@ logging.level.root=INFO
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/scipamato_public
 
-spring.datasource.hikari.jdbc-url=jdbc:postgresql://localhost:5432/scipamato
+spring.datasource.hikari.jdbc-url=${spring.datasource.url}
 spring.datasource.hikari.username=scipamatopub
 spring.datasource.hikari.password=scipamatopub
 
@@ -199,7 +205,7 @@ spring.datasource.hikari.password=scipamatopub
 
 spring.flyway.user=scipamadminpub
 spring.flyway.password=scipamadminpub
-spring.flyway.cleanDisabled=true
+spring.flyway.clean-disabled=false
 ----
 
 If the property file contains passwords, it makes sense to protect the file from reading for unauthorized users.
@@ -211,13 +217,13 @@ If the property file contains passwords, it makes sense to protect the file from
 [[secure-connection-https]]
 === Secure Connection over https
 
-As I do not yet have an official certificate,
-I generated a self-signed certificate, see e.g.
+If no official certificate is available,
+a self-signed certificate can be generated, see e.g.
 https://www.digitalocean.com/community/tutorials/java-keytool-essentials-working-with-java-keystores[here]:
 
 [source,bash]
 ----
-keytool -genkey -alias undertow -storetype PKCS12 -keyalg RSA -keysize 2048  -keystore keystore.p12 -validity 3650
+keytool -genkey -alias scipamato -storetype PKCS12 -keyalg RSA -keysize 2048  -keystore keystore.p12 -validity 3650
 ----
 
 Please note the following parameters you will need to reference further down in the configuration:
@@ -226,7 +232,7 @@ keystore:: the name of the generated keystore file - here `keystore.p12`.
 
 storetype:: the type of keystore - here `PKCS12`
 
-alias:: an alias to the keystore file - here `undertow`.
+alias:: an alias to the keystore file - here `scipamato`.
 
 
 In order to enable `https` as a secure connection protocol,
@@ -246,14 +252,12 @@ You had to provide this password during the execution of `keytool` above.
 server.ssl.key-alias:: The alias used when the keystore was created.
 Corresponds with the parameter `alias` for `keytool`.
 
-security.require-ssl:: Set to `true`.
-
 Make sure the keystore file is on the classpath,
 e.g. in the same directory as the jar file.
 
-You should now be able to access the application via https: on port 8443.
-If you try to access it via http instead of https,
-you should be redirected to https on port 8443.
+You should now be able to access the application via https on port 8443.
+To redirect requests from an unsecured http port to https,
+see <<redirect-from-other-port>>.
 
 [[behind-proxy]]
 === Serving the page behind a proxy
@@ -282,12 +286,9 @@ server.port=8443
 server.ssl.key-store=keystore.p12
 server.ssl.key-store-type=PKCS12
 server.ssl.key-store-password=abcdefg
-server.ssl.key-alias=undertow
+server.ssl.key-alias=scipamato
 
-# redirect from http://...:8443 to https://...:8443
-security.require-ssl=true
-
-# also redirect from http://...:8081 to https://...:8443
+# redirect from http://...:8081 to https://...:8443
 scipamato.redirect-from-port=8081
 
 # Allow accessing through proxy
